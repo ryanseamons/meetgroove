@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { GrooveMark } from './Brand';
 
-export type RoutePath = '/' | '/cards' | '/partner' | '/teams' | '/essays' | '/about';
+export type RoutePath = '/' | '/cards' | '/partner' | '/guides' | '/teams' | '/essays' | '/about';
 
 export function Navbar({
   route,
@@ -15,6 +15,7 @@ export function Navbar({
 
   const navItems: { path: RoutePath; label: string }[] = [
     { path: '/cards', label: 'Career Cards' },
+    { path: '/guides', label: 'Guides' },
     { path: '/teams', label: 'Teams & Workshops' },
     { path: '/essays', label: 'Essays' },
     { path: '/about', label: 'About' },
@@ -61,7 +62,7 @@ export function Navbar({
             onClick={() => go('/cards')}
             className="rounded-full bg-[#f08d27] px-4 py-2 text-sm font-semibold text-[#081b2e] shadow-sm hover:bg-[#ff9e3b] transition-colors cursor-pointer"
           >
-            Sort Cards Free
+            Try 10 Cards Free
           </button>
         </nav>
 
@@ -96,7 +97,7 @@ export function Navbar({
             onClick={() => go('/cards')}
             className="mt-2 w-full rounded-full bg-[#f08d27] px-4 py-2.5 text-sm font-semibold text-[#081b2e]"
           >
-            Sort Cards Free
+            Try 10 Cards Free
           </button>
         </div>
       )}

@@ -41,7 +41,16 @@ export function Footer({ onNavigate }: { onNavigate: (path: RoutePath) => void }
                   onClick={() => onNavigate('/cards')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  Career Cards (Free)
+                  Career Cards (10-Card Taste)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/guides')}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Field Guides
                 </button>
               </li>
               <li>

@@ -116,7 +116,7 @@ export function HomePage({
                   onClick={() => onNavigate('/cards')}
                   className="inline-flex items-center gap-2 rounded-full bg-[#f08d27] px-7 py-3.5 text-sm sm:text-base font-semibold text-[#081b2e] shadow-[0_12px_28px_rgba(240,141,39,0.28)] hover:bg-[#ff9f3c] transition-all cursor-pointer"
                 >
-                  Start Career Cards free
+                  Try 10 cards free
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
@@ -326,20 +326,20 @@ export function HomePage({
             Simple Pricing · Zero Subscriptions
           </span>
           <h2 className="mt-2 font-[var(--font-display)] text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Sort free. Pay only when you want the toolkit or a facilitated session.
+            Taste 10 cards free. Unlock the full 50-card system or get the physical box.
           </h2>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {/* Tier 1: Free */}
+          {/* Tier 1: Free 10-Card Taste */}
           <div className="rounded-2xl border border-white/12 bg-[#0d2238]/80 p-6 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-slate-400">
-                  Start Free
+                  2-Minute Taste
                 </p>
                 <h3 className="mt-1 font-[var(--font-display)] text-xl font-bold text-white">
-                  {COMMERCE_CONFIG.offers.freeSort.name}
+                  10-Card Demo
                 </h3>
                 <div className="mt-3 flex items-baseline gap-1.5">
                   <span className="font-[var(--font-display)] text-3xl font-extrabold text-white">
@@ -351,19 +351,19 @@ export function HomePage({
               <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  All 50 Career Cards + write-in cards
+                  10 cards sampled across all 5 categories
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Top 5 narrowing &amp; tuck-under stacking
+                  Pick your top 3 drivers right now
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Needs Met map + shareable PNG
+                  Quick Needs Met / Not Met snapshot
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Live 2-person table link for 1:1s
+                  Feel the blank-card method in 2 minutes
                 </li>
               </ul>
             </div>
@@ -372,7 +372,7 @@ export function HomePage({
               onClick={() => onNavigate('/cards')}
               className="w-full rounded-full border border-white/20 bg-white/8 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors cursor-pointer"
             >
-              Start sorting free
+              Try 10 cards free
             </button>
           </div>
 
@@ -381,7 +381,7 @@ export function HomePage({
             <div className="space-y-4">
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-slate-400">
-                  Digital Only
+                  Full Digital System
                 </p>
                 <h3 className="mt-1 font-[var(--font-display)] text-xl font-bold text-white">
                   {COMMERCE_CONFIG.offers.clarityToolkit.name}
@@ -396,19 +396,19 @@ export function HomePage({
               <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Past • Future • Present conversation guide
+                  Full 50-card deck, write-in cards &amp; stacking
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Interactive 1-Page Career Roadmap
+                  Live 2-person synced table + PNG export
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Print-ready PDF &amp; Markdown export
+                  Interactive 1-Page Roadmap (PDF &amp; .ics)
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Calendar (.ics) 3d / 1w / 1m / 3m cadence
+                  Complete Groove Field Guides library
                 </li>
               </ul>
             </div>

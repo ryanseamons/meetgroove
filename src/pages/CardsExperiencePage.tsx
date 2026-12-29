@@ -17,6 +17,7 @@ import {
   createDemoSession,
   createInitialSession,
   generateRoomCode,
+  getUnlockedTier,
   loadSession,
   saveSession,
   setUnlockedTier,
@@ -30,6 +31,8 @@ import {
 } from '../lib/liveSync';
 import { sfx } from '../lib/sfx';
 import { DeckBox3D } from '../components/DeckBox3D';
+import type { ModalTopic } from '../components/InquiryModal';
+import { StageTasteDemo } from '../components/exercise/StageTasteDemo';
 import { StageSelectDrivers } from '../components/exercise/StageSelectDrivers';
 import { StageNarrowTopFive } from '../components/exercise/StageNarrowTopFive';
 import { StageNeedsMap } from '../components/exercise/StageNeedsMap';
@@ -53,8 +56,15 @@ const STAGES: { id: GrooveSessionState['stage']; label: string; short: string }[
   { id: 'roadmap', label: '5. Career Roadmap', short: '5' },
 ];
 
-export function CardsExperiencePage() {
+export function CardsExperiencePage({
+  onOpenModal,
+}: {
+  onOpenModal: (topic: ModalTopic) => void;
+}) {
   const [session, setSession] = useState<GrooveSessionState>(() => loadSession() ?? createInitialSession());
+  const [fullDeckActive, setFullDeckActive] = useState<boolean>(
+    () => getUnlockedTier() !== 'free' || (loadSession()?.stage ?? 'box') !== 'box',
+  );
   const [narrowHistory, setNarrowHistory] = useState<
     Pick<GrooveSessionState, 'topFive' | 'drawPile' | 'currentDrawId' | 'discardedIds'>[]
   >([]);
@@ -76,6 +86,7 @@ export function CardsExperiencePage() {
     const unlocked = params.get('unlocked');
     if (unlocked === 'toolkit' || unlocked === 'team') {
       setUnlockedTier(unlocked);
+      setFullDeckActive(true);
       setUnlockNotice(
         unlocked === 'team'
           ? 'Manager & Team Kit unlocked on this browser. No login needed.'
@@ -439,6 +450,21 @@ export function CardsExperiencePage() {
   const hasTopFive = session.topFive.length === 5;
   const stageIdx = STAGES.findIndex((s) => s.id === session.stage);
 
+  if (!fullDeckActive) {
+    return (
+      <div className="min-h-[calc(100vh-4rem)] table-surface">
+        <StageTasteDemo
+          onOpenModal={onOpenModal}
+          onUnlockPreview={() => {
+            sfx.play('boxOpen');
+            setFullDeckActive(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-[calc(100vh-4rem)] table-surface">
       {/* Stripe Post-Checkout Unlock Banner */}
@@ -496,6 +522,14 @@ export function CardsExperiencePage() {
             </div>
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setFullDeckActive(false)}
+                className="hidden md:inline-flex items-center gap-1 rounded-full border border-white/12 px-2.5 py-1 text-[11px] font-mono text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                title="Switch back to the free 10-card taste view"
+              >
+                10-Card Taste
+              </button>
               <button
                 type="button"
                 onClick={toggleSound}

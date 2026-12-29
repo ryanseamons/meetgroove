@@ -6,6 +6,7 @@ import { InquiryModal, type ModalTopic } from './components/InquiryModal';
 import { HomePage } from './pages/HomePage';
 import { CardsExperiencePage } from './pages/CardsExperiencePage';
 import { PartnerViewPage } from './pages/PartnerViewPage';
+import { GuidesPage } from './pages/GuidesPage';
 import { TeamsPage } from './pages/TeamsPage';
 import { EssaysPage } from './pages/EssaysPage';
 import { AboutPage } from './pages/AboutPage';
@@ -14,6 +15,7 @@ function resolveRoute(pathname: string): RoutePath {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/cards' || clean === '/career-cards' || clean === '/getstarted') return '/cards';
   if (clean === '/partner') return '/partner';
+  if (clean === '/guides') return '/guides';
   if (clean === '/teams' || clean === '/workshops') return '/teams';
   if (clean === '/essays' || clean === '/writing') return '/essays';
   if (clean === '/about') return '/about';
@@ -45,8 +47,9 @@ export function App() {
 
         <main className="flex-1">
           {route === '/' && <HomePage onNavigate={navigate} onOpenModal={setModalTopic} />}
-          {route === '/cards' && <CardsExperiencePage />}
+          {route === '/cards' && <CardsExperiencePage onOpenModal={setModalTopic} />}
           {route === '/partner' && <PartnerViewPage onNavigate={navigate} />}
+          {route === '/guides' && <GuidesPage onNavigate={navigate} onOpenModal={setModalTopic} />}
           {route === '/teams' && <TeamsPage onNavigate={navigate} onOpenModal={setModalTopic} />}
           {route === '/essays' && <EssaysPage onNavigate={navigate} />}
           {route === '/about' && <AboutPage onNavigate={navigate} onOpenModal={setModalTopic} />}
