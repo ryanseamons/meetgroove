@@ -42,11 +42,12 @@ const TOPIC_META: Record<
     showTeamFields: true,
   },
   'physical-deck': {
-    title: 'Physical Career Cards — Next Print Run',
+    title: 'Physical Career Cards Deck + Digital Toolkit',
     price: COMMERCE_CONFIG.offers.physicalDeck.price,
     subtitle:
-      'Matte navy topographic box, 50 tactile cards, 2 anchor cards, plus the full digital toolkit. We print the next batch once 100 people reserve a spot.',
-    buttonLabel: 'Reserve my spot on the waitlist',
+      'In stock and shipping now. Matte-navy topographic box, 50 tactile cards, 2 anchor cards, US shipping included, plus instant access to the full $29 digital toolkit.',
+    buttonLabel: 'Order Physical Deck ($49)',
+    stripeUrl: COMMERCE_CONFIG.offers.physicalDeck.stripePaymentLink,
   },
 };
 
@@ -62,7 +63,6 @@ export function InquiryModal({
   const [company, setCompany] = useState('');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [waitlistSpot, setWaitlistSpot] = useState<number | null>(null);
 
   if (!topic) return null;
   const meta = TOPIC_META[topic];
@@ -87,15 +87,11 @@ export function InquiryModal({
 
     if (COMMERCE_CONFIG.formEndpoint) {
       try {
-        const res = await fetch(COMMERCE_CONFIG.formEndpoint, {
+        await fetch(COMMERCE_CONFIG.formEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ topic, name, email, company, notes }),
         });
-        if (res.ok) {
-          const data = (await res.json()) as { waitlistCount?: number };
-          if (typeof data.waitlistCount === 'number') setWaitlistSpot(data.waitlistCount);
-        }
       } catch {
         // fallback handled below
       }
@@ -135,12 +131,12 @@ export function InquiryModal({
             <div className="py-4 space-y-4 text-center">
               <CheckCircle2 className="w-11 h-11 text-[#85B82F] mx-auto" />
               <h3 className="font-[var(--font-display)] text-xl font-bold text-white">
-                {topic === 'physical-deck' ? 'You are on the print-run list' : 'Request saved'}
+                {topic === 'physical-deck' ? 'Order request received' : 'Request saved'}
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed max-w-sm mx-auto">
                 {COMMERCE_CONFIG.formEndpoint
-                  ? waitlistSpot && topic === 'physical-deck'
-                    ? `Spot #${waitlistSpot} of 100 reserved. Ryan will reach out at ${email} when the print batch opens.`
+                  ? topic === 'physical-deck'
+                    ? `Thanks ${name || 'there'}. Your physical deck order request is in. Ryan will follow up at ${email} with shipping and checkout.`
                     : `Thanks ${name || 'there'}. Saved and sent to Ryan; he will follow up at ${email}.`
                   : `Saved your details locally. To send directly to Ryan's inbox right now, click the email link below.`}
               </p>
@@ -220,7 +216,7 @@ export function InquiryModal({
 
               <label className="block space-y-1 text-xs font-medium text-slate-300">
                 {topic === 'physical-deck'
-                  ? 'How many decks are you interested in? (Optional)'
+                  ? 'Shipping address & quantity (Optional)'
                   : 'Anything helpful to know? (Optional)'}
                 <textarea
                   rows={3}
@@ -228,7 +224,7 @@ export function InquiryModal({
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={
                     topic === 'physical-deck'
-                      ? '1 deck for myself, or 10 for my team...'
+                      ? '1 deck (or multiple for your team) + US shipping address...'
                       : 'Upcoming offsite date, team context, or goals...'
                   }
                   className="w-full rounded-lg border border-white/15 bg-[#081828] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#f08d27] focus:outline-none"

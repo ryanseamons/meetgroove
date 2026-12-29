@@ -1,14 +1,18 @@
 /**
  * Launch-Tomorrow Commerce, Live Sync & Inquiry Configuration
  *
- * Live now:
- * - Cloudflare Worker + Durable Object for real-time 2-person table sync
- * - Cloudflare KV inquiry & physical deck waitlist capture
+ * Pricing ladder (decoy/anchor optimized):
+ * - $0   Career Cards Digital Sort (free, no login)
+ * - $29  Career Clarity Digital Toolkit (one-time)
+ * - $49  Physical Career Cards Deck + Digital Toolkit (in stock, US shipping included)
+ * - $249 Manager & Team Kit (up to 10 people)
+ * - $2,500+ Live Team Workshop (90-min facilitated, up to 20 people)
  *
  * To flip on live Stripe checkout:
- * 1. Create Stripe Payment Links in Chrome at https://dashboard.stripe.com/payment-links
- *    - Career Clarity Toolkit ($39) -> redirect after payment to: https://meetgroove.com/cards?unlocked=toolkit
- *    - Manager & Team Kit ($249)    -> redirect after payment to: https://meetgroove.com/cards?unlocked=team
+ * 1. In Stripe Payment Links (https://dashboard.stripe.com/payment-links):
+ *    - Career Clarity Digital Toolkit ($29)             -> redirect to https://meetgroove.com/cards?unlocked=toolkit
+ *    - Physical Career Cards + Digital Toolkit ($49)    -> collect shipping address, redirect to https://meetgroove.com/cards?unlocked=toolkit
+ *    - Manager & Team Kit ($249)                        -> redirect to https://meetgroove.com/cards?unlocked=team
  * 2. Paste the https://buy.stripe.com/... URLs below and set `checkoutMode: 'stripe'`.
  */
 export const COMMERCE_CONFIG = {
@@ -28,31 +32,31 @@ export const COMMERCE_CONFIG = {
       cta: 'Start sorting free',
     },
     clarityToolkit: {
-      name: 'Career Clarity Toolkit',
-      price: '$39',
-      cadence: 'One-time',
-      stripePaymentLink: '', // Paste https://buy.stripe.com/... here
-      cta: 'Get the Clarity Toolkit',
+      name: 'Career Clarity Digital',
+      price: '$29',
+      cadence: 'One-time · instant access',
+      stripePaymentLink: '', // Paste https://buy.stripe.com/... ($29 digital)
+      cta: 'Get Digital Toolkit ($29)',
+    },
+    physicalDeck: {
+      name: 'Physical Deck + Digital',
+      price: '$49',
+      cadence: 'In stock · includes shipping + digital toolkit',
+      stripePaymentLink: '', // Paste https://buy.stripe.com/... ($49 physical + digital, shipping collected)
+      cta: 'Order Physical Deck ($49)',
     },
     managerKit: {
       name: 'Manager & Team Kit',
       price: '$249',
       cadence: 'One-time · up to 10 people',
-      stripePaymentLink: '', // Paste https://buy.stripe.com/... here
-      cta: 'Get the Manager Kit',
+      stripePaymentLink: '', // Paste https://buy.stripe.com/... ($249 team kit)
+      cta: 'Get Manager Kit ($249)',
     },
     workshop: {
       name: 'Live Team Workshop',
       price: 'From $2,500',
       cadence: '90-min facilitated session · up to 20 people',
       cta: 'Inquire about a workshop',
-    },
-    physicalDeck: {
-      name: 'Physical Career Cards Deck',
-      price: '$49',
-      cadence: 'Next print run waitlist · digital toolkit included',
-      targetBatchSize: 100,
-      cta: 'Join the next print run',
     },
   },
 } as const;

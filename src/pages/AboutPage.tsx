@@ -101,7 +101,7 @@ export function AboutPage({
             onClick={() => onOpenModal('physical-deck')}
             className="rounded-full border border-white/18 bg-white/5 px-6 py-3 text-sm font-medium text-white hover:bg-white/10 cursor-pointer"
           >
-            Join physical deck waitlist
+            Order the physical deck ($49)
           </button>
         </div>
       </div>

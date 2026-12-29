@@ -267,16 +267,17 @@ export function HomePage({
             <p className="text-base text-slate-300 leading-relaxed">
               The digital version keeps every mechanic that made the physical cards work: forced
               trade-offs, tuck-under stacking, continuous spatial placement, and zero rigid test
-              labels. Want a printed deck for your desk or offsite? Reserve a spot in the next print
-              run. We press a fresh batch as soon as 100 people raise their hand.
+              labels. Want a real deck in your hands for your desk, kitchen table, or next 1:1?
+              Physical decks are in stock now for <strong>$49</strong> (shipping and the full $29
+              digital toolkit included).
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenModal('physical-deck')}
-                className="rounded-full border border-[#f08d27]/60 bg-[#f08d27]/12 px-5 py-2.5 text-sm font-semibold text-[#ffd09b] hover:bg-[#f08d27] hover:text-[#081b2e] transition-colors cursor-pointer"
+                className="rounded-full bg-[#f08d27] px-5 py-2.5 text-sm font-semibold text-[#081b2e] hover:bg-[#ff9f3c] transition-colors cursor-pointer"
               >
-                Join the physical print run ($49)
+                Order the physical deck ($49)
               </button>
               <button
                 type="button"
@@ -335,7 +336,7 @@ export function HomePage({
             <div className="space-y-4">
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-slate-400">
-                  Individual
+                  Start Free
                 </p>
                 <h3 className="mt-1 font-[var(--font-display)] text-xl font-bold text-white">
                   {COMMERCE_CONFIG.offers.freeSort.name}
@@ -350,7 +351,7 @@ export function HomePage({
               <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  All 50 Career Cards across 5 categories
+                  All 50 Career Cards + write-in cards
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
@@ -358,11 +359,11 @@ export function HomePage({
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Needs Met / Not Met topographic map
+                  Needs Met map + shareable PNG
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Shareable Partner View link for 1:1s
+                  Live 2-person table link for 1:1s
                 </li>
               </ul>
             </div>
@@ -375,12 +376,12 @@ export function HomePage({
             </button>
           </div>
 
-          {/* Tier 2: Clarity Toolkit ($39) */}
-          <div className="rounded-2xl border-2 border-[#f08d27] bg-gradient-to-b from-[#132c46] to-[#0c1f33] p-6 flex flex-col justify-between gap-6 shadow-[0_18px_45px_rgba(0,0,0,0.4)]">
+          {/* Tier 2: Digital Toolkit ($29) */}
+          <div className="rounded-2xl border border-white/12 bg-[#0d2238]/80 p-6 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#f08d27]">
-                  Most Popular
+                <p className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                  Digital Only
                 </p>
                 <h3 className="mt-1 font-[var(--font-display)] text-xl font-bold text-white">
                   {COMMERCE_CONFIG.offers.clarityToolkit.name}
@@ -392,21 +393,21 @@ export function HomePage({
                   <span className="text-xs text-slate-400">one-time</span>
                 </div>
               </div>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-200">
+              <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
                 <li className="flex gap-2">
-                  <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
                   Past • Future • Present conversation guide
                 </li>
                 <li className="flex gap-2">
-                  <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
                   Interactive 1-Page Career Roadmap
                 </li>
                 <li className="flex gap-2">
-                  <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
                   Print-ready PDF &amp; Markdown export
                 </li>
                 <li className="flex gap-2">
-                  <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
                   Calendar (.ics) 3d / 1w / 1m / 3m cadence
                 </li>
               </ul>
@@ -414,18 +415,63 @@ export function HomePage({
             <button
               type="button"
               onClick={() => onOpenModal('toolkit')}
-              className="w-full rounded-full bg-[#f08d27] py-2.5 text-sm font-semibold text-[#081b2e] hover:bg-[#ff9f3c] transition-colors cursor-pointer"
+              className="w-full rounded-full border border-white/20 bg-white/8 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors cursor-pointer"
             >
               {COMMERCE_CONFIG.offers.clarityToolkit.cta}
             </button>
           </div>
 
-          {/* Tier 3: Manager Kit ($249) */}
+          {/* Tier 3: Physical Deck + Digital Toolkit ($49 — Best Value / Most Popular!) */}
+          <div className="rounded-2xl border-2 border-[#f08d27] bg-gradient-to-b from-[#132c46] to-[#0c1f33] p-6 flex flex-col justify-between gap-6 shadow-[0_18px_45px_rgba(0,0,0,0.4)]">
+            <div className="space-y-4">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-[#f08d27]">
+                  Best Value · In Stock
+                </p>
+                <h3 className="mt-1 font-[var(--font-display)] text-xl font-bold text-white">
+                  {COMMERCE_CONFIG.offers.physicalDeck.name}
+                </h3>
+                <div className="mt-3 flex items-baseline gap-1.5">
+                  <span className="font-[var(--font-display)] text-3xl font-extrabold text-white">
+                    {COMMERCE_CONFIG.offers.physicalDeck.price}
+                  </span>
+                  <span className="text-xs text-slate-400">shipping included</span>
+                </div>
+              </div>
+              <ul className="space-y-2 text-xs sm:text-sm text-slate-200">
+                <li className="flex gap-2">
+                  <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
+                  Physical matte-navy 50-card Groove box
+                </li>
+                <li className="flex gap-2">
+                  <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
+                  Includes the full $29 Digital Toolkit instantly
+                </li>
+                <li className="flex gap-2">
+                  <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
+                  US shipping included (only $20 over digital)
+                </li>
+                <li className="flex gap-2">
+                  <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
+                  Bring to 1:1s, offsites, or kitchen-table talks
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenModal('physical-deck')}
+              className="w-full rounded-full bg-[#f08d27] py-2.5 text-sm font-semibold text-[#081b2e] hover:bg-[#ff9f3c] transition-colors cursor-pointer"
+            >
+              {COMMERCE_CONFIG.offers.physicalDeck.cta}
+            </button>
+          </div>
+
+          {/* Tier 4: Teams & Workshops ($249 / $2,500) */}
           <div className="rounded-2xl border border-white/12 bg-[#0d2238]/80 p-6 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-[#64d9ff]">
-                  Teams (up to 10)
+                  Teams &amp; Offsites
                 </p>
                 <h3 className="mt-1 font-[var(--font-display)] text-xl font-bold text-white">
                   {COMMERCE_CONFIG.offers.managerKit.name}
@@ -434,80 +480,44 @@ export function HomePage({
                   <span className="font-[var(--font-display)] text-3xl font-extrabold text-white">
                     {COMMERCE_CONFIG.offers.managerKit.price}
                   </span>
-                  <span className="text-xs text-slate-400">one-time</span>
+                  <span className="text-xs text-slate-400">up to 10 people</span>
                 </div>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  10 Career Clarity Toolkit seats
+                  10 Digital Clarity Toolkit seats
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Manager 1:1 scripts &amp; listening cues
+                  Manager 1:1 scripts &amp; Zoom playbook
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Remote / Zoom facilitation playbook
+                  Optional bulk physical decks shipped to team
                 </li>
                 <li className="flex gap-2">
                   <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  No HR admin portal or SSO headaches
+                  Live 90-min facilitated workshops from $2,500
                 </li>
               </ul>
             </div>
-            <button
-              type="button"
-              onClick={() => onOpenModal('manager-kit')}
-              className="w-full rounded-full border border-white/20 bg-white/8 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors cursor-pointer"
-            >
-              {COMMERCE_CONFIG.offers.managerKit.cta}
-            </button>
-          </div>
-
-          {/* Tier 4: Live Workshop ($2,500+) */}
-          <div className="rounded-2xl border border-white/12 bg-[#0d2238]/80 p-6 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-slate-400">
-                  Facilitated
-                </p>
-                <h3 className="mt-1 font-[var(--font-display)] text-xl font-bold text-white">
-                  {COMMERCE_CONFIG.offers.workshop.name}
-                </h3>
-                <div className="mt-3 flex items-baseline gap-1.5">
-                  <span className="font-[var(--font-display)] text-3xl font-extrabold text-white">
-                    $2,500
-                  </span>
-                  <span className="text-xs text-slate-400">starting</span>
-                </div>
-              </div>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
-                <li className="flex gap-2">
-                  <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  90-minute live session (up to 20 people)
-                </li>
-                <li className="flex gap-2">
-                  <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Great for team offsites &amp; manager cohorts
-                </li>
-                <li className="flex gap-2">
-                  <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Every participant leaves with a roadmap
-                </li>
-                <li className="flex gap-2">
-                  <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                  Limited spots each month
-                </li>
-              </ul>
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => onOpenModal('manager-kit')}
+                className="w-full rounded-full border border-white/20 bg-white/8 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors cursor-pointer"
+              >
+                {COMMERCE_CONFIG.offers.managerKit.cta}
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenModal('workshop')}
+                className="w-full text-center text-xs font-medium text-slate-400 hover:text-white transition-colors cursor-pointer py-1"
+              >
+                Or inquire about a live workshop →
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => onOpenModal('workshop')}
-              className="w-full rounded-full border border-white/20 bg-white/8 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors cursor-pointer"
-            >
-              {COMMERCE_CONFIG.offers.workshop.cta}
-            </button>
           </div>
         </div>
       </section>
