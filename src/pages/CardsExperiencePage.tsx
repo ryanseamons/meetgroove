@@ -8,8 +8,10 @@ import {
   User,
   Volume2,
   VolumeX,
+  Wrench,
   X,
 } from 'lucide-react';
+import type { RoutePath } from '../components/Navbar';
 import { CATEGORIES, type CategoryId } from '../data/deck';
 import {
   buildPartnerPayload,
@@ -58,8 +60,10 @@ const STAGES: { id: GrooveSessionState['stage']; label: string; short: string }[
 
 export function CardsExperiencePage({
   onOpenModal,
+  onNavigate,
 }: {
   onOpenModal: (topic: ModalTopic) => void;
+  onNavigate?: (path: RoutePath) => void;
 }) {
   const [session, setSession] = useState<GrooveSessionState>(() => loadSession() ?? createInitialSession());
   const [fullDeckActive, setFullDeckActive] = useState<boolean>(
@@ -89,8 +93,8 @@ export function CardsExperiencePage({
       setFullDeckActive(true);
       setUnlockNotice(
         unlocked === 'team'
-          ? 'Manager & Team Kit unlocked on this browser. No login needed.'
-          : 'Career Clarity Toolkit unlocked on this browser. No login needed.',
+          ? 'Manager & Team Kit access is active on this browser. No sign-in needed.'
+          : 'Full Digital access is active on this browser. No sign-in needed.',
       );
       window.history.replaceState({}, '', window.location.pathname);
     }
@@ -447,8 +451,18 @@ export function CardsExperiencePage({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenTools = () => {
+    if (onNavigate) {
+      onNavigate('/tools' as RoutePath);
+    } else {
+      window.history.pushState({}, '', '/tools');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+  };
+
   const hasTopFive = session.topFive.length === 5;
   const stageIdx = STAGES.findIndex((s) => s.id === session.stage);
+  const hasPaidAccess = getUnlockedTier() !== 'free';
 
   if (!fullDeckActive) {
     return (
@@ -524,11 +538,20 @@ export function CardsExperiencePage({
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                onClick={handleOpenTools}
+                className="inline-flex items-center gap-1 rounded-full border border-white/12 px-2.5 py-1 text-[11px] font-mono text-slate-300 hover:text-white hover:border-[#f08d27]/50 hover:bg-white/10 cursor-pointer"
+                title="Open the Tools workspace with your Top 5"
+              >
+                <Wrench className="w-3 h-3 text-[#f08d27]" />
+                <span>Tools</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setFullDeckActive(false)}
                 className="hidden md:inline-flex items-center gap-1 rounded-full border border-white/12 px-2.5 py-1 text-[11px] font-mono text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
-                title="Switch back to the free 10-card taste view"
+                title="Switch back to the free 10-card sample"
               >
-                10-Card Taste
+                10-Card Sample
               </button>
               <button
                 type="button"
@@ -573,15 +596,17 @@ export function CardsExperiencePage({
             >
               <div>
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#f08d27]">
-                  15-Minute Interactive Exercise · Free · No Login
+                  {hasPaidAccess
+                    ? 'Full 50-Card Deck · ~15 Minutes · Saved on This Device'
+                    : 'Full 50-Card Deck Preview · ~15 Minutes · No Sign-In'}
                 </span>
                 <h1 className="mt-2 font-[var(--font-display)] text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                  What really matters most in your career right now?
+                  What matters most in your career right now?
                 </h1>
                 <p className="mt-3 text-base text-slate-300 leading-relaxed">
-                  Sort 50 cards across 5 categories, stack your top 5 drivers, map what is met and
-                  unmet today, and turn it into a 1-page Career Roadmap. Everything stays private on
-                  your device.
+                  Sort 50 cards across 5 categories, stack your Top 5 drivers, map what&apos;s met
+                  and unmet today, and put together a 1-page Career Roadmap. Everything stays
+                  private on your device.
                 </p>
               </div>
 
@@ -611,7 +636,7 @@ export function CardsExperiencePage({
                 >
                   <Users className="w-4 h-4 text-[#f08d27] mb-1.5" />
                   <div className="text-sm font-semibold">With a partner</div>
-                  <div className="text-[11px] text-slate-400">1:1, mentor, or Zoom</div>
+                  <div className="text-[11px] text-slate-400">30 to 45 min 1:1, mentor, or Zoom</div>
                 </button>
               </div>
 
@@ -643,7 +668,7 @@ export function CardsExperiencePage({
                   Card sounds: {soundOn ? 'on' : 'muted'}
                 </button>
                 <span>·</span>
-                <span>Zero accounts</span>
+                <span>Saved locally, no sign-in needed</span>
               </div>
             </motion.div>
           </div>
@@ -732,6 +757,7 @@ export function CardsExperiencePage({
           onUpdateExperiment={handleUpdateExperiment}
           onToggleVetting={handleToggleVetting}
           onBackToConversation={() => setSession((prev) => ({ ...prev, stage: 'conversation' }))}
+          onOpenTools={handleOpenTools}
         />
       )}
     </div>

@@ -5,23 +5,23 @@ import type { RoutePath } from '../components/Navbar';
 const FOUR_TRUTHS = [
   {
     num: '01',
-    title: 'A career conversation is not a performance review',
-    body: 'Performance looks backward at how an employee helped the company. Career looks forward at the person’s desires, energy, and growth. Keep them on separate calendars. Set aside at least 45 minutes, every 6 months (quarterly is better).',
+    title: 'Keep career talks separate from performance reviews',
+    body: 'Performance looks backward at how someone helped the company. Career looks forward at their energy, interests, and growth. Keep them on separate calendar invites: 30 to 45 minutes dedicated only to career, every six months or every quarter.',
   },
   {
     num: '02',
-    title: 'Skip "Where do you see yourself in 5 years?"',
-    body: 'Most people answer with a slightly higher job title just to say something. Start with "What matters most in your career right now?" Future ideas get sharper once values are on the table.',
+    title: 'Skip "Where do you see yourself in five years?"',
+    body: 'People usually answer that question with a slightly higher job title just to have something to say. Start with "What matters most in your work right now?" Future roles get much clearer once someone\'s top drivers are on the table.',
   },
   {
     num: '03',
     title: 'Talk about more than compensation',
-    body: 'Pay matters, especially when it is wrong. Past a fair baseline, day-to-day fulfillment comes from autonomy, trust, learning, pace, and impact, things people rarely have shared words to discuss.',
+    body: 'Pay matters, especially when it\'s wrong. Past a fair baseline, day-to-day energy comes from autonomy, trust, learning, pace, and impact: things managers and teammates rarely have shared words to discuss.',
   },
   {
     num: '04',
-    title: 'Focus on career experiments, not a rigid plan',
-    body: 'Instead of promising a promotion you cannot guarantee, agree on a small 30-day experiment inside their current role: a project slice, a shadow session, or a new skill stretch.',
+    title: 'Run small experiments instead of making rigid promises',
+    body: 'Rather than promising a promotion you can\'t guarantee, agree on a small two-week or 30-day test inside their current role: a slice of a new project, a shadow session, or a stretch skill.',
   },
 ];
 
@@ -29,22 +29,22 @@ const FOUR_PILLARS = [
   {
     icon: Compass,
     title: 'Foundation',
-    body: 'Know what actually drives each person on your team before problems show up.',
+    body: 'Know what drives each person on your team before frustration shows up.',
   },
   {
     icon: HeartHandshake,
     title: 'Connection',
-    body: 'Care about them as a person, not only as a status update on your sprint board.',
+    body: 'Make space to check in on the person behind the sprint board.',
   },
   {
     icon: Clock,
     title: 'Progress',
-    body: 'Keep regular 1:1s with a shared agenda: current work and growth experiments.',
+    body: 'Keep regular 1:1s with room for both current work and small growth tests.',
   },
   {
     icon: TrendingUp,
     title: 'Development',
-    body: 'Revisit their Career Roadmap every quarter so promises do not gather dust.',
+    body: 'Revisit their Career Roadmap every quarter so agreements don\'t gather dust.',
   },
 ];
 
@@ -56,36 +56,36 @@ export function TeamsPage({
   onOpenModal: (topic: ModalTopic) => void;
 }) {
   return (
-    <div className="table-surface pb-24">
+    <div className="bg-[#F4EFE6] text-[#0D1F33] pb-24">
       {/* Header */}
-      <section className="border-b border-white/8">
+      <section className="border-b border-[#0D1F33]/12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 sm:py-20 space-y-6">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#f08d27]">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B85E0B]">
             For Managers, People Leaders &amp; Offsites
-          </span>
-          <h1 className="font-[var(--font-display)] text-4xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl leading-[1.08]">
-            Equip every manager to lead a great career conversation in 45 minutes.
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-[#0D1F33] max-w-3xl leading-[1.08]">
+            Help every manager lead a better career conversation in 30 to 45 minutes.
           </h1>
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-            Most managers want to support their people; they just do not know where to start.
-            Career Cards give both sides a shared vocabulary without months of training or another
-            HR software rollout.
+          <p className="text-base sm:text-lg text-[#4A5B6E] max-w-2xl leading-relaxed">
+            A lot of managers want to support their people; they just aren&apos;t sure how to start the
+            conversation. Career Cards give both sides a shared vocabulary without months of
+            training or another HR login to maintain.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <button
               type="button"
               onClick={() => onOpenModal('manager-kit')}
-              className="rounded-full bg-[#f08d27] px-6 py-3 text-sm font-semibold text-[#081b2e] hover:bg-[#ff9f3c] transition-colors cursor-pointer"
+              className="rounded-full bg-[#F08D27] px-6 py-3 text-sm font-display font-semibold text-[#081B2E] hover:bg-[#E07E1A] transition-colors cursor-pointer"
             >
-              Get the Manager Kit ($249 · 10 seats)
+              Get Manager / Team Kit ($249 · up to 10 people)
             </button>
             <button
               type="button"
               onClick={() => onOpenModal('workshop')}
-              className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/5 px-6 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0D1F33]/25 bg-[#FAF7F0] px-6 py-3 text-sm font-display font-semibold text-[#0D1F33] hover:border-[#0D1F33] transition-colors cursor-pointer"
             >
-              <Users className="w-4 h-4 text-[#64d9ff]" />
-              Book a 90-min workshop ($2,500)
+              <Users className="w-4 h-4 text-[#B85E0B]" />
+              Ask about a 90-min workshop ($2,500+)
             </button>
           </div>
         </div>
@@ -93,12 +93,12 @@ export function TeamsPage({
 
       {/* 4 Truths */}
       <section className="mx-auto max-w-5xl px-4 sm:px-6 py-16">
-        <div className="mb-10 max-w-2xl">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#f08d27]">
-            The Manager Playbook
-          </span>
-          <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold text-white">
-            4 truths for career conversations that actually work
+        <div className="mb-10 max-w-2xl space-y-2">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B85E0B]">
+            01 / For Managers
+          </p>
+          <h2 className="font-serif text-3xl font-medium text-[#0D1F33]">
+            Four things that make career conversations work
           </h2>
         </div>
 
@@ -106,37 +106,38 @@ export function TeamsPage({
           {FOUR_TRUTHS.map((item) => (
             <div
               key={item.num}
-              className="rounded-2xl border border-white/10 bg-[#0d2238]/80 p-6 space-y-2.5"
+              className="rounded-xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 space-y-2.5"
             >
-              <span className="font-mono text-xs text-[#f08d27]">{item.num}</span>
-              <h3 className="font-[var(--font-display)] text-lg font-bold text-white">
-                {item.title}
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">{item.body}</p>
+              <span className="font-mono text-xs tabular-nums text-[#B85E0B]">{item.num}</span>
+              <h3 className="font-display text-lg font-bold text-[#0D1F33]">{item.title}</h3>
+              <p className="text-sm text-[#4A5B6E] leading-relaxed">{item.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* 4 Manager Conversation Pillars */}
-      <section className="border-y border-white/8 bg-[#061524]/70">
+      <section className="border-y border-[#0D1F33]/12 bg-[#EDE7DC]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16">
-          <h2 className="font-[var(--font-display)] text-2xl sm:text-3xl font-bold text-white mb-8">
-            Where Career Cards fit in your operating rhythm
-          </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mb-8 space-y-2">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B85E0B]">
+              02 / Across the Year
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#0D1F33]">
+              Where Career Cards fit in your regular 1:1s
+            </h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {FOUR_PILLARS.map((p) => {
               const Icon = p.icon;
               return (
                 <div
                   key={p.title}
-                  className="rounded-2xl border border-white/10 bg-[#0d2238]/70 p-5 space-y-3"
+                  className="rounded-xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-5 space-y-3"
                 >
-                  <Icon className="w-5 h-5 text-[#f08d27]" />
-                  <h3 className="font-[var(--font-display)] text-base font-bold text-white">
-                    {p.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{p.body}</p>
+                  <Icon className="w-5 h-5 text-[#B85E0B]" />
+                  <h3 className="font-display text-base font-bold text-[#0D1F33]">{p.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#4A5B6E] leading-relaxed">{p.body}</p>
                 </div>
               );
             })}
@@ -144,37 +145,41 @@ export function TeamsPage({
         </div>
       </section>
 
-      {/* How a 45-Minute Team or 1:1 Session Runs */}
+      {/* How a 1:1 Session Runs */}
       <section className="mx-auto max-w-5xl px-4 sm:px-6 pt-16">
-        <div className="rounded-3xl border border-white/12 bg-[#0d2339] p-6 sm:p-8 grid gap-8 lg:grid-cols-12 items-center">
+        <div className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-10 grid gap-8 lg:grid-cols-12 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#f08d27]">
-              Zero-Friction Rollout
-            </span>
-            <h2 className="font-[var(--font-display)] text-2xl sm:text-3xl font-bold text-white">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B85E0B]">
+              03 / Simple Rollout
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#0D1F33]">
               Run your first career conversation this week
             </h2>
-            <ul className="space-y-2.5 text-sm text-slate-200">
+            <ul className="space-y-3 text-sm text-[#243649]">
               <li className="flex gap-2.5">
-                <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#B85E0B] shrink-0 mt-0.5" />
                 <span>
-                  <strong>Before the 1:1 (15 min):</strong> Send your direct report{' '}
-                  <code className="font-mono text-xs text-[#64d9ff]">meetgroove.com/cards</code>.
-                  They sort solo and send you their Partner View link.
+                  <strong className="text-[#0D1F33]">Before the 1:1 (~15 min):</strong> Send your
+                  direct report{' '}
+                  <code className="font-mono text-xs text-[#B85E0B]">meetgroove.com/cards</code>.
+                  They sort all 50 cards solo and send you their Partner View link (or you can open
+                  a Live 2-Person Table together).
                 </span>
               </li>
               <li className="flex gap-2.5">
-                <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#B85E0B] shrink-0 mt-0.5" />
                 <span>
-                  <strong>During the 1:1 (35 min):</strong> Open their Partner View alongside Zoom.
-                  Start with the lowest card and ask <em>&ldquo;Tell me more...&rdquo;</em>
+                  <strong className="text-[#0D1F33]">During the 1:1 (30 to 45 min):</strong> Pull
+                  up their Top 5 and Needs Met map alongside your call, or set the physical box on
+                  the table. Start with the lowest card and ask{' '}
+                  <em>&ldquo;Tell me more...&rdquo;</em>
                 </span>
               </li>
               <li className="flex gap-2.5">
-                <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#B85E0B] shrink-0 mt-0.5" />
                 <span>
-                  <strong>Final 10 minutes:</strong> Pick one small 30-day experiment together and
-                  put a 30-day check-in on the calendar.
+                  <strong className="text-[#0D1F33]">Last 10 minutes:</strong> Agree on one small
+                  two-week or 30-day experiment together and put a check-in on the calendar.
                 </span>
               </li>
             </ul>
@@ -184,17 +189,24 @@ export function TeamsPage({
             <button
               type="button"
               onClick={() => onNavigate('/cards')}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f08d27] px-6 py-3 text-sm font-semibold text-[#081b2e] hover:bg-[#ff9f3c] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F08D27] px-6 py-3 text-sm font-display font-semibold text-[#081B2E] hover:bg-[#E07E1A] transition-colors cursor-pointer"
             >
-              Walk through the cards yourself
+              Try the cards yourself
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
               type="button"
-              onClick={() => onOpenModal('workshop')}
-              className="rounded-full border border-white/18 bg-white/5 px-6 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
+              onClick={() => onNavigate('/tools')}
+              className="rounded-full border border-[#0D1F33]/25 bg-transparent px-6 py-3 text-sm font-display font-semibold text-[#0D1F33] hover:border-[#0D1F33] transition-colors cursor-pointer"
             >
-              Inquire about a team workshop
+              Preview the /tools workspace
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenModal('workshop')}
+              className="text-center text-xs font-medium text-[#4A5B6E] hover:text-[#0D1F33] transition-colors cursor-pointer py-1"
+            >
+              Or ask about a live team workshop ($2,500+) →
             </button>
           </div>
         </div>

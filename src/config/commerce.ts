@@ -1,22 +1,20 @@
 /**
- * Launch-Tomorrow Commerce, Live Sync & Inquiry Configuration
+ * Commerce, Live Sync, and Inquiry Configuration
  *
- * Pricing ladder (decoy/anchor optimized):
- * - $0   Career Cards Digital Sort (free, no login)
- * - $29  Career Clarity Digital Toolkit (one-time)
- * - $49  Physical Career Cards Deck + Digital Toolkit (in stock, US shipping included)
- * - $249 Manager & Team Kit (up to 10 people)
- * - $2,500+ Live Team Workshop (90-min facilitated, up to 20 people)
+ * Pricing ladder:
+ * - $0       Free 10-Card Sample (about 2 minutes, pick 3 and map Needs Met, no sign-in)
+ * - $29      Full Digital (one-time: all 50 cards + write-ins, Top 5 stacking, Needs Met map,
+ *            Live 2-Person Table, interactive /tools workspace, guides, AI prompt pack)
+ * - $49      Physical Deck + Full Digital (in stock, matte-navy box shipped in the US + everything in Full Digital)
+ * - $249     Manager / Team Kit (up to 10 people)
+ * - $2,500+  Live Workshops (90-minute facilitated session for up to 20 people)
  *
- * To flip on live Stripe checkout:
- * 1. In Stripe Payment Links (https://dashboard.stripe.com/payment-links):
- *    - Career Clarity Digital Toolkit ($29)             -> redirect to https://meetgroove.com/cards?unlocked=toolkit
- *    - Physical Career Cards + Digital Toolkit ($49)    -> collect shipping address, redirect to https://meetgroove.com/cards?unlocked=toolkit
- *    - Manager & Team Kit ($249)                        -> redirect to https://meetgroove.com/cards?unlocked=team
- * 2. Paste the https://buy.stripe.com/... URLs below and set `checkoutMode: 'stripe'`.
+ * To enable live Stripe checkout:
+ * 1. Create Stripe Payment Links at https://dashboard.stripe.com/payment-links
+ * 2. Paste the https://buy.stripe.com/... URLs below and switch `checkoutMode` to `'stripe'`.
  */
 export const COMMERCE_CONFIG = {
-  /** 'preview' keeps Steps 4–5 unlocked for full testing; 'stripe' shows Stripe unlock gates on Steps 4–5 */
+  /** 'preview' keeps the full interactive flow open for testing; 'stripe' shows Stripe checkout links */
   checkoutMode: 'preview' as 'preview' | 'stripe',
   contactEmail: 'ryan@meetgroove.com',
   ryanseamonsUrl: 'https://ryanseamons.com',
@@ -26,37 +24,45 @@ export const COMMERCE_CONFIG = {
   formEndpoint: 'https://groove-sync.ryan-seamons.workers.dev/api/inquiry',
   offers: {
     freeSort: {
-      name: 'Career Cards (Digital)',
+      name: 'Free 10-Card Sample',
       price: '$0',
-      cadence: 'Free, no login',
-      cta: 'Start sorting free',
+      terms: 'About 2 minutes, no sign-in',
+      summary: 'Try picking 3 cards and mapping Needs Met right in your browser.',
+      cta: 'Try 10 cards free',
     },
     clarityToolkit: {
-      name: 'Career Clarity Digital',
+      name: 'Full Digital',
       price: '$29',
-      cadence: 'One-time · instant access',
-      stripePaymentLink: '', // Paste https://buy.stripe.com/... ($29 digital)
-      cta: 'Get Digital Toolkit ($29)',
+      terms: 'One-time purchase',
+      summary:
+        'All 50 cards + write-ins, Top 5 stacking, Needs Met map, Live 2-Person Table, interactive /tools workspace, guides, and AI prompt pack.',
+      stripePaymentLink: '', // Paste https://buy.stripe.com/... ($29 Full Digital)
+      cta: 'Get Full Digital ($29)',
     },
     physicalDeck: {
-      name: 'Physical Deck + Digital',
+      name: 'Physical Deck + Full Digital',
       price: '$49',
-      cadence: 'In stock · includes shipping + digital toolkit',
-      stripePaymentLink: '', // Paste https://buy.stripe.com/... ($49 physical + digital, shipping collected)
+      terms: 'In stock, US shipping included',
+      summary:
+        'Matte-navy printed box with 50 cards shipped in the US, plus everything in Full Digital.',
+      stripePaymentLink: '', // Paste https://buy.stripe.com/... ($49 Physical Deck + Full Digital)
       cta: 'Order Physical Deck ($49)',
     },
     managerKit: {
-      name: 'Manager & Team Kit',
+      name: 'Manager / Team Kit',
       price: '$249',
-      cadence: 'One-time · up to 10 people',
-      stripePaymentLink: '', // Paste https://buy.stripe.com/... ($249 team kit)
-      cta: 'Get Manager Kit ($249)',
+      terms: 'One-time, up to 10 people',
+      summary:
+        'Full Digital access for up to 10 people, manager 1:1 facilitation notes, and remote session tips.',
+      stripePaymentLink: '', // Paste https://buy.stripe.com/... ($249 Manager / Team Kit)
+      cta: 'Get Manager / Team Kit ($249)',
     },
     workshop: {
-      name: 'Live Team Workshop',
+      name: 'Live Workshops',
       price: 'From $2,500',
-      cadence: '90-min facilitated session · up to 20 people',
-      cta: 'Inquire about a workshop',
+      terms: '90-minute session, up to 20 people',
+      summary: 'Facilitated team workshop (remote or in-person) led by Ryan Seamons.',
+      cta: 'Ask about a workshop',
     },
   },
 } as const;

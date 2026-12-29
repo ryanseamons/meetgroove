@@ -5,6 +5,12 @@ export interface GrooveGuideSection {
   callout?: string;
 }
 
+export interface GrooveGuideNextStep {
+  prompt: string;
+  ctaLabel: string;
+  target: '/cards' | '/tools';
+}
+
 export interface GrooveGuide {
   id: string;
   tag: string;
@@ -13,12 +19,18 @@ export interface GrooveGuide {
   subtitle: string;
   updatedNote: string;
   sections: GrooveGuideSection[];
+  nextStep: GrooveGuideNextStep;
+}
+
+export interface InteractiveToolPreview {
+  num: string;
+  title: string;
+  summary: string;
 }
 
 /**
- * Humanized, 2026-updated versions of Ryan Seamons' original Groove guides
- * (Card Exercise, Career Roadmap + Personal Prototyping, 4 Truths, and 3 Simple Questions).
- * Written plainly in Ryan's voice with zero AI-speak or em dashes.
+ * Groove written guides in Ryan Seamons' voice, updated for 2026.
+ * Plain, direct prose with zero em dashes and honest practical steps.
  */
 export const GROOVE_GUIDES: GrooveGuide[] = [
   {
@@ -27,58 +39,156 @@ export const GROOVE_GUIDES: GrooveGuide[] = [
     readTime: '6 min read',
     title: 'How to Run the Career Cards Exercise',
     subtitle:
-      'A 45-minute guided conversation for discovering what actually matters in your work right now, solo or with a manager, mentor, or spouse.',
+      'Sort 50 single-word cards in about 15 minutes, then spend 30 to 45 minutes talking through them with a manager, mentor, or spouse.',
     updatedNote: 'Updated from the 2020 Groove card guide for physical decks and remote 1:1s.',
     sections: [
       {
         heading: 'Why start with cards instead of a five-year plan',
         paragraphs: [
-          'Most career conversations start with "Where do you see yourself in five years?" That question puts people on the spot. Half of us honestly do not know, and even when we think we do, industries and roles shift fast enough that five-year plans break before year two.',
-          'The 50 Career Cards give you a better starting point: what matters most to you in your work right now? Working through the deck takes about 45 minutes. You can sort solo to clear your head, though the best breakthroughs happen when you invite a trusted manager, teammate, mentor, or spouse to listen while you talk through your picks.',
+          'A lot of career conversations open with "Where do you see yourself in five years?" That puts people on the spot. Half of us honestly don\'t know, and even when we think we have an answer, roles and industries move fast enough that five-year plans break before year two.',
+          'The 50 Career Cards give you a simpler starting point: what matters most to you in your work right now? Sorting the full deck takes about 15 minutes on your own (or about 2 minutes if you just want to try the free 10-card sample). If you sit down to talk through your cards with a manager, teammate, mentor, or spouse, plan on 30 to 45 minutes.',
         ],
       },
       {
-        heading: 'Step 1: Pick your 15 drivers',
+        heading: 'Step 1: Pick 15 cards across five categories',
         paragraphs: [
-          'Separate the 50 cards into their five color categories (10 cards in each). Lay out one category at a time and pick the 3 words that matter most to you right now. Set those aside in your Drivers Pile and discard the other 7. Repeat for all five categories until you have 15 cards.',
-          'If you get stuck deciding between a third and fourth card in a category, do not overthink it. Take 4 and keep moving. Talking out loud while you pick helps, especially if you have a partner sitting with you.',
+          'Separate the 50 cards into their five color categories (10 cards each). Lay out one category at a time and pick the 3 words that matter most to you right now. Set those aside in your Drivers Pile and discard the other 7. Repeat across all five categories until you have 15 cards.',
+          'If you get stuck deciding between a third and fourth card in a category, don\'t overthink it. Take 4 and keep moving. Talking out loud while you pick helps, especially if someone else is sitting across the table.',
         ],
         callout:
-          'If you are the conversation partner: people often think they are coaching when they are actually giving advice. Listen more than you talk, reserve judgment, and remember you do not need all the answers. Your best prompt is simply, "Tell me more."',
+          'If you are the conversation partner: people often think they are coaching when they are jumping straight to advice. Listen more than you talk, hold back judgment, and remember you don\'t need all the answers. Your best prompt is simply, "Tell me more."',
       },
       {
-        heading: 'Step 2: Narrow and stack to your Top 5',
+        heading: 'Step 2: Narrow and stack down to Top 5',
         paragraphs: [
-          'Shuffle your Drivers Pile and lay out 5 cards face-up. Draw the remaining cards one at a time and compare each one against your five face-up drivers. You have three choices: swap it in and discard the old card, discard the new card, or stack similar words together with the most accurate word on top.',
-          'Stacking is where the real nuance shows up. Putting "Freedom" underneath "Autonomy," or "Curiosity" under "Learning," lets you keep the richness of why a word matters without watering down your top five.',
+          'Shuffle your 15 cards and lay out 5 face-up. Draw the remaining cards one at a time and compare each one against the five in front of you. You have three choices: swap it in and discard the old card, discard the new card, or stack similar words together with the word that fits best on top.',
+          'Stacking is where the nuance shows up. Tucking "Freedom" under "Autonomy," or "Curiosity" under "Learning," lets you keep why a word matters without watering down your top five.',
         ],
       },
       {
         heading: 'Step 3: Place them between Needs Met and Needs Not Met',
         paragraphs: [
-          'Put the "Needs Met" card above your five drivers and the "Needs Not Met" card below them. Slide each driver up or down to show how well that need is being met in your current job today.',
-          'Do not panic if three or four of your cards sit near the bottom. In real workshops, nearly half the room ends up with multiple unmet drivers. Seeing the gap on the table is not a failure; it is the exact diagnostic you needed.',
+          'Put the "Needs Met" card above your five drivers and the "Needs Not Met" card below them. Slide each card up or down to show how well that need is being met in your current job today.',
+          'Don\'t panic if three or four cards end up near the bottom. In workshops I\'ve run, close to half the room lands with multiple unmet cards. Putting that gap on the table gives you something concrete to talk about instead of a vague sense that work feels off.',
         ],
       },
       {
-        heading: 'Step 4: Past, Future, Present',
+        heading: 'Step 4: Walk through Past, Future, and Present',
         paragraphs: [
-          'Once your cards are placed, walk through them using three simple angles (an approach Russ Laraway used at Google that lined up closely with what we saw in our own sessions):',
+          'Once your cards are placed, talk through them using three simple angles (an approach Russ Laraway used at Google that lined up closely with what worked in our own sessions):',
         ],
         bullets: [
-          'Past: Tell me a story about why this driver matters to you. What has (or has not) felt fulfilling about it in earlier roles?',
-          'Future: What kind of future work would make you feel engaged and energized? What details stand out (company size, team, scope, pace)?',
-          'Present: What is one small move we could make soon to nudge this card up a little in your job today?',
+          'Past: Tell me a story about why this word matters to you. What has (or hasn\'t) felt good about it in earlier jobs?',
+          'Future: What kind of work would leave you energized? What details stand out (company size, team, scope, pace)?',
+          'Present: What is one small change we could test soon to nudge this card up a little in your job today?',
         ],
       },
       {
         heading: 'Two honest questions people always ask',
         paragraphs: [
-          'First: "What does this word actually mean? Does Leadership mean how I lead, or how company leadership treats me?" Both are fair. The cards are blank of definitions on purpose. Deciding what a word means to you right now is half the exercise.',
-          'Second: "What if I do not feel safe sharing everything with my manager?" That is real, and it is sad how common it is. Share only what feels safe at work, and consider running the deck a second time with a mentor, close friend, or spouse where you can be completely unfiltered.',
+          'First: "What does this word mean? Does Leadership mean how I lead, or how company leadership treats me?" Either one is fair. There are no definitions printed on the cards on purpose. Deciding what a word means to you right now is half the exercise.',
+          'Second: "What if I don\'t feel safe sharing everything with my manager?" That happens a lot, and it\'s worth taking seriously. Share only what feels safe at work, and consider running the deck a second time with a mentor, close friend, or spouse where you can be completely unfiltered.',
         ],
       },
     ],
+    nextStep: {
+      prompt:
+        'Try the free 10-card sample (about 2 minutes, no sign-in) or sort the full 50-card deck.',
+      ctaLabel: 'Open Career Cards',
+      target: '/cards',
+    },
+  },
+  {
+    id: 'before-you-quit',
+    tag: 'Before Leaving',
+    readTime: '6 min read',
+    title: 'Before You Quit: Finding Room Inside Your Current Job',
+    subtitle:
+      'Test what you can reshape inside your current role before spending three months interviewing somewhere new.',
+    updatedNote: 'Added in 2026 alongside the Redesign My Week and Offer Scorecard tools.',
+    sections: [
+      {
+        heading: 'Start with last week\'s calendar',
+        paragraphs: [
+          'I\'m curious how many of us would be willing to ask a company we\'ve never worked for if we could work from home on Fridays, but wouldn\'t ask the person we\'ve worked for for 3 years.',
+          'And maybe you have asked. Maybe that\'s part of the reason you\'re looking for another job.',
+          'One of the things I\'d encourage you to do before you leave is pull up your calendar from last week. If you were starting a new job on Monday, which of those meetings would you be pretty excited to never go to again? Pick one. Who decided you needed to be in that meeting? How long ago was that? And does the person who made that decision even work there anymore?',
+        ],
+      },
+      {
+        heading: 'Separate the job from how your week is set up',
+        paragraphs: [
+          'When work starts wearing you down, it\'s easy to assume the whole role is broken and the only fix is a new badge. Look at your Top 5 cards first. Usually one or two cards are sitting near the bottom while the others are doing fine.',
+          'List 6 to 10 recurring chunks of your week with rough hours next to each. Tag which of your Top 5 cards each one feeds, and be blunt about the ones that feed nothing. Then split the changes you want into two columns: things you can adjust this week without asking permission, and things that need a quick conversation with your manager.',
+        ],
+      },
+      {
+        heading: 'Ask for a two-week test instead of a permanent rule',
+        paragraphs: [
+          'Managers hesitate when a request sounds permanent ("can I stop doing support forever" or "can I switch teams"). A reversible 14-day test is much easier to say yes to, because neither of you has to bet the whole year on it.',
+          'Keep the ask small and specific. Decide what you\'re willing to trade or keep covered so your manager isn\'t left guessing where the dropped work goes.',
+        ],
+        callout:
+          'Example message you can adapt: "Hey, I looked at my week and I\'m spending about 5 hours across these two syncs while the Q2 spec keeps slipping. Could I skip the Tuesday one for the next two weeks and drop a short written update in Slack beforehand? If anything falls through the cracks, I\'ll jump right back in."',
+      },
+      {
+        heading: 'If you do have an offer, leave the unknowns blank',
+        paragraphs: [
+          'Some jobs should be quit. Maybe your manager won\'t budge, or the company is heading somewhere you don\'t want to follow. If you\'re weighing an internal move or an outside offer, put your current job next to the new role across your Top 5 cards.',
+          'The trick is refusing to guess on the things you haven\'t verified yet. You probably know your current manager\'s habits and team pace pretty well, while the new role is still mostly recruiting polish. Leave every unknown cell blank, and turn each blank into a direct question for the hiring manager or a future teammate before you sign.',
+        ],
+      },
+    ],
+    nextStep: {
+      prompt:
+        'Map last week\'s hours against your Top 5, compare an offer side by side, or plan a 14-day test.',
+      ctaLabel: 'Open Interactive Tools',
+      target: '/tools',
+    },
+  },
+  {
+    id: 'career-conversation',
+    tag: 'For Managers',
+    readTime: '5 min read',
+    title: '4 Truths for Career Conversations',
+    subtitle:
+      'What makes a 30 to 45 minute career 1:1 useful instead of an awkward performance check-in.',
+    updatedNote: 'Updated for 2026 (including revising the outdated 2010 "$75k happiness" stat).',
+    sections: [
+      {
+        heading: '1. Keep career separate from performance',
+        paragraphs: [
+          'Performance looks backward at how someone helped the company. Career looks forward at what that person wants to learn, build, and experience next. Mixing them in the same meeting ruins both, because nobody feels safe dreaming out loud while waiting to hear their rating.',
+          'Put 30 to 45 minutes on the calendar dedicated only to career, at least every six months (quarterly is better). Just saying, "I want to spend this time listening to what matters to you," already sets you apart from a lot of managers.',
+        ],
+      },
+      {
+        heading: '2. Skip the five-year crystal ball',
+        paragraphs: [
+          'When you ask someone where they want to be in five years, they usually name whatever title sits one rung above them so they sound ambitious. With AI and markets shifting roles every year, five-year titles are mostly guesswork anyway. Start with "What matters most in your work right now?" and let specific roles grow out of their drivers.',
+        ],
+      },
+      {
+        heading: '3. Talk about more than compensation',
+        paragraphs: [
+          'Pay matters, especially when someone feels underpaid or stretched financially. (Older articles used to claim happiness stopped rising past $75,000, though newer research showed money keeps helping well past that.) Still, compensation alone won\'t rescue a miserable week.',
+          'When I was picking an MBA program, one school had an average starting salary over $50k higher than another. Digging in, a huge chunk of that gap came from 80-hour investment banking jobs in New York. With three young kids at home, base salary was only one line on the scorecard. Flexibility, trust, autonomy, and learning are what make people glad to stay.',
+        ],
+      },
+      {
+        heading: '4. Build small experiments inside their current role',
+        paragraphs: [
+          'When I managed a call center of around 80 people, I asked one of my call managers what he wanted to grow into. He told me he was drawn to organizational design and development. I wrote it down. Over the next several months, I carved out small org-design problems inside our 80-person group for him to tackle. He solved hard problems for the team while practicing the exact work he wanted to do next.',
+          'Your people are going to grow with or without you. You can help them test small experiments on your team, or wave goodbye when they leave to find them somewhere else.',
+        ],
+      },
+    ],
+    nextStep: {
+      prompt:
+        'Try sorting the cards yourself before handing them to your team, or run a live 2-person sort together.',
+      ctaLabel: 'Open Career Cards',
+      target: '/cards',
+    },
   },
   {
     id: 'career-roadmap',
@@ -86,168 +196,146 @@ export const GROOVE_GUIDES: GrooveGuide[] = [
     readTime: '7 min read',
     title: 'The 1-Page Career Roadmap & Personal Prototyping',
     subtitle:
-      'Turn your Top 5 drivers into small, low-risk career experiments instead of a rigid plan that goes stale in a drawer.',
-    updatedNote: 'Updated from the original Career Roadmap guide and Oxford Personal Prototyping post.',
+      'Turn your Top 5 drivers into small, low-risk experiments instead of a rigid plan that sits untouched in a folder.',
+    updatedNote: 'Updated from the original Career Roadmap guide and Personal Prototyping notes.',
     sections: [
       {
         heading: 'Ground rules before you write anything down',
         paragraphs: [
-          'Old version: pick a fixed destination and force a straight line to get there. New version: form clear hypotheses about what will fulfill you, then run small experiments to test them.',
+          'Instead of picking a fixed destination and forcing a straight line to get there, treat your career plan like a short set of hypotheses you can test in the next few weeks.',
         ],
         bullets: [
-          'This is a living document. It should change as you learn.',
-          'You own your career. Not your manager, not HR, not your parents. The only real way to fail at this exercise is filling it out just to please your boss.',
-          'Bias toward small action. When in doubt, write down rough ideas and test one.',
-          'Ask for help. Owning your career does not mean doing it alone.',
+          'Keep it a living document. It should change as you learn what fits.',
+          'You own your career (not your manager, HR, or your parents). Filling this out just to please your boss misses the point.',
+          'Lean toward small action. Rough ideas you test beat polished plans you leave in a drawer.',
+          'Ask for help. Owning your career doesn\'t mean doing every part alone.',
         ],
       },
       {
         heading: '1. Why: Your Top 5 drivers in one sentence',
         paragraphs: [
-          'List your Top 5 drivers along with the key words stacked underneath them. Then write a single plain sentence that captures why those words matter together. Start with "I want a job where...", "I am most fulfilled when...", or "I do my best work when..."',
+          'List your Top 5 drivers along with the words stacked underneath them. Then write one plain sentence that ties them together. Start with "I want a job where...", "I\'m happiest at work when...", or "I do my best work when..."',
         ],
       },
       {
         heading: '2. What: Seven-minute brainstorm of possibilities',
         paragraphs: [
-          'Set a quiet timer for seven minutes and list as many possible outcomes as you can without editing yourself. These can be a skill you want to build, a project you want to lead, a role you want to explore, or a personal rhythm you want to protect. They do not have to follow the standard ladder.',
-          'When the timer stops, circle your top 5 ideas. You are not killing the rest; you are just choosing where to start.',
+          'Set a quiet timer for seven minutes and write down as many possible directions as you can without editing yourself. They can be a skill you want to build, a project you want to lead, a role you want to test, or a weekly schedule you want to protect. They don\'t have to follow the standard ladder.',
+          'When the timer stops, circle your top 5 ideas. You aren\'t throwing away the rest; you\'re just picking where to start.',
         ],
       },
       {
-        heading: '3. How: Vet your ideas and prototype before committing',
+        heading: '3. How: Prototype before you bet the year on it',
         paragraphs: [
-          'Most people get stuck moving from ideas to action for two reasons: they commit years to a path they never tested, or they love an idea and have no clue what step one looks like. Before enrolling in law school, talk to three lawyers about their actual Tuesdays. Before quitting to move cities, spend a long weekend living there.',
-          'My MBA professor Daniel Snow (now at Oxford) taught a fast test called Personal Prototyping: write out your pros and cons, then ask yourself, "If I were forced to choose in the next 10 seconds, which option would I pick?" Live mentally inside that decision for 72 hours and notice how it actually feels. Then vet each top idea against five quick checks:',
+          'People usually stall out for two reasons: they commit years to a path they never tested, or they like an idea and have no clue what step one looks like. Before enrolling in law school, talk to three lawyers about their ordinary Tuesdays. Before moving cities, spend a long weekend living there.',
+          'My MBA professor Daniel Snow (now at Oxford) taught a quick test called Personal Prototyping: write out your pros and cons, then ask yourself, "If I were forced to choose in the next 10 seconds, which option would I pick?" Sit mentally inside that choice for 72 hours and notice how it feels. Then run each top idea past five quick checks:',
         ],
         bullets: [
-          'Fulfillment: Do I actually know I would enjoy this, or am I guessing?',
-          'Feasible: Can I realistically pull off a version of this right now?',
-          'Validation: Will this move my unmet drivers up, or just look good on LinkedIn?',
+          'Fulfillment: Do I know I\'d enjoy this, or am I guessing?',
+          'Feasible: Can I pull off a small version of this right now?',
+          'Validation: Will this nudge my unmet drivers up, or just look good on LinkedIn?',
           'Enabled: Do I know the literal first step (a book, a person to shadow, a 15-minute coffee)?',
-          'Equipped: What skill, tool, or support am I missing, and who can help unlock it?',
+          'Equipped: What skill, tool, or support am I missing, and who could help me get it?',
         ],
       },
       {
-        heading: 'Now, Next, Later (and making it stick)',
+        heading: 'Now, Next, Later (and putting it on your calendar)',
         paragraphs: [
-          'Put your top ideas down the left side of one page and make three columns: Now (this month), Next (this quarter), and Later (this year). Your "Now" column should be super concrete and low-risk. Your "Later" column can stay loose.',
-          'Finally, do not tuck this sheet in a folder and forget it. Calendars beat to-do lists. Put 15 minutes on your calendar in 3 days to edit what feels off, then set check-ins at 1 week, 1 month, and every 3 months after that.',
+          'Put your top ideas down the left side of one page and make three columns: Now (this month), Next (this quarter), and Later (this year). Keep your "Now" column concrete and low-risk. Your "Later" column can stay loose.',
+          'Calendars beat to-do lists. Put 15 minutes on your calendar in 3 days to edit what feels off, then set short check-ins at 1 week, 1 month, and every 3 months after that.',
         ],
       },
     ],
+    nextStep: {
+      prompt:
+        'Pick one unmet card from your Top 5 and turn it into a 14-day test with a calendar reminder.',
+      ctaLabel: 'Build a Two-Week Test',
+      target: '/tools',
+    },
   },
   {
-    id: 'four-truths',
-    tag: 'For Managers',
+    id: 'upskill-alignment',
+    tag: 'Upskilling & Clarity',
     readTime: '5 min read',
-    title: '4 Truths for Impactful Career Conversations',
+    title: 'Upskilling & Role Clarity: 3 Questions That Fix Misalignment',
     subtitle:
-      'What actually separates a great 1:1 career talk from an awkward performance check-in.',
-    updatedNote: 'Updated for 2026 (including revising the outdated 2010 "$75k happiness" stat).',
+      'Pick skills that match your drivers and use three plain questions from Google Research Sprints to get on the same page with your manager.',
+    updatedNote: 'Updated for 2026 from the Groove Upskill Field Guide and alignment notes.',
     sections: [
       {
-        heading: '1. Keep career separate from performance',
+        heading: 'Learn on live work before buying another course',
         paragraphs: [
-          'Performance looks backward at how an employee helped the company. Career looks forward at what the employee wants to learn, build, and experience next. Mixing them together ruins both, because nobody feels safe dreaming out loud while waiting to hear their rating.',
-          'Block at least 45 minutes dedicated only to career, at least every six months (quarterly is better). Simply saying, "I want to spend this time listening to what matters to you," already sets you apart from most managers.',
+          'With AI tools changing what\'s worth learning every few months, stockpiling generic certificates rarely moves the needle on how your week feels. Start from your Top 5 cards instead. If "Learning" or "Impact" is sitting low, ask what live project inside your current team would force you to pick up a skill you want in the next 30 days.',
+          'Before you carve out that stretch project, make sure you and your manager agree on what success looks like in your current role. Otherwise, adding a new skill stretch just piles extra work on top of unclear expectations.',
         ],
       },
-      {
-        heading: '2. Skip the five-year crystal ball',
-        paragraphs: [
-          'When you ask someone where they want to be in five years, they usually name whatever title sits one rung above them so they sound ambitious. With AI and markets reshaping roles every year, five-year titles are guesswork anyway. Start with "What matters most in your career right now?" and let specific roles follow from their drivers.',
-        ],
-      },
-      {
-        heading: '3. Talk about more than compensation',
-        paragraphs: [
-          'Pay matters, especially when someone feels underpaid or stretched financially. (Older articles used to claim happiness stopped rising past $75,000, though newer research showed money keeps helping well past that.) Still, compensation alone will not rescue a miserable week.',
-          'When I was picking an MBA program, one school had an average starting salary over $50k higher than another. Digging in, most of that gap came from 80-hour investment banking jobs in New York. With three young kids at home, base salary was not the whole scorecard. Flexibility, trust, autonomy, and learning are what make people excited to stay.',
-        ],
-      },
-      {
-        heading: '4. Build small experiments inside their current role',
-        paragraphs: [
-          'When I managed a call center of around 80 people, I asked one of my call managers what he actually wanted to grow into. He told me he was drawn to organizational design and development. I wrote it down. Over the next several months, I carved out small org-design problems inside our 80-person team for him to tackle. He solved real problems for us while practicing the exact craft he wanted next.',
-          'Your people are going to grow with or without you. You can either help them test small experiments on your team, or wave goodbye when they leave to find them somewhere else.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'role-clarity-three-questions',
-    tag: 'Role Clarity & Alignment',
-    readTime: '5 min read',
-    title: '3 Simple Questions to Fix Team Misalignment',
-    subtitle:
-      'A fast, human framework from Google Research Sprints for getting on the same page with your manager, direct reports, or partner.',
-    updatedNote: 'Distilled from Ryan’s 2020 Groove alignment and Management by Design drafts.',
-    sections: [
       {
         heading: 'Why alignment needs a shared moving platform',
         paragraphs: [
           'Misalignment wears people down the way bad tire alignment shreds rubber. In physics, if you put out-of-sync metronomes on a solid table, they stay chaotic forever. Put them on a light board rolling on two cans (a shared moving platform) and they sync up within a minute.',
-          'Conversations and living one-page documents act as that shared platform at work. One of the biggest reasons smart employees miss expectations is not laziness. They simply lack context on what success actually looks like today.',
+          'Honest conversations and living one-page documents act as that shared platform at work. When smart employees miss expectations, it\'s rarely laziness. Usually they just lack clear context on what matters most this quarter.',
         ],
       },
       {
         heading: 'The 3 questions',
         paragraphs: [
-          'Based on Google’s Research Sprint interview structure, these three plain questions move any 1:1 from surface status updates to real clarity:',
+          'Adapted from Google\'s Research Sprint interview structure, these three plain questions move a 1:1 from status updates to clarity:',
         ],
         bullets: [
-          '1. What are you trying to accomplish? (Variations: What does success look like for you this quarter? What does your real week look like?)',
-          '2. How is that going today? (Variations: What is working well? Where are you hitting friction?)',
-          '3. What could be better? (Variations: If you woke up tomorrow and the biggest blocker was gone, how would you know? What could I do to help?)',
+          '1. What are you trying to accomplish? (Or: What does success look like for you this quarter? What does your week look like right now?)',
+          '2. How is that going today? (Or: What is working well? Where are you hitting friction?)',
+          '3. What could be better? (Or: If you woke up tomorrow and the biggest blocker was gone, how would you know? What could I do to help?)',
         ],
       },
       {
         heading: 'How to ask so people tell you the truth',
         paragraphs: [
-          'Prime the conversation upfront: "I am genuinely trying to understand and make things better, so feel free to be blunt. You will not hurt my feelings."',
-          'Watch out for closed yes/no questions ("Did you like the new process?") and leading questions ("Do you agree that launch was a disaster?"). Start follow-ups with What, Why, or How, then stay quiet long enough for them to think.',
+          'Say it upfront: "I\'m genuinely trying to understand and make things better, so feel free to be blunt. You won\'t hurt my feelings."',
+          'Watch out for yes/no questions ("Did you like the new process?") and leading questions ("Do you agree that launch was rough?"). Start follow-ups with What, Why, or How, then stay quiet long enough for the other person to think.',
         ],
       },
     ],
+    nextStep: {
+      prompt:
+        'See how your Top 5 drivers translate into concrete manager asks, or rehearse the 1:1 ahead of time.',
+      ctaLabel: 'Explore Interactive Tools',
+      target: '/tools',
+    },
   },
 ];
 
-export const UPCOMING_PREMIUM_RESOURCES = [
+/**
+ * Live interactive tools built into the /tools workspace (included in Full Digital $29 and Physical + Digital $49).
+ */
+export const INTERACTIVE_TOOLS_OVERVIEW: InteractiveToolPreview[] = [
   {
     num: '01',
-    title: 'Personalized Top-5 Driver Field Guide',
+    title: 'Your Top-5 Field Guide',
     summary:
-      'Generated around your exact 5 drivers and the tensions between them (like Autonomy vs. Stability): what each driver looks like when fed vs. starved, early warning signs, and three 30-day experiments.',
+      'Assembled dynamically from your exact 5 cards: what each driver looks like when fed vs. starved, concrete asks to test with a manager, pairwise tension notes (like Stability next to Autonomy), and a Self-Determination Theory lens.',
   },
   {
     num: '02',
-    title: 'The "Before You Quit" Opportunity Audit',
+    title: 'Redesign My Week',
     summary:
-      'A step-by-step map to find hidden projects, lateral moves, and internal allies in your current company before jumping ship, with copy-paste email and Slack scripts.',
+      'Enter 6 to 10 recurring weekly responsibilities with rough hours, tag which Top 5 card each one feeds (or "Feeds nothing"), and adjust next week\'s hours inside the same total cap.',
   },
   {
     num: '03',
-    title: 'The Offer & Interview Scorecard',
+    title: 'Offer & Role Scorecard',
     summary:
-      'Turn your Top 5 cards into reverse-interview questions for hiring managers and peers so you never trade away your #1 driver for a slightly higher base salary.',
+      'Put your current job next to an internal move or outside offer across your Top 5. Unknowns stay visibly blank, generating reverse-interview questions and a "Consider the opposite" check.',
   },
   {
     num: '04',
-    title: 'When Everything Is Unmet (Burnout Triage)',
+    title: 'Two-Week Test & If-Then Builder',
     summary:
-      'Diagnose whether the gap is your job, your manager, your company, or your own boundaries, and pick the single card to lift 15% first.',
+      'Turn one unmet card into a reversible 14-day test. Log your predicted Needs Met score beforehand, write a "When [moment], I will [action]" plan, and export a Day-14 .ics calendar reminder.',
   },
   {
     num: '05',
-    title: 'Kitchen-Table Edition (Spouse & Partner Guide)',
+    title: 'Bring-Your-Own-AI Prompt Pack',
     summary:
-      'A 30-minute side-by-side conversation guide for comparing two Top-5 spreads and aligning career risks, pace, and family seasons.',
-  },
-  {
-    num: '06',
-    title: 'The Manager’s Quarterly Team Rhythm Kit',
-    summary:
-      'Pre-work invite messages, 45-minute 1:1 run-of-show, private notes sheet, and quarterly 15-minute check-in cadence for rolling Career Cards out to a team in one week.',
+      'Zero AI inside the card sort itself. Afterward, copy your sort (with checkboxes to strip private notes) into two anti-sycophancy coaching prompts or download groove-career-coach-skill.md for Claude, ChatGPT, or Gemini.',
   },
 ];

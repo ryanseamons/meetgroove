@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, type PanInfo } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, type PanInfo } from 'framer-motion';
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -15,7 +15,98 @@ import { CATEGORY_MAP, type CareerCard } from '../../data/deck';
 import { resolveCard, type DriverStack } from '../../lib/shareState';
 import { sfx } from '../../lib/sfx';
 import { GrooveMark, TopoOverlay } from '../Brand';
-import { CareerCardView, StackedDriverCard } from '../CareerCardView';
+import { CareerCardView } from '../CareerCardView';
+
+const HAND_DEALT_ANGLES = [-1.8, 1.4, -1.1, 1.7];
+const HAND_DEALT_X = [-3, 3, -2, 2.5];
+
+function HandDealtStack({
+  topCard,
+  stackedCards,
+  onClick,
+  onInspectStack,
+}: {
+  topCard: CareerCard;
+  stackedCards: CareerCard[];
+  onClick: () => void;
+  onInspectStack: () => void;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const visibleSubs = stackedCards.slice(0, 4);
+  const peekStep = 19;
+  const peekHeight = visibleSubs.length * peekStep;
+
+  return (
+    <div
+      className="relative inline-flex flex-col items-center"
+      style={{ paddingBottom: peekHeight }}
+    >
+      {visibleSubs.map((sub, idx) => {
+        const subCat = CATEGORY_MAP[sub.category];
+        const offset = (idx + 1) * peekStep;
+        const rot = prefersReducedMotion ? 0 : HAND_DEALT_ANGLES[idx % HAND_DEALT_ANGLES.length];
+        const shiftX = prefersReducedMotion ? 0 : HAND_DEALT_X[idx % HAND_DEALT_X.length];
+        return (
+          <motion.button
+            key={sub.id}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onInspectStack();
+            }}
+            initial={prefersReducedMotion ? false : { y: -8, opacity: 0 }}
+            animate={{ y: 0, x: shiftX, opacity: 0.97, rotate: rot }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { type: 'spring', stiffness: 320, damping: 24 }
+            }
+            className="absolute left-1 right-1 bottom-0 rounded-[11px] paper-texture border shadow-[0_7px_18px_rgba(0,0,0,0.32)] flex items-end justify-center pb-1 px-2 cursor-pointer hover:brightness-105"
+            style={{
+              height: 48,
+              bottom: peekHeight - offset,
+              zIndex: 6 - idx,
+              borderColor: subCat.accent,
+              borderBottomWidth: 3,
+            }}
+            title={`Stacked under ${topCard.word}: ${sub.word} (click to inspect)`}
+          >
+            <span
+              className="text-[11px] font-semibold truncate max-w-full"
+              style={{ color: subCat.accent }}
+            >
+              {sub.word}
+            </span>
+          </motion.button>
+        );
+      })}
+
+      <div className="relative z-10">
+        <CareerCardView
+          card={topCard}
+          size="sm"
+          tilt={prefersReducedMotion ? 0 : undefined}
+          onClick={onClick}
+          showCategoryDot
+        />
+        {stackedCards.length > 0 && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onInspectStack();
+            }}
+            className="absolute -top-2 -right-2 z-30 inline-flex items-center gap-1 rounded-full bg-[#0d253d] border border-[#f08d27]/70 px-2 py-0.5 text-[10px] font-mono font-medium text-[#ffd09b] shadow-md hover:bg-[#173a5e] transition-colors cursor-pointer"
+            title="Inspect or promote stacked cards"
+          >
+            <Layers className="w-3 h-3 text-[#f08d27]" />
+            +{stackedCards.length}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 interface StageNarrowTopFiveProps {
   topFive: DriverStack[];
@@ -162,8 +253,8 @@ export function StageNarrowTopFive({
           <p className="mt-1 text-sm text-slate-300 max-w-2xl">
             Drag the active card onto any Top 5 slot (upper half to{' '}
             <strong className="text-white">swap</strong>, lower edge to{' '}
-            <strong className="text-white">stack underneath</strong>), or use the quick buttons
-            below each card.
+            <strong className="text-white">stack underneath</strong>), or use the buttons below
+            each card.
           </p>
         </div>
 
@@ -239,7 +330,7 @@ export function StageNarrowTopFive({
           <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
             <div className="mb-4 flex items-center justify-between">
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">
-                Your Top 5 Drivers (click any +stack badge to fan open)
+                Your Top 5 Drivers (click a stacked pile to fan it open)
               </span>
               <span className="font-mono text-xs text-slate-400">
                 {remainingCount === 0
@@ -279,10 +370,9 @@ export function StageNarrowTopFive({
                       </div>
                     )}
 
-                    <StackedDriverCard
+                    <HandDealtStack
                       topCard={topCard}
                       stackedCards={subCards}
-                      size="sm"
                       onClick={() => {
                         if (subCards.length > 0) setInspectSlot(slotIdx);
                       }}
@@ -336,7 +426,7 @@ export function StageNarrowTopFive({
                     Next: map how well each driver is being met today
                   </h3>
                   <p className="mt-1 text-sm text-slate-300">
-                    Click any stack badge above to promote a tucked word, or rescue any card from Discarded.
+                    Click any stacked pile above to promote a tucked word, or bring any card back from Discarded.
                   </p>
                 </div>
                 <button
@@ -497,7 +587,7 @@ export function StageNarrowTopFive({
                 {resolveCard(topFive[inspectSlot].topId, customCards)?.word}
               </h3>
               <p className="mt-1 text-xs text-slate-300">
-                Keep the most accurate word on top. Promote any tucked word or unstack it below.
+                Keep the word that fits best on top. You can promote any tucked word or unstack it below.
               </p>
 
               <div className="mt-4 space-y-2.5">
@@ -574,7 +664,7 @@ export function StageNarrowTopFive({
                 Discarded Cards ({discardedIds.length})
               </h3>
               <p className="mt-1 text-xs text-slate-300">
-                Changed your mind? Bring any card back to the front of your Draw Pile.
+                Changed your mind? Send any card back to the front of your Draw Pile.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {discardedIds.length === 0 ? (

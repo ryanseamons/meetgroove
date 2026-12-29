@@ -3,51 +3,67 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Mail, X } from 'lucide-react';
 import { COMMERCE_CONFIG, hasLiveStripeLink } from '../config/commerce';
 
-export type ModalTopic = 'toolkit' | 'manager-kit' | 'workshop' | 'physical-deck' | null;
+export type ModalTopic =
+  | 'toolkit'
+  | 'physical-deck'
+  | 'manager-kit'
+  | 'team-pack'
+  | 'workshop'
+  | 'partner-invite'
+  | null;
 
-const TOPIC_META: Record<
-  Exclude<ModalTopic, null>,
-  {
-    title: string;
-    price: string;
-    subtitle: string;
-    buttonLabel: string;
-    showTeamFields?: boolean;
-    stripeUrl?: string;
-  }
-> = {
+type TopicMeta = {
+  title: string;
+  price: string;
+  subtitle: string;
+  buttonLabel: string;
+  showTeamFields?: boolean;
+  stripeUrl?: string;
+};
+
+const MANAGER_KIT_META: TopicMeta = {
+  title: 'Manager / Team Kit',
+  price: COMMERCE_CONFIG.offers.managerKit.price,
+  subtitle:
+    'One-time purchase for up to 10 people. Includes Full Digital access for your group, manager 1:1 facilitation notes, remote call tips, and a simple team rollout guide.',
+  buttonLabel: 'Request Manager / Team Kit',
+  showTeamFields: true,
+  stripeUrl: COMMERCE_CONFIG.offers.managerKit.stripePaymentLink,
+};
+
+const TOPIC_META: Record<Exclude<ModalTopic, null>, TopicMeta> = {
   toolkit: {
-    title: 'Career Clarity Toolkit',
+    title: 'Full Digital',
     price: COMMERCE_CONFIG.offers.clarityToolkit.price,
     subtitle:
-      'Includes the Past / Future / Present conversation guide, interactive 1-page Career Roadmap, print/PDF sheet, and calendar review reminders. No account required.',
-    buttonLabel: 'Continue to checkout',
+      'One-time purchase. Includes all 50 cards + write-ins, Top 5 stacking, Needs Met map, Live 2-Person Table, interactive /tools workspace, field guides, and the AI prompt pack.',
+    buttonLabel: 'Continue to checkout ($29)',
     stripeUrl: COMMERCE_CONFIG.offers.clarityToolkit.stripePaymentLink,
   },
-  'manager-kit': {
-    title: 'Manager & Team Kit',
-    price: COMMERCE_CONFIG.offers.managerKit.price,
+  'physical-deck': {
+    title: 'Physical Deck + Full Digital',
+    price: COMMERCE_CONFIG.offers.physicalDeck.price,
     subtitle:
-      'Up to 10 individual toolkits, manager 1:1 facilitation scripts, remote Zoom tips, and team rollout checklist.',
-    buttonLabel: 'Request Team Kit access',
-    showTeamFields: true,
-    stripeUrl: COMMERCE_CONFIG.offers.managerKit.stripePaymentLink,
+      'In stock and shipping now. Matte-navy printed box with 50 cards (US shipping included) plus everything in Full Digital.',
+    buttonLabel: 'Order Physical Deck ($49)',
+    stripeUrl: COMMERCE_CONFIG.offers.physicalDeck.stripePaymentLink,
   },
+  'manager-kit': MANAGER_KIT_META,
+  'team-pack': MANAGER_KIT_META,
   workshop: {
-    title: 'Live Team Workshop',
+    title: 'Live Workshops',
     price: COMMERCE_CONFIG.offers.workshop.price,
     subtitle:
       '90-minute facilitated Career Clarity session for up to 20 people (remote or in-person). Tell Ryan a bit about your team and timeline.',
     buttonLabel: 'Send workshop inquiry',
     showTeamFields: true,
   },
-  'physical-deck': {
-    title: 'Physical Career Cards Deck + Digital Toolkit',
-    price: COMMERCE_CONFIG.offers.physicalDeck.price,
+  'partner-invite': {
+    title: 'Invite a manager, partner, or coach',
+    price: 'Direct note',
     subtitle:
-      'In stock and shipping now. Matte-navy topographic box, 50 tactile cards, 2 anchor cards, US shipping included, plus instant access to the full $29 digital toolkit.',
-    buttonLabel: 'Order Physical Deck ($49)',
-    stripeUrl: COMMERCE_CONFIG.offers.physicalDeck.stripePaymentLink,
+      'Want help setting up a 2-person conversation or sharing Groove with someone on your team? Drop a note and Ryan can send a quick setup link.',
+    buttonLabel: 'Send request',
   },
 };
 
@@ -66,7 +82,7 @@ export function InquiryModal({
 
   if (!topic) return null;
   const meta = TOPIC_META[topic];
-  const liveStripe = meta.stripeUrl && hasLiveStripeLink(meta.stripeUrl);
+  const liveStripe = Boolean(meta.stripeUrl && hasLiveStripeLink(meta.stripeUrl));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,13 +92,12 @@ export function InquiryModal({
       return;
     }
 
-    // Save locally so nothing is ever lost during preview
     try {
       const existing = JSON.parse(localStorage.getItem('groove_inquiries') || '[]');
       existing.push({ topic, name, email, company, notes, createdAt: new Date().toISOString() });
       localStorage.setItem('groove_inquiries', JSON.stringify(existing));
     } catch {
-      // ignore
+      // ignore storage errors
     }
 
     if (COMMERCE_CONFIG.formEndpoint) {
@@ -101,19 +116,19 @@ export function InquiryModal({
   };
 
   const mailtoHref = `mailto:${COMMERCE_CONFIG.contactEmail}?subject=${encodeURIComponent(
-    `[Groove] ${meta.title}${company ? ` — ${company}` : ''}`,
+    `[Groove] ${meta.title}${company ? ` (${company})` : ''}`,
   )}&body=${encodeURIComponent(
     `Name: ${name}\nEmail: ${email}\nTeam/Company: ${company || 'N/A'}\n\nNotes:\n${notes || '(none)'}`,
   )}`;
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#081B2E]/70 backdrop-blur-xs">
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 12 }}
+          initial={{ opacity: 0, scale: 0.96, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 12 }}
-          className="relative w-full max-w-lg rounded-2xl border border-white/15 bg-[#0e2338] p-6 sm:p-7 shadow-2xl text-slate-100"
+          exit={{ opacity: 0, scale: 0.96, y: 10 }}
+          className="relative w-full max-w-lg rounded-2xl border border-[#0D1F33]/15 bg-[#FAF7F0] p-6 sm:p-7 shadow-[0_24px_60px_rgba(5,14,24,0.42)] text-[#0D1F33]"
         >
           <button
             type="button"
@@ -121,7 +136,7 @@ export function InquiryModal({
               setSubmitted(false);
               onClose();
             }}
-            className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
+            className="absolute right-4 top-4 rounded-lg p-1.5 text-[#4A5B6E] hover:bg-[#0D1F33]/8 hover:text-[#0D1F33] cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -129,22 +144,22 @@ export function InquiryModal({
 
           {submitted ? (
             <div className="py-4 space-y-4 text-center">
-              <CheckCircle2 className="w-11 h-11 text-[#85B82F] mx-auto" />
-              <h3 className="font-[var(--font-display)] text-xl font-bold text-white">
+              <CheckCircle2 className="w-11 h-11 text-[#6CA13B] mx-auto" />
+              <h3 className="font-[var(--font-display)] text-xl font-bold text-[#0D1F33]">
                 {topic === 'physical-deck' ? 'Order request received' : 'Request saved'}
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed max-w-sm mx-auto">
+              <p className="text-sm text-[#4A5B6E] leading-relaxed max-w-sm mx-auto">
                 {COMMERCE_CONFIG.formEndpoint
                   ? topic === 'physical-deck'
-                    ? `Thanks ${name || 'there'}. Your physical deck order request is in. Ryan will follow up at ${email} with shipping and checkout.`
-                    : `Thanks ${name || 'there'}. Saved and sent to Ryan; he will follow up at ${email}.`
-                  : `Saved your details locally. To send directly to Ryan's inbox right now, click the email link below.`}
+                    ? `Thanks${name ? `, ${name}` : ''}. Your physical deck request is in. Ryan will follow up at ${email} with shipping and checkout details.`
+                    : `Thanks${name ? `, ${name}` : ''}. Sent to Ryan, and he'll follow up at ${email}.`
+                  : `Saved your details locally. To email Ryan right now, use the link below.`}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 {!COMMERCE_CONFIG.formEndpoint && (
                   <a
                     href={mailtoHref}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#f08d27] px-5 py-2.5 text-sm font-semibold text-[#081b2e] hover:bg-[#ff9f3c]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#F08D27] px-5 py-2.5 text-sm font-semibold text-[#0D1F33] hover:bg-[#e5801b]"
                   >
                     <Mail className="w-4 h-4" />
                     Email Ryan directly
@@ -156,7 +171,7 @@ export function InquiryModal({
                     setSubmitted(false);
                     onClose();
                   }}
-                  className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 cursor-pointer"
+                  className="rounded-full border border-[#0D1F33]/15 px-5 py-2.5 text-sm font-medium text-[#0D1F33] hover:bg-[#0D1F33]/6 cursor-pointer"
                 >
                   Done
                 </button>
@@ -166,78 +181,78 @@ export function InquiryModal({
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <div className="flex items-center gap-2.5 mb-1">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#f08d27]">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#B85D0E]">
                     {meta.price}
                   </span>
                 </div>
-                <h3 className="font-[var(--font-display)] text-xl font-bold text-white">
+                <h3 className="font-[var(--font-display)] text-xl font-bold text-[#0D1F33]">
                   {meta.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">{meta.subtitle}</p>
+                <p className="mt-1.5 text-sm text-[#4A5B6E] leading-relaxed">{meta.subtitle}</p>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <label className="block space-y-1 text-xs font-medium text-slate-300">
-                  Your name
+                <label className="block space-y-1 text-xs font-medium text-[#0D1F33]">
+                  Name
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Rivera"
-                    className="w-full rounded-lg border border-white/15 bg-[#081828] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#f08d27] focus:outline-none"
+                    placeholder="Your name"
+                    className="w-full rounded-lg border border-[#0D1F33]/15 bg-[#F4EFE6] px-3 py-2 text-sm text-[#0D1F33] placeholder:text-[#4A5B6E]/65 focus:border-[#F08D27] focus:outline-none"
                   />
                 </label>
-                <label className="block space-y-1 text-xs font-medium text-slate-300">
+                <label className="block space-y-1 text-xs font-medium text-[#0D1F33]">
                   Email
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@company.com"
-                    className="w-full rounded-lg border border-white/15 bg-[#081828] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#f08d27] focus:outline-none"
+                    placeholder="you@example.com"
+                    className="w-full rounded-lg border border-[#0D1F33]/15 bg-[#F4EFE6] px-3 py-2 text-sm text-[#0D1F33] placeholder:text-[#4A5B6E]/65 focus:border-[#F08D27] focus:outline-none"
                   />
                 </label>
               </div>
 
               {meta.showTeamFields && (
-                <label className="block space-y-1 text-xs font-medium text-slate-300">
+                <label className="block space-y-1 text-xs font-medium text-[#0D1F33]">
                   Company &amp; team size
                   <input
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Acme Corp · ~12 people"
-                    className="w-full rounded-lg border border-white/15 bg-[#081828] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#f08d27] focus:outline-none"
+                    placeholder="Your company or team"
+                    className="w-full rounded-lg border border-[#0D1F33]/15 bg-[#F4EFE6] px-3 py-2 text-sm text-[#0D1F33] placeholder:text-[#4A5B6E]/65 focus:border-[#F08D27] focus:outline-none"
                   />
                 </label>
               )}
 
-              <label className="block space-y-1 text-xs font-medium text-slate-300">
+              <label className="block space-y-1 text-xs font-medium text-[#0D1F33]">
                 {topic === 'physical-deck'
-                  ? 'Shipping address & quantity (Optional)'
-                  : 'Anything helpful to know? (Optional)'}
+                  ? 'Shipping address & quantity (optional)'
+                  : 'Anything helpful to know? (optional)'}
                 <textarea
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={
                     topic === 'physical-deck'
-                      ? '1 deck (or multiple for your team) + US shipping address...'
-                      : 'Upcoming offsite date, team context, or goals...'
+                      ? '1 deck (or more for your team) and your US shipping address'
+                      : 'Upcoming offsite date, team context, or questions'
                   }
-                  className="w-full rounded-lg border border-white/15 bg-[#081828] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#f08d27] focus:outline-none"
+                  className="w-full rounded-lg border border-[#0D1F33]/15 bg-[#F4EFE6] px-3 py-2 text-sm text-[#0D1F33] placeholder:text-[#4A5B6E]/65 focus:border-[#F08D27] focus:outline-none"
                 />
               </label>
 
               <div className="flex items-center justify-between pt-2">
-                <span className="text-[11px] font-mono text-slate-500">
-                  No spam · direct to Ryan
+                <span className="text-[11px] font-mono text-[#4A5B6E]">
+                  Direct to Ryan · no mailing list
                 </span>
                 <button
                   type="submit"
-                  className="rounded-full bg-[#f08d27] px-5 py-2.5 text-sm font-semibold text-[#081b2e] hover:bg-[#ff9f3c] transition-colors cursor-pointer"
+                  className="rounded-full bg-[#F08D27] px-5 py-2.5 text-sm font-semibold text-[#0D1F33] hover:bg-[#e5801b] transition-colors cursor-pointer"
                 >
                   {meta.buttonLabel}
                 </button>

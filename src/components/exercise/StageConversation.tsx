@@ -72,8 +72,8 @@ export function StageConversation({
             Spotlight one driver at a time
           </h2>
           <p className="mt-1 text-sm text-slate-300 max-w-2xl">
-            Click any of your Top 5 cards to lift it to center stage. Use this on your own to
-            prepare, or share a live Partner View link alongside Zoom.
+            Click any of your Top 5 cards to bring it into focus. Use this solo to prep, or share a
+            live Partner View link alongside Zoom.
           </p>
         </div>
 
@@ -218,8 +218,8 @@ export function StageConversation({
             )}
             <p className="mt-3 text-sm text-slate-300 leading-relaxed">
               {activeStack.metScore < 45
-                ? `You placed ${activeCard.word} toward "Needs Not Met." Spend extra time on what would move this up even a little over the next 30 days.`
-                : `You placed ${activeCard.word} in a healthy spot today. Talk about what keeps it working and how to protect it as your role evolves.`}
+                ? `You placed ${activeCard.word} toward "Needs Not Met." Spend extra time on what could move this up even a little over the next 30 days.`
+                : `You placed ${activeCard.word} in a good spot today. Talk through what's keeping it working and how to protect it as your role changes.`}
             </p>
           </div>
 
@@ -261,9 +261,9 @@ export function StageConversation({
                   &ldquo;{CONVERSATION_FRAMEWORK.goldenQuestion}&rdquo;
                 </p>
                 <p className="mt-2 text-xs text-slate-300 leading-relaxed">
-                  People often think they are coaching when they are actually giving advice. Stay
-                  curious and ask what <strong>{activeCard.word}</strong> means in their words before
-                  suggesting solutions.
+                  It&apos;s easy to slip into giving advice when you mean to coach. Stay curious
+                  and ask what <strong>{activeCard.word}</strong> means in their words before
+                  jumping to fixes.
                 </p>
               </div>
               <div className="border-t border-white/10 pt-4 space-y-2.5">
@@ -280,8 +280,8 @@ export function StageConversation({
                 </ul>
               </div>
               <div className="border-t border-white/10 pt-4 text-xs text-slate-400 leading-relaxed">
-                This is a forward-looking career conversation, not a performance review. Dedicate at
-                least 45 minutes and keep compensation talk separate.
+                Set aside 30 to 45 minutes for a forward-looking career conversation, and keep
+                performance reviews and pay discussions in a separate meeting.
               </div>
             </div>
           ) : (
@@ -305,7 +305,7 @@ export function StageConversation({
                       rows={4}
                       value={note.meaning}
                       onChange={(e) => onUpdateNote(activeCard.id, 'meaning', e.target.value)}
-                      placeholder={`Write what ${activeCard.word.toLowerCase()} actually looks like in a great week...`}
+                      placeholder={`Write what ${activeCard.word.toLowerCase()} looks like in a good week...`}
                       className="w-full rounded-xl border border-white/15 bg-[#08192b] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#f08d27] focus:outline-none"
                     />
                   </label>
@@ -328,10 +328,10 @@ export function StageConversation({
           {/* Next Step CTA */}
           <div className="rounded-2xl border border-[#f08d27]/35 bg-gradient-to-br from-[#f08d27]/12 to-transparent p-5 space-y-3">
             <h4 className="font-[var(--font-display)] text-base font-bold text-white">
-              Turn these insights into experiments
+              Turn your notes into small experiments
             </h4>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Your Top 5 drivers carry directly into the 1-Page Career Roadmap (Why • What • How +
+              Your Top 5 drivers carry right into the 1-Page Career Roadmap (Why, What, How +
               Now / Next / Later) with print PDF and calendar reminders.
             </p>
             <button

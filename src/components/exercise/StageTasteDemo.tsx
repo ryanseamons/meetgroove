@@ -7,8 +7,6 @@ import {
   ChevronUp,
   Lock,
   Package,
-  Sparkles,
-  Unlock,
 } from 'lucide-react';
 import { CARD_MAP, CATEGORY_MAP } from '../../data/deck';
 import { COMMERCE_CONFIG } from '../../config/commerce';
@@ -19,7 +17,7 @@ import type { ModalTopic } from '../InquiryModal';
 
 /**
  * 10-card cross-category sample (2 from each of the 5 Groove categories)
- * for the free 3-minute "Taste the Deck" experience.
+ * for the free 2-minute 10-Card Sample experience.
  */
 export const TASTE_CARD_IDS = [
   'integrity',
@@ -88,11 +86,11 @@ export function StageTasteDemo({ onOpenModal, onUnlockPreview }: StageTasteDemoP
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
         <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-300">
           <span className="rounded-full bg-[#f08d27]/20 border border-[#f08d27]/45 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#ffd09b]">
-            Free 10-Card Taste
+            Free 10-Card Sample
           </span>
           <span>
-            2 cards from each of the 5 Groove categories. Full 50-card deck, stacking, Live Table,
-            and Roadmap unlock with the Toolkit ($29) or Physical Deck ($49).
+            2 cards from each of the 5 Groove categories. All 50 cards, stacking, the Live 2-Person
+            Table, and the Tools workspace come with Full Digital ($29) or the Physical Deck ($49).
           </span>
         </div>
 
@@ -100,10 +98,10 @@ export function StageTasteDemo({ onOpenModal, onUnlockPreview }: StageTasteDemoP
           type="button"
           onClick={onUnlockPreview}
           className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-mono text-slate-300 hover:border-[#64d9ff]/60 hover:text-[#64d9ff] transition-colors cursor-pointer shrink-0"
-          title="Unlock the full 50-card experience in preview mode"
+          title="Preview the full 50-card deck"
         >
-          <Unlock className="w-3 h-3" />
           Preview full 50-card deck
+          <ArrowRight className="w-3 h-3" />
         </button>
       </div>
 
@@ -112,13 +110,13 @@ export function StageTasteDemo({ onOpenModal, onUnlockPreview }: StageTasteDemoP
           <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#f08d27]">
-                Quick Taste · 2 Minutes · Free
+                10-Card Sample · About 2 Minutes · Free
               </span>
               <h1 className="mt-1 font-[var(--font-display)] text-2xl sm:text-3xl font-bold tracking-tight text-white">
                 Pick the 3 words that pull at you most right now
               </h1>
               <p className="mt-1 text-sm text-slate-300 max-w-2xl">
-                No definitions are printed on the cards on purpose. You decide what each word means
+                There are no definitions on the cards on purpose. You decide what each word means
                 to you.
               </p>
             </div>
@@ -282,22 +280,22 @@ export function StageTasteDemo({ onOpenModal, onUnlockPreview }: StageTasteDemoP
             </div>
           </div>
 
-          {/* Instant Reflection + Paid Full Deck Upgrade Gate */}
+          {/* Full Deck Upgrade Gate */}
           <div className="rounded-3xl border-2 border-[#f08d27]/55 bg-gradient-to-br from-[#122b45] via-[#0c2035] to-[#091829] p-6 sm:p-8 space-y-6 shadow-2xl">
             <div className="max-w-2xl space-y-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#f08d27]">
                 <Lock className="w-3.5 h-3.5" />
-                40 more cards + the full Clarity System wait inside
+                40 more cards and the full workspace
               </span>
               <h3 className="font-[var(--font-display)] text-2xl sm:text-3xl font-bold text-white">
                 {lowestWord
-                  ? `You just saw a signal on ${lowestWord}. Now go all the way.`
-                  : 'That was 10 cards. The real clarity happens with all 50.'}
+                  ? `Would ${lowestWord} still make your Top 5?`
+                  : 'Would these 3 still make your Top 5?'}
               </h3>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                With only 10 words, you get a quick pulse. With the full 50-card deck across all 5
-                categories, tuck-under stacking, a live 2-person Zoom table, and your 1-page Career
-                Roadmap, you leave with clear words and concrete 30-day experiments.
+                {lowestWord
+                  ? `You picked 3 out of 10 cards so far, and ${lowestWord} landed under Needs Not Met. The other 40 cards are where you find out what it's competing with.`
+                  : 'You picked 3 out of 10 cards so far. The other 40 cards are where you find out what those priorities are competing with.'}
               </p>
             </div>
 
@@ -316,19 +314,20 @@ export function StageTasteDemo({ onOpenModal, onUnlockPreview }: StageTasteDemoP
                   <ul className="space-y-1.5 text-xs sm:text-sm text-slate-300">
                     <li className="flex gap-2">
                       <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                      All 50 Career Cards + write-in cards + tuck-under stacking
+                      All 50 Career Cards, write-in cards, and Top 5 stacking
                     </li>
                     <li className="flex gap-2">
                       <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                      Live 2-person synced table for Zoom 1:1s + PNG export
+                      Needs Met map, PNG export, and Live 2-Person Table for Zoom 1:1s
                     </li>
                     <li className="flex gap-2">
                       <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                      1-Page Career Roadmap (PDF, Markdown, .ics reminders)
+                      Tools workspace: Top-5 Field Guide, Redesign My Week, Offer Scorecard,
+                      Two-Week Test, and AI Prompt Pack
                     </li>
                     <li className="flex gap-2">
                       <Check className="w-4 h-4 text-[#85B82F] shrink-0 mt-0.5" />
-                      Complete Groove Guides library (Conversation, Roadmap, Role Clarity)
+                      1-Page Career Roadmap (PDF, Markdown, .ics reminders) and all Groove guides
                     </li>
                   </ul>
                 </div>
@@ -341,13 +340,13 @@ export function StageTasteDemo({ onOpenModal, onUnlockPreview }: StageTasteDemoP
                 </button>
               </div>
 
-              {/* $49 Physical + Digital (Best Value) */}
+              {/* $49 Physical + Digital */}
               <div className="rounded-2xl border-2 border-[#f08d27] bg-[#122a43] p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-3">
                   <div className="flex items-baseline justify-between">
                     <div>
                       <span className="font-mono text-[10px] uppercase tracking-wider text-[#f08d27]">
-                        Best Value · In Stock
+                        In Stock · Ships in the US
                       </span>
                       <h4 className="font-[var(--font-display)] text-lg font-bold text-white flex items-center gap-1.5">
                         <Package className="w-4 h-4 text-[#f08d27]" />
@@ -361,19 +360,20 @@ export function StageTasteDemo({ onOpenModal, onUnlockPreview }: StageTasteDemoP
                   <ul className="space-y-1.5 text-xs sm:text-sm text-slate-200">
                     <li className="flex gap-2">
                       <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
-                      Everything in the $29 Digital Toolkit immediately
+                      Everything in Full Digital ($29) right away, including the Tools workspace
+                      and AI Prompt Pack
                     </li>
                     <li className="flex gap-2">
                       <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
-                      Physical matte-navy 50-card Groove deck shipped to you
+                      Physical matte-navy 50-card Groove deck shipped to your door
                     </li>
                     <li className="flex gap-2">
                       <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
-                      US shipping included (only $20 more than digital)
+                      US shipping included ($20 more than digital on its own)
                     </li>
                     <li className="flex gap-2">
                       <Check className="w-4 h-4 text-[#f08d27] shrink-0 mt-0.5" />
-                      Keep on your desk for 1:1s, mentors, or family conversations
+                      Handy on your desk for 1:1s, mentoring, or kitchen-table talks
                     </li>
                   </ul>
                 </div>
@@ -388,14 +388,14 @@ export function StageTasteDemo({ onOpenModal, onUnlockPreview }: StageTasteDemoP
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-400">
-              <span>Zero accounts or subscriptions. One-time purchase.</span>
+              <span>One-time purchase. No account or subscription needed.</span>
               <button
                 type="button"
                 onClick={onUnlockPreview}
                 className="inline-flex items-center gap-1 font-mono text-[#64d9ff] hover:underline cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                Test the full 50-card deck in preview mode →
+                Preview full 50-card deck
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>

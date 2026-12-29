@@ -12,7 +12,7 @@ function escapeIcsText(text: string): string {
 }
 
 /**
- * Generates an RFC-5545 .ics calendar file for Groove's exact review cadence:
+ * Generates an RFC-5545 .ics calendar file for Groove's review schedule:
  * +3 days, +1 week, +1 month, and +3 months.
  */
 export function buildRoadmapCalendarIcs(session: GrooveSessionState): string {
@@ -45,7 +45,7 @@ export function buildRoadmapCalendarIcs(session: GrooveSessionState): string {
     {
       offsetDays: 90,
       summary: 'Quarterly Career Conversation & Card Check-In',
-      description: `Revisit your Top 5 drivers and schedule a 45-minute forward-looking career conversation with your manager or mentor.\n\nVisit https://meetgroove.com/cards\n\nPrevious Top 5: ${topWords}`,
+      description: `Revisit your Top 5 drivers and book a 30 to 45 minute career conversation with your manager or mentor.\n\nVisit https://meetgroove.com/cards\n\nPrevious Top 5: ${topWords}`,
     },
   ];
 
@@ -80,13 +80,13 @@ export function buildRoadmapMarkdown(session: GrooveSessionState): string {
   lines.push('# My Career Roadmap (Groove Career Clarity)');
   lines.push(`*Generated ${new Date().toLocaleDateString()} · meetgroove.com*`);
   lines.push('');
-  lines.push('## 1. Why — My Top 5 Career Drivers');
+  lines.push('## 1. Why: My Top 5 Career Drivers');
   session.topFive.forEach((stack, idx) => {
     const top = resolveCard(stack.topId, session.customCards)?.word ?? stack.topId;
     const subs = stack.stackedIds.map((id) => resolveCard(id, session.customCards)?.word).filter(Boolean);
     const status = stack.metScore >= 68 ? 'Mostly Met' : stack.metScore >= 40 ? 'Mixed' : 'Needs Attention';
     const stackText = subs.length ? ` (stacked: ${subs.join(', ')})` : '';
-    lines.push(`${idx + 1}. **${top}**${stackText} — *${status}*`);
+    lines.push(`${idx + 1}. **${top}**${stackText} (${status})`);
   });
   lines.push('');
   if (session.whySentence.trim()) {
@@ -95,22 +95,22 @@ export function buildRoadmapMarkdown(session: GrooveSessionState): string {
   }
   const circled = session.brainstormItems.filter((b) => b.circled);
   if (circled.length > 0) {
-    lines.push('## 2. What — Ideal State Possibilities');
+    lines.push('## 2. What: Ideal State Possibilities');
     circled.forEach((item) => lines.push(`- ${item.text}`));
     lines.push('');
   }
   if (session.experiments.length > 0) {
-    lines.push('## 3. How — Career Experiments (Now / Next / Later)');
+    lines.push('## 3. How: Career Experiments (Now / Next / Later)');
     lines.push('');
     lines.push('| Ideal State | Now (This Month) | Next (This Quarter) | Later (This Year) |');
     lines.push('| --- | --- | --- | --- |');
     session.experiments.forEach((exp) => {
-      const clean = (s: string) => (s || '—').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+      const clean = (s: string) => (s || '-').replace(/\|/g, '\\|').replace(/\n/g, ' ');
       lines.push(`| ${clean(exp.outcome)} | ${clean(exp.now)} | ${clean(exp.next)} | ${clean(exp.later)} |`);
     });
     lines.push('');
   }
   lines.push('---');
-  lines.push('Next review cadence: 3 days · 1 week · 1 month · 3 months');
+  lines.push('Next review dates: 3 days, 1 week, 1 month, and 3 months');
   return lines.join('\n');
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ArrowRight,
   CalendarPlus,
   Check,
   Copy,
@@ -11,6 +12,7 @@ import {
   RotateCcw,
   Star,
   Trash2,
+  Wrench,
 } from 'lucide-react';
 import {
   CATEGORY_MAP,
@@ -31,6 +33,7 @@ interface StageRoadmapProps {
   onUpdateExperiment: (id: string, patch: Partial<RoadmapExperiment>) => void;
   onToggleVetting: (id: string, key: keyof RoadmapExperiment['checks']) => void;
   onBackToConversation: () => void;
+  onOpenTools?: () => void;
 }
 
 export function StageRoadmap({
@@ -42,6 +45,7 @@ export function StageRoadmap({
   onUpdateExperiment,
   onToggleVetting,
   onBackToConversation,
+  onOpenTools,
 }: StageRoadmapProps) {
   const [draftIdea, setDraftIdea] = useState('');
   const [secondsLeft, setSecondsLeft] = useState(7 * 60);
@@ -119,8 +123,8 @@ export function StageRoadmap({
             Create hypotheses and test them
           </h2>
           <p className="mt-1 text-sm text-slate-300 max-w-2xl">
-            Forget rigid five-year plans. Use <strong>Why • What • How</strong> and{' '}
-            <strong>Now • Next • Later</strong> to turn your Top 5 drivers into small, low-risk
+            Skip rigid five-year plans. Use <strong>Why, What, and How</strong> alongside{' '}
+            <strong>Now, Next, and Later</strong> to turn your Top 5 drivers into small, low-risk
             career experiments.
           </p>
         </div>
@@ -262,7 +266,7 @@ export function StageRoadmap({
           </div>
         </section>
 
-        {/* SECTION 2: WHAT — 7-MINUTE IDEAL STATE BRAINSTORM */}
+        {/* SECTION 2: WHAT (7-MINUTE IDEAL STATE BRAINSTORM) */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-2">
             <div>
@@ -339,7 +343,7 @@ export function StageRoadmap({
           <div className="flex flex-wrap gap-2">
             {session.brainstormItems.length === 0 ? (
               <p className="text-xs text-slate-400 italic">
-                Add a few possibilities above. Do not filter yourself yet.
+                Add a few possibilities above. Don&apos;t filter yourself yet.
               </p>
             ) : (
               session.brainstormItems.map((item) => (
@@ -383,15 +387,15 @@ export function StageRoadmap({
           )}
         </section>
 
-        {/* SECTION 3: HOW — VETTED CAREER EXPERIMENTS (NOW / NEXT / LATER) */}
+        {/* SECTION 3: HOW (VETTED CAREER EXPERIMENTS: NOW / NEXT / LATER) */}
         <section className="space-y-4">
           <div className="border-b border-white/10 pb-2">
             <h3 className="font-[var(--font-display)] text-lg font-bold text-white print:text-[#112233]">
               3. How · Career Experiments (Now • Next • Later)
             </h3>
             <p className="no-print text-xs text-slate-400">
-              Instead of committing blindly, design a small <strong>Now</strong> experiment for the
-              next 30 days. Toggle the 5 checks to spot where you need more signal first.
+              Pick a small <strong>Now</strong> experiment for the next 30 days instead of making a
+              huge bet right away. Toggle the 5 checks to see where you need more information first.
             </p>
           </div>
 
@@ -442,7 +446,7 @@ export function StageRoadmap({
                       [
                         ['now', 'Now (This Month)', 'One low-risk experiment, conversation, or shadow...'],
                         ['next', 'Next (This Quarter)', 'Next milestone if the Now experiment works...'],
-                        ['later', 'Later (This Year)', 'Longer horizon direction (stays flexible)...'],
+                        ['later', 'Later (This Year)', 'Longer-term direction (stays flexible)...'],
                       ] as const
                     ).map(([field, label, placeholder]) => (
                       <label key={field} className="block space-y-1">
@@ -469,7 +473,7 @@ export function StageRoadmap({
         <div className="border-t border-white/10 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
           <p>
             <strong className="text-slate-200 print:text-[#112233]">Make it stick:</strong>{' '}
-            Calendars beat to-do lists. Review this sheet in <strong>3 days</strong>,{' '}
+            Calendars beat to-do lists. Check back on this sheet in <strong>3 days</strong>,{' '}
             <strong>1 week</strong>, <strong>1 month</strong>, and <strong>every quarter</strong>.
           </p>
           <button
@@ -482,6 +486,33 @@ export function StageRoadmap({
           </button>
         </div>
       </div>
+
+      {/* Next-Step Banner: Interactive /tools Workspace */}
+      {onOpenTools && (
+        <div className="no-print mt-7 rounded-2xl border border-[#f08d27]/40 bg-gradient-to-r from-[#f08d27]/14 via-[#0e243a] to-[#0e243a] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+          <div className="space-y-1.5 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#f08d27]">
+              <Wrench className="w-3.5 h-3.5" />
+              Next Step · Interactive Workspace
+            </span>
+            <h3 className="font-[var(--font-display)] text-lg sm:text-xl font-bold text-white">
+              Take your Top 5 into the Tools workspace
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Your Top 5 cards are already loaded. Open your Top-5 Field Guide, try Redesign My
+              Week, run an Offer Scorecard, set up a Two-Week Test, or grab the AI Prompt Pack.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenTools}
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#f08d27] px-5 py-3 text-sm font-semibold text-[#081b2e] shadow-lg hover:bg-[#ff9f3c] transition-colors cursor-pointer"
+          >
+            Open Tools workspace
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

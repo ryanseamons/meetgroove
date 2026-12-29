@@ -18,8 +18,8 @@ import { StageNeedsMap } from '../components/exercise/StageNeedsMap';
 import type { RoutePath } from '../components/Navbar';
 
 /**
- * Zero-login Partner View supporting BOTH:
- * - Real-time Cloudflare Durable Object rooms (`/partner?room=XXXXXX`)
+ * Partner View (no sign-in needed) supporting:
+ * - Live Cloudflare Durable Object rooms (`/partner?room=XXXXXX`)
  * - Static URL snapshots (`/partner?d=...`)
  */
 export function PartnerViewPage({ onNavigate }: { onNavigate: (p: RoutePath) => void }) {
@@ -120,11 +120,11 @@ export function PartnerViewPage({ onNavigate }: { onNavigate: (p: RoutePath) => 
             <p className="text-xs sm:text-sm text-slate-300">
               {roomCode
                 ? livePayload
-                  ? 'Cards update live as your partner drags or spotlights them.'
+                  ? 'Cards update live as your partner moves or spotlights them.'
                   : 'Waiting for your partner to move a card on their table...'
                 : staticPayload
-                  ? 'Tap any driver card to focus your coaching prompts.'
-                  : 'Showing a sample Partner View. Sort your own cards to generate a share link.'}
+                  ? 'Click any driver card to focus your coaching prompts.'
+                  : 'Showing a sample Partner View. Sort your own cards to make a share link.'}
             </p>
           </div>
           <div className="flex items-center gap-2">

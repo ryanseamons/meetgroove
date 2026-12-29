@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, HelpCircle, Plus, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, HelpCircle, Plus, X } from 'lucide-react';
 import { CAREER_CARDS, CATEGORIES, type CareerCard, type CategoryId } from '../../data/deck';
 import { resolveCard } from '../../lib/shareState';
 import { sfx } from '../../lib/sfx';
@@ -125,10 +125,10 @@ export function StageSelectDrivers({
           >
             <div className="relative rounded-xl border border-white/12 bg-white/5 p-4 text-sm text-slate-300 leading-relaxed flex items-start justify-between gap-4">
               <p>
-                <strong className="text-white">Words are blank on purpose.</strong> Deciding what{' '}
-                <em>Leadership</em>, <em>Freedom</em>, or <em>Impact</em> means to you right now is
-                half the insight. Pick the words that pull at you; you will define them in your own
-                words when you talk them through.
+                <strong className="text-white">There are no definitions on the cards on purpose.</strong>{' '}
+                Figuring out what <em>Leadership</em>, <em>Freedom</em>, or <em>Impact</em> means
+                to you right now is half the point. Pick the words that pull at you, and you&apos;ll
+                put them in your own words when you talk them through.
               </p>
               <button
                 type="button"
@@ -222,7 +222,7 @@ export function StageSelectDrivers({
                 autoFocus
                 value={customWord}
                 onChange={(e) => setCustomWord(e.target.value)}
-                placeholder="e.g. Craft, Faith, Remote, Family..."
+                placeholder="e.g. Mentorship, Faith, Remote, Family..."
                 className="flex-1 min-w-[180px] rounded-lg border border-white/15 bg-[#08192b] px-3 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-[#f08d27] focus:outline-none"
               />
               <button
@@ -348,8 +348,8 @@ export function StageSelectDrivers({
                     : 'bg-white/10 text-slate-500 cursor-not-allowed'
                 }`}
               >
-                <Sparkles className="w-4 h-4" />
-                Shuffle {totalSelected} Drivers → Top 5
+                Shuffle {totalSelected} Drivers to Top 5
+                <ArrowRight className="w-4 h-4" />
               </button>
             )}
           </div>

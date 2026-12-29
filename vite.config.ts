@@ -12,6 +12,7 @@ export default defineConfig({
         manualChunks: {
           motion: ['framer-motion'],
           icons: ['lucide-react'],
+          toolkit: ['./src/pages/ToolkitPage.tsx', './src/data/driverProfiles.ts'],
         },
       },
     },

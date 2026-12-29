@@ -160,8 +160,8 @@ export function StageNeedsMap({
               Slide each driver between Needs Met and Needs Not Met
             </h2>
             <p className="mt-1 text-sm text-slate-300 max-w-2xl">
-              Drag each stack up toward the summit if it feels well met today, or down toward the
-              valley if it is missing. Notice the gap; it is the start of your conversation.
+              Drag each stack up if it&apos;s well met today, or down if it&apos;s missing. The
+              gaps are usually where the best conversation starts.
             </p>
           </div>
 
@@ -180,7 +180,7 @@ export function StageNeedsMap({
                 downloadNeedsMapPng(session);
               }}
               className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-100 hover:bg-white/12 transition-colors cursor-pointer"
-              title="Download a 1200x675 shareable PNG of your Top 5 elevation map"
+              title="Download a 1200x675 PNG of your Top 5 map"
             >
               <ImageDown className="w-3.5 h-3.5 text-[#85B82F]" />
               Save PNG
@@ -194,7 +194,7 @@ export function StageNeedsMap({
                     ? 'border-[#85B82F]/60 bg-[#85B82F]/15 text-[#c8f089]'
                     : 'border-[#f08d27]/45 bg-[#f08d27]/12 text-[#ffd09b] hover:bg-[#f08d27]/22'
                 }`}
-                title="Creates a real-time synced room link so your manager or partner sees every card move live next to Zoom"
+                title="Creates a live synced link so your manager or partner sees every card move alongside Zoom"
               >
                 <Radio className={`w-3.5 h-3.5 ${liveStatus === 'live' ? 'animate-pulse text-[#85B82F]' : 'text-[#f08d27]'}`} />
                 {copiedLiveLink
