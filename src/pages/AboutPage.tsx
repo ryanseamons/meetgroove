@@ -13,7 +13,7 @@ const PRICING_SUMMARY = [
     name: 'Full Digital',
     price: '$29 one-time',
     detail:
-      'All 50 cards + write-ins, Top 5 stacking, Needs Met map, Live 2-Person Table, interactive /tools workspace, written guides, and the Bring-Your-Own-AI prompt pack.',
+      'All 50 cards + write-ins, Top 5 stacking, Needs Met map, Live 2-Person Table, interactive Tools workspace, written guides, and the Bring-Your-Own-AI prompt pack.',
   },
   {
     name: 'Physical Deck + Full Digital',
@@ -40,66 +40,71 @@ export function AboutPage({
   onOpenModal: (topic: ModalTopic) => void;
 }) {
   return (
-    <div className="bg-[#F4EFE6] text-[#0D1F33] pb-24">
+    <div className="bg-[#FAF9F7] text-[#0A1D31] pb-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 py-16 sm:py-20 space-y-10">
-        <div className="space-y-3 border-b border-[#0D1F33]/12 pb-8">
+        <div className="space-y-3 border-b border-[#0A1D31]/10 pb-8">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B85E0B]">
             2020 to 2026
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-[#0D1F33] leading-[1.1]">
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#0A1D31] leading-[1.08]">
             The story behind Groove
           </h1>
         </div>
 
-        <div className="space-y-5 font-serif text-lg text-[#243649] leading-[1.82]">
+        <div className="space-y-5 text-base sm:text-[17px] text-[#26384B] leading-[1.78]">
           <p>
-            I started Groove in 2020 with a pretty straightforward frustration: too many smart,
-            capable people were unhappy at work, and almost nobody was having honest conversations
-            about why.
+            I&apos;ve spent two decades leading product, learning, and operations teams at LinkedIn
+            Learning, Degreed, and now{' '}
+            <a
+              href="https://latitude.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#0A1D31] font-medium underline underline-offset-4 hover:text-[#B85E0B]"
+            >
+              Latitude
+            </a>
+            , where I&apos;m COO and Executive Producer building AI Dungeon and Voyage. I started my
+            career in learning and now work in gaming, so I spend all day thinking about what
+            engages people.
+          </p>
+          <p>
+            I built Groove in 2020 out of a frustration I kept seeing on every team: too many sharp,
+            capable people were losing steam at work, most career tools put people to sleep, and
+            almost nobody was having plain, honest conversations about what mattered right now.
           </p>
           <p>
             Drawing from established card-sort traditions (including Knowdell Career Values,
             Stanford Values, and Instructure Drivers), we tested 50 single-word career drivers with
             over a hundred employees, managers, and HR leaders. Then we printed physical matte-navy
             decks and paired them with what other card sorts left out: a Past / Future / Present
-            conversation guide and a 1-page Career Roadmap built around small experiments.
+            conversation guide and a 1-page Career Roadmap built around short experiments.
           </p>
-          <blockquote className="my-7 rounded-r-xl border-l-2 border-[#B85E0B] bg-[#EDE7DC] py-5 pl-6 pr-5 italic text-[#0D1F33]">
+          <blockquote className="my-7 rounded-r-xl border-l-2 border-[#B85E0B] bg-[#F3F1EC] py-5 pl-6 pr-5 italic text-[#0A1D31]">
             &ldquo;Our money is on human intelligence, not artificial intelligence, as the solution
             for creating better places to work.&rdquo;
-            <span className="mt-2 block not-italic font-mono text-xs text-[#4A5B6E]">
+            <span className="mt-2 block not-italic font-mono text-xs text-[#4E6073]">
               Original meetgroove.com homepage, September 2020
             </span>
           </blockquote>
           <p>
-            That 2020 line still makes me smile. Since then, I became COO and Executive Producer at{' '}
-            <a
-              href="https://latitude.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#0D1F33] font-medium underline underline-offset-4 hover:text-[#B85E0B]"
-            >
-              Latitude
-            </a>
-            , where we make AI-native games like AI Dungeon and Voyage. I use AI every day, and I
-            believe in that 2020 line even more now.
+            I use AI every day building games at Latitude, and I stand by that 2020 line even more
+            now. AI can rewrite your resume, brainstorm twenty career tracks, and draft a five-year
+            plan in ten seconds. What it can&apos;t do is feel which parts of your week drain you,
+            decide whether you&apos;d trade stability for autonomy this year, or look a manager in
+            the eye and ask for a change.
           </p>
           <p>
-            AI can rewrite your resume, brainstorm twenty career tracks, and draft a five-year plan
-            in ten seconds. What it can&apos;t do is feel which parts of your week drain you, decide
-            whether you&apos;d trade stability for autonomy this year, or look a manager in the eye
-            and ask for a change. That&apos;s why there is zero AI inside the Career Cards sort
-            itself. The cards stay blank of definitions so you do the thinking first. (Once your
-            sort is done, the paid{' '}
+            That&apos;s why there is zero AI inside the Career Cards sort itself. The cards stay
+            blank of definitions so you do the thinking first. Once your sort is done, the paid{' '}
             <button
               type="button"
               onClick={() => onNavigate('/tools')}
-              className="text-[#0D1F33] font-medium underline underline-offset-4 hover:text-[#B85E0B] cursor-pointer"
+              className="text-[#0A1D31] font-medium underline underline-offset-4 hover:text-[#B85E0B] cursor-pointer"
             >
-              /tools workspace
+              Tools workspace
             </button>{' '}
             includes optional prompts you can copy into your own AI if you want to rehearse a 1:1
-            or pressure-test a job offer.)
+            or pressure-test a job offer.
           </p>
           <p>
             In 2026, I rebuilt Groove so you can try a 10-card sample free in about 2 minutes with
@@ -109,28 +114,28 @@ export function AboutPage({
         </div>
 
         {/* Clear Pricing & What Is Included */}
-        <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-8 space-y-5">
+        <section className="rounded-2xl border border-[#0A1D31]/10 bg-white p-6 sm:p-8 space-y-5">
           <div className="space-y-1">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#B85E0B]">
               What&apos;s Available
             </p>
-            <h2 className="font-display text-xl font-bold text-[#0D1F33]">
+            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0A1D31]">
               Simple one-time pricing, no subscriptions
             </h2>
           </div>
-          <dl className="divide-y divide-[#0D1F33]/10">
+          <dl className="divide-y divide-[#0A1D31]/10">
             {PRICING_SUMMARY.map((item) => (
               <div
                 key={item.name}
                 className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6"
               >
-                <dt className="font-display font-semibold text-sm text-[#0D1F33] shrink-0">
+                <dt className="font-display font-semibold text-sm text-[#0A1D31] shrink-0">
                   {item.name}{' '}
                   <span className="font-mono text-xs font-normal tabular-nums text-[#B85E0B] ml-1.5">
                     {item.price}
                   </span>
                 </dt>
-                <dd className="text-sm text-[#4A5B6E] sm:text-right leading-relaxed">
+                <dd className="text-sm text-[#4E6073] sm:text-right leading-relaxed">
                   {item.detail}
                 </dd>
               </div>
@@ -138,20 +143,19 @@ export function AboutPage({
           </dl>
         </section>
 
-        <div className="rounded-xl border border-[#0D1F33]/12 bg-[#EDE7DC] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-2xl border border-[#0A1D31]/10 bg-[#F3F1EC] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <p className="font-display font-bold text-[#0D1F33]">
-              Want to see what else I&apos;m writing or building?
-            </p>
-            <p className="text-sm text-[#4A5B6E]">
-              I also write and build small tools at ryanseamons.com.
+            <p className="font-display font-bold text-[#0A1D31]">Built by Ryan Seamons</p>
+            <p className="text-sm text-[#4E6073]">
+              COO at Latitude (AI Dungeon &amp; Voyage), previously leading teams at Degreed and
+              LinkedIn Learning. More writing &amp; projects at ryanseamons.com.
             </p>
           </div>
           <a
             href={COMMERCE_CONFIG.ryanseamonsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#0D1F33]/20 bg-[#FAF7F0] px-5 py-2.5 text-sm font-medium text-[#0D1F33] hover:border-[#0D1F33] transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#0A1D31]/20 bg-white px-5 py-2.5 text-sm font-medium text-[#0A1D31] hover:border-[#0A1D31] transition-colors shrink-0"
           >
             ryanseamons.com <ArrowUpRight className="w-4 h-4" />
           </a>
@@ -169,7 +173,7 @@ export function AboutPage({
           <button
             type="button"
             onClick={() => onOpenModal('physical-deck')}
-            className="rounded-full border border-[#0D1F33]/25 bg-[#FAF7F0] px-6 py-3 text-sm font-display font-semibold text-[#0D1F33] hover:border-[#0D1F33] transition-colors cursor-pointer"
+            className="rounded-full border border-[#0A1D31]/20 bg-white px-6 py-3 text-sm font-display font-semibold text-[#0A1D31] hover:border-[#0A1D31] transition-colors cursor-pointer"
           >
             Order physical deck ($49)
           </button>

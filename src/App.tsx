@@ -50,7 +50,7 @@ export function App() {
         className={`min-h-screen flex flex-col ${
           isTabletopRoute
             ? 'bg-[#081b2e] text-[#f5f3ee]'
-            : 'editorial-paper bg-[#F4EFE6] text-[#0D1F33]'
+            : 'editorial-paper bg-[#FAF9F7] text-[#0A1D31]'
         }`}
       >
         <Navbar route={route} onNavigate={navigate} />

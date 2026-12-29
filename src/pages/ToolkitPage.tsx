@@ -770,19 +770,19 @@ export function ToolkitPage({
   );
 
   return (
-    <div className="min-h-screen bg-[#F4EFE6] text-[#0D1F33] font-sans">
+    <div className="min-h-screen bg-[#FAF9F7] text-[#0A1D31] font-sans">
       {/* Top editorial header */}
-      <div className="border-b border-[#0D1F33]/12 bg-[#FAF7F0]">
+      <div className="border-b border-[#0A1D31]/10 bg-[#FFFFFF]">
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#4A5B6E]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E6073]">
                 Groove Workspace / Turn Cards Into Action
               </p>
-              <h1 className="mt-2 font-serif text-3xl font-medium tracking-tight text-[#0D1F33] sm:text-4xl">
+              <h1 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.03em] text-[#0A1D31] sm:text-4xl">
                 Career Clarity Toolkit
               </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4A5B6E] sm:text-base">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E6073] sm:text-base">
                 Your Top 5 cards are only useful if they change next week’s calendar, your next 1:1,
                 or how you judge a new offer. Everything here saves locally in your browser.
               </p>
@@ -792,7 +792,7 @@ export function ToolkitPage({
               <button
                 type="button"
                 onClick={() => onNavigate('/cards')}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#0D1F33]/20 bg-[#F4EFE6] px-4 py-2 text-xs font-medium text-[#0D1F33] transition-colors hover:bg-[#EDE7DC] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#0A1D31]/20 bg-[#FAF9F7] px-4 py-2 text-xs font-medium text-[#0A1D31] transition-colors hover:bg-[#F3F1EC] cursor-pointer"
               >
                 {hasCompletedSort ? 'Edit my card sort' : 'Start card sort'}
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -802,22 +802,22 @@ export function ToolkitPage({
 
           {/* Combined compact status strip (example sort + preview toggle) */}
           {(!hasCompletedSort || tier === 'free') && (
-            <div className="no-print mt-5 flex flex-col gap-3 rounded-xl border border-[#0D1F33]/12 bg-[#EDE7DC]/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[#4A5B6E] sm:text-sm">
+            <div className="no-print mt-5 flex flex-col gap-3 rounded-xl border border-[#0A1D31]/10 bg-[#F3F1EC]/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[#4E6073] sm:text-sm">
                 {!hasCompletedSort && (
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B86419]" />
                 )}
                 <div>
                   {!hasCompletedSort && (
-                    <span className="font-semibold text-[#0D1F33]">
+                    <span className="font-semibold text-[#0A1D31]">
                       Showing an example Top 5 until you sort your own cards.{' '}
                     </span>
                   )}
                   {tier === 'free' ? (
                     <span>
                       Included with{' '}
-                      <strong className="font-medium text-[#0D1F33]">Full Digital ($29)</strong> or{' '}
-                      <strong className="font-medium text-[#0D1F33]">
+                      <strong className="font-medium text-[#0A1D31]">Full Digital ($29)</strong> or{' '}
+                      <strong className="font-medium text-[#0A1D31]">
                         Physical Deck + Full Digital ($49)
                       </strong>
                       . All five tools are open below in preview mode.
@@ -837,22 +837,22 @@ export function ToolkitPage({
                     <button
                       type="button"
                       onClick={() => setPreviewUnlocked((v) => !v)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#0D1F33]/18 bg-[#FAF7F0] px-3 py-1.5 text-xs font-medium text-[#0D1F33] hover:bg-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#0A1D31]/18 bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#0A1D31] hover:bg-[#FAF9F7] cursor-pointer"
                     >
-                      <Eye className="h-3.5 w-3.5 text-[#4A5B6E]" />
+                      <Eye className="h-3.5 w-3.5 text-[#4E6073]" />
                       Preview: {previewUnlocked ? 'On' : 'Off'}
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenModal('toolkit')}
-                      className="rounded-full bg-[#F08D27] px-3.5 py-1.5 text-xs font-semibold text-[#0D1F33] hover:bg-[#e17d17] transition-colors cursor-pointer"
+                      className="rounded-full bg-[#F08D27] px-3.5 py-1.5 text-xs font-semibold text-[#0A1D31] hover:bg-[#e17d17] transition-colors cursor-pointer"
                     >
                       Full Digital ($29)
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenModal('physical-deck')}
-                      className="rounded-full border border-[#0D1F33]/20 bg-[#FAF7F0] px-3.5 py-1.5 text-xs font-medium text-[#0D1F33] hover:bg-white transition-colors cursor-pointer"
+                      className="rounded-full border border-[#0A1D31]/20 bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#0A1D31] hover:bg-[#FAF9F7] transition-colors cursor-pointer"
                     >
                       Physical + Digital ($49)
                     </button>
@@ -862,7 +862,7 @@ export function ToolkitPage({
                   <button
                     type="button"
                     onClick={() => onNavigate('/cards')}
-                    className="rounded-full bg-[#F08D27] px-4 py-1.5 text-xs font-semibold text-[#0D1F33] hover:bg-[#e17d17] transition-colors cursor-pointer"
+                    className="rounded-full bg-[#F08D27] px-4 py-1.5 text-xs font-semibold text-[#0A1D31] hover:bg-[#e17d17] transition-colors cursor-pointer"
                   >
                     Go to Career Cards
                   </button>
@@ -887,14 +887,14 @@ export function ToolkitPage({
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-3.5 py-3 text-sm font-medium transition-colors cursor-pointer ${
                     isActive
-                      ? 'border-[#F08D27] text-[#0D1F33]'
-                      : 'border-transparent text-[#4A5B6E] hover:border-[#0D1F33]/20 hover:text-[#0D1F33]'
+                      ? 'border-[#F08D27] text-[#0A1D31]'
+                      : 'border-transparent text-[#4E6073] hover:border-[#0A1D31]/20 hover:text-[#0A1D31]'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <span className="hidden sm:inline">{tab.label}</span>
                   <span className="sm:hidden">{tab.shortLabel}</span>
-                  {locked && <Lock className="h-3 w-3 text-[#4A5B6E]" />}
+                  {locked && <Lock className="h-3 w-3 text-[#4E6073]" />}
                 </button>
               );
             })}
@@ -905,12 +905,12 @@ export function ToolkitPage({
       {/* Main Content Area */}
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
         {isTabLocked ? (
-          <div className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-8 text-center">
-            <Lock className="mx-auto h-8 w-8 text-[#4A5B6E]" />
-            <h2 className="mt-4 font-serif text-2xl font-medium text-[#0D1F33]">
+          <div className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-8 text-center">
+            <Lock className="mx-auto h-8 w-8 text-[#4E6073]" />
+            <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-[#0A1D31]">
               Included in the Full Digital Toolkit ($29)
             </h2>
-            <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#4A5B6E]">
+            <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#4E6073]">
               Full Digital ($29 one-time) gives you all 50 cards plus write-ins, Top 5 stacking,
               the Needs Met map, the Live 2-Person Table, guides, and all five interactive tools in
               this workspace. Or grab the Physical Deck + Full Digital ($49, shipped in the US).
@@ -919,21 +919,21 @@ export function ToolkitPage({
               <button
                 type="button"
                 onClick={() => onOpenModal('toolkit')}
-                className="rounded-full bg-[#F08D27] px-5 py-2.5 text-sm font-semibold text-[#0D1F33] hover:bg-[#e17d17] cursor-pointer"
+                className="rounded-full bg-[#F08D27] px-5 py-2.5 text-sm font-semibold text-[#0A1D31] hover:bg-[#e17d17] cursor-pointer"
               >
                 Get Full Digital ($29)
               </button>
               <button
                 type="button"
                 onClick={() => onOpenModal('physical-deck')}
-                className="rounded-full border border-[#0D1F33]/20 bg-[#F4EFE6] px-5 py-2.5 text-sm font-medium text-[#0D1F33] hover:bg-[#EDE7DC] cursor-pointer"
+                className="rounded-full border border-[#0A1D31]/20 bg-[#FAF9F7] px-5 py-2.5 text-sm font-medium text-[#0A1D31] hover:bg-[#F3F1EC] cursor-pointer"
               >
                 Physical Deck + Digital ($49)
               </button>
               <button
                 type="button"
                 onClick={() => setPreviewUnlocked(true)}
-                className="rounded-full px-4 py-2.5 text-sm font-medium text-[#4A5B6E] underline underline-offset-4 hover:text-[#0D1F33] cursor-pointer"
+                className="rounded-full px-4 py-2.5 text-sm font-medium text-[#4E6073] underline underline-offset-4 hover:text-[#0A1D31] cursor-pointer"
               >
                 Turn preview back on
               </button>
@@ -947,16 +947,16 @@ export function ToolkitPage({
             {activeTab === 'field-guide' && (
               <div className="print-sheet space-y-8">
                 {/* Summary Strip */}
-                <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-7">
+                <section className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6 sm:p-7">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4A5B6E]">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4E6073]">
                         {hasCompletedSort ? 'Your Sorted Top 5' : 'Example Top 5'}
                       </p>
-                      <h2 className="mt-1 font-serif text-2xl font-medium text-[#0D1F33]">
+                      <h2 className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                         Top-5 Field Guide
                       </h2>
-                      <p className="mt-1.5 max-w-2xl text-sm text-[#4A5B6E]">
+                      <p className="mt-1.5 max-w-2xl text-sm text-[#4E6073]">
                         Practical field notes for each of your top five cards: what work feels like
                         when that card is fed, early warning signs when it is starved, one concrete
                         1:1 ask, and a small 14-day test.
@@ -965,7 +965,7 @@ export function ToolkitPage({
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="no-print inline-flex shrink-0 items-center gap-2 rounded-full border border-[#0D1F33]/18 bg-[#F4EFE6] px-4 py-2 text-xs font-semibold text-[#0D1F33] hover:bg-[#EDE7DC] cursor-pointer"
+                      className="no-print inline-flex shrink-0 items-center gap-2 rounded-full border border-[#0A1D31]/18 bg-[#FAF9F7] px-4 py-2 text-xs font-semibold text-[#0A1D31] hover:bg-[#F3F1EC] cursor-pointer"
                     >
                       <Printer className="h-3.5 w-3.5" />
                       Print / Save PDF
@@ -979,10 +979,10 @@ export function ToolkitPage({
                       return (
                         <div
                           key={item.stack.topId}
-                          className="rounded-xl border border-[#0D1F33]/12 bg-[#F4EFE6] p-3"
+                          className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-3"
                         >
                           <div className="flex items-center justify-between gap-1">
-                            <span className="font-mono text-[11px] text-[#4A5B6E] tabular-nums">
+                            <span className="font-mono text-[11px] text-[#4E6073] tabular-nums">
                               #{item.rank}
                             </span>
                             <span
@@ -991,16 +991,16 @@ export function ToolkitPage({
                               title={item.category.name}
                             />
                           </div>
-                          <div className="mt-1 font-display text-sm font-bold text-[#0D1F33]">
+                          <div className="mt-1 font-display text-sm font-bold text-[#0A1D31]">
                             {item.word}
                           </div>
                           {item.stackedCards.length > 0 && (
-                            <div className="mt-0.5 text-[11px] text-[#4A5B6E] truncate">
+                            <div className="mt-0.5 text-[11px] text-[#4E6073] truncate">
                               + {item.stackedCards.map((c) => c.word).join(', ')}
                             </div>
                           )}
                           <div className="mt-2.5 flex items-center justify-between gap-2">
-                            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#0D1F33]/10">
+                            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#0A1D31]/10">
                               <div
                                 className="h-full rounded-full"
                                 style={{
@@ -1009,7 +1009,7 @@ export function ToolkitPage({
                                 }}
                               />
                             </div>
-                            <span className="font-mono text-[11px] text-[#0D1F33] tabular-nums">
+                            <span className="font-mono text-[11px] text-[#0A1D31] tabular-nums">
                               {Math.round(item.stack.metScore)}
                             </span>
                           </div>
@@ -1019,30 +1019,30 @@ export function ToolkitPage({
                   </div>
 
                   {session.whySentence.trim() && (
-                    <blockquote className="mt-5 rounded-xl border-l-2 border-[#F08D27] bg-[#EDE7DC]/70 px-4 py-3 text-sm italic text-[#0D1F33]">
+                    <blockquote className="mt-5 rounded-xl border-l-2 border-[#F08D27] bg-[#F3F1EC]/70 px-4 py-3 text-sm italic text-[#0A1D31]">
                       “{session.whySentence.trim()}”
                     </blockquote>
                   )}
                 </section>
 
                 {/* Self-Determination Theory Distribution */}
-                <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-7">
+                <section className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6 sm:p-7">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <h3 className="font-serif text-xl font-medium text-[#0D1F33]">
+                    <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                       Three basic work needs (Self-Determination Theory)
                     </h3>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4A5B6E]">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4E6073]">
                       Deci &amp; Ryan; Van den Broeck et al., 2010
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm text-[#4A5B6E]">
+                  <p className="mt-1.5 text-sm text-[#4E6073]">
                     This mapping is Groove’s own way of grouping the cards, not a clinical score. It
                     helps spot whether your Top 5 lean heavily toward choice, mastery, or the people
                     around you.
                   </p>
 
                   {/* Segmented Bar */}
-                  <div className="mt-5 flex h-3.5 w-full overflow-hidden rounded-full bg-[#EDE7DC]">
+                  <div className="mt-5 flex h-3.5 w-full overflow-hidden rounded-full bg-[#F3F1EC]">
                     {(['autonomy', 'competence', 'relatedness'] as SdtLens[]).map((lens) => {
                       const count = sdtDistribution[lens];
                       if (count === 0) return null;
@@ -1070,7 +1070,7 @@ export function ToolkitPage({
                       return (
                         <div
                           key={lens}
-                          className="rounded-xl border border-[#0D1F33]/10 bg-[#F4EFE6] p-4"
+                          className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4"
                         >
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
@@ -1078,18 +1078,18 @@ export function ToolkitPage({
                                 className="h-2.5 w-2.5 rounded-full"
                                 style={{ backgroundColor: meta.color }}
                               />
-                              <span className="font-display text-sm font-bold text-[#0D1F33]">
+                              <span className="font-display text-sm font-bold text-[#0A1D31]">
                                 {meta.label}
                               </span>
                             </div>
-                            <span className="font-mono text-xs font-semibold text-[#0D1F33] tabular-nums">
+                            <span className="font-mono text-xs font-semibold text-[#0A1D31] tabular-nums">
                               {count} / {topFiveResolved.length}
                             </span>
                           </div>
-                          <p className="mt-1.5 text-xs leading-relaxed text-[#4A5B6E]">
+                          <p className="mt-1.5 text-xs leading-relaxed text-[#4E6073]">
                             {meta.shortNote}
                           </p>
-                          <p className="mt-2 font-mono text-[11px] text-[#0D1F33]">
+                          <p className="mt-2 font-mono text-[11px] text-[#0A1D31]">
                             {cardsInLens.length > 0 ? cardsInLens.join(', ') : 'None in Top 5'}
                           </p>
                         </div>
@@ -1099,13 +1099,13 @@ export function ToolkitPage({
                 </section>
 
                 {/* Detected Tension Pairs */}
-                <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-7">
+                <section className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6 sm:p-7">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4A5B6E]">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4E6073]">
                         Built-In Push &amp; Pull
                       </p>
-                      <h3 className="mt-1 font-serif text-xl font-medium text-[#0D1F33]">
+                      <h3 className="mt-1 font-display text-xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                         {matchedTensions.length > 0
                           ? `Tension pairs spotted in your Top 5 (${matchedTensions.length})`
                           : 'No common tension pairs in your Top 5'}
@@ -1114,7 +1114,7 @@ export function ToolkitPage({
                     <button
                       type="button"
                       onClick={() => setShowAllTensions((v) => !v)}
-                      className="no-print self-start rounded-full border border-[#0D1F33]/15 bg-[#F4EFE6] px-3.5 py-1.5 text-xs font-medium text-[#0D1F33] hover:bg-[#EDE7DC] cursor-pointer"
+                      className="no-print self-start rounded-full border border-[#0A1D31]/15 bg-[#FAF9F7] px-3.5 py-1.5 text-xs font-medium text-[#0A1D31] hover:bg-[#F3F1EC] cursor-pointer"
                     >
                       {showAllTensions
                         ? 'Show only my matches'
@@ -1123,7 +1123,7 @@ export function ToolkitPage({
                   </div>
 
                   {matchedTensions.length === 0 && !showAllTensions && (
-                    <p className="mt-3 text-sm text-[#4A5B6E]">
+                    <p className="mt-3 text-sm text-[#4E6073]">
                       None of the 12 common push-pull pairs showed up in your top five primary
                       cards. That usually means your top drivers pull in a similar direction, though
                       it is still worth checking whether a stacked sub-card creates quiet friction.
@@ -1139,12 +1139,12 @@ export function ToolkitPage({
                             key={pair.id}
                             className={`rounded-xl border p-4 ${
                               isMatch
-                                ? 'border-[#D8833B]/40 bg-[#F4EFE6]'
-                                : 'border-[#0D1F33]/10 bg-[#FAF7F0]'
+                                ? 'border-[#D8833B]/40 bg-[#FAF9F7]'
+                                : 'border-[#0A1D31]/10 bg-[#FFFFFF]'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <h4 className="font-display text-base font-bold text-[#0D1F33]">
+                              <h4 className="font-display text-base font-bold text-[#0A1D31]">
                                 {pair.title}
                               </h4>
                               {isMatch && (
@@ -1153,11 +1153,11 @@ export function ToolkitPage({
                                 </span>
                               )}
                             </div>
-                            <p className="mt-2 text-sm leading-relaxed text-[#4A5B6E]">
+                            <p className="mt-2 text-sm leading-relaxed text-[#4E6073]">
                               {pair.friction}
                             </p>
-                            <div className="mt-3 rounded-lg bg-[#EDE7DC]/80 px-3.5 py-2.5 text-xs leading-relaxed text-[#0D1F33]">
-                              <span className="font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E] block mb-0.5">
+                            <div className="mt-3 rounded-lg bg-[#F3F1EC]/80 px-3.5 py-2.5 text-xs leading-relaxed text-[#0A1D31]">
+                              <span className="font-mono text-[10px] uppercase tracking-wider text-[#4E6073] block mb-0.5">
                                 Question to ask yourself
                               </span>
                               {pair.question}
@@ -1171,7 +1171,7 @@ export function ToolkitPage({
 
                 {/* Detailed Card-by-Card Profiles */}
                 <section className="space-y-4">
-                  <h3 className="font-serif text-xl font-medium text-[#0D1F33]">
+                  <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                     Card-by-card field notes
                   </h3>
                   {topFiveResolved.map((item) => {
@@ -1181,23 +1181,23 @@ export function ToolkitPage({
                     return (
                       <article
                         key={item.stack.topId}
-                        className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-5 sm:p-6"
+                        className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-5 sm:p-6"
                         style={{ borderLeftWidth: '4px', borderLeftColor: item.category.accent }}
                       >
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-xs font-semibold text-[#4A5B6E] tabular-nums">
+                              <span className="font-mono text-xs font-semibold text-[#4E6073] tabular-nums">
                                 #{item.rank}
                               </span>
-                              <h4 className="font-display text-xl font-bold text-[#0D1F33]">
+                              <h4 className="font-display text-xl font-bold text-[#0A1D31]">
                                 {item.word}
                               </h4>
                               <span
                                 className="rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider"
                                 style={{
                                   backgroundColor: item.category.accentSoft,
-                                  color: '#0D1F33',
+                                  color: '#0A1D31',
                                 }}
                               >
                                 {item.category.shortName}
@@ -1206,7 +1206,7 @@ export function ToolkitPage({
                                 className="rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider"
                                 style={{
                                   backgroundColor: lensMeta.tint,
-                                  color: '#0D1F33',
+                                  color: '#0A1D31',
                                 }}
                               >
                                 {lensMeta.label}
@@ -1214,9 +1214,9 @@ export function ToolkitPage({
                             </div>
 
                             {item.stackedCards.length > 0 && (
-                              <p className="mt-1.5 text-xs text-[#4A5B6E]">
+                              <p className="mt-1.5 text-xs text-[#4E6073]">
                                 Stacked underneath:{' '}
-                                <span className="font-medium text-[#0D1F33]">
+                                <span className="font-medium text-[#0A1D31]">
                                   {item.stackedCards.map((c) => c.word).join(', ')}
                                 </span>
                               </p>
@@ -1238,7 +1238,7 @@ export function ToolkitPage({
                                   item.profile.twoWeekExperiment,
                                 )
                               }
-                              className="no-print inline-flex items-center gap-1 rounded-full border border-[#0D1F33]/18 bg-[#F4EFE6] px-3 py-1 text-xs font-medium text-[#0D1F33] hover:bg-[#EDE7DC] cursor-pointer"
+                              className="no-print inline-flex items-center gap-1 rounded-full border border-[#0A1D31]/18 bg-[#FAF9F7] px-3 py-1 text-xs font-medium text-[#0A1D31] hover:bg-[#F3F1EC] cursor-pointer"
                             >
                               Try 14-day test
                               <ArrowRight className="h-3 w-3" />
@@ -1247,8 +1247,8 @@ export function ToolkitPage({
                         </div>
 
                         {(ownNote?.meaning?.trim() || ownNote?.moveUp?.trim()) && (
-                          <div className="mt-4 rounded-xl border border-[#0D1F33]/10 bg-[#EDE7DC]/65 px-4 py-3 text-xs leading-relaxed text-[#0D1F33]">
-                            <span className="font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E] block mb-1">
+                          <div className="mt-4 rounded-xl border border-[#0A1D31]/10 bg-[#F3F1EC]/65 px-4 py-3 text-xs leading-relaxed text-[#0A1D31]">
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-[#4E6073] block mb-1">
                               Your own notes from the sort
                             </span>
                             {ownNote?.meaning?.trim() && (
@@ -1267,35 +1267,35 @@ export function ToolkitPage({
                         )}
 
                         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                          <div className="rounded-xl border border-[#0D1F33]/10 bg-[#F4EFE6] p-4">
+                          <div className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4">
                             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#2E5412]">
                               When it’s fed
                             </p>
-                            <p className="mt-1.5 text-sm leading-relaxed text-[#0D1F33]">
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#0A1D31]">
                               {item.profile.whenFed}
                             </p>
                           </div>
-                          <div className="rounded-xl border border-[#0D1F33]/10 bg-[#F4EFE6] p-4">
+                          <div className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4">
                             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A291F]">
                               When it’s starved
                             </p>
-                            <p className="mt-1.5 text-sm leading-relaxed text-[#0D1F33]">
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#0A1D31]">
                               {item.profile.whenStarved}
                             </p>
                           </div>
-                          <div className="rounded-xl border border-[#0D1F33]/10 bg-[#EDE7DC]/65 p-4">
-                            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                          <div className="rounded-xl border border-[#0A1D31]/10 bg-[#F3F1EC]/65 p-4">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E6073]">
                               One ask to test in a 1:1
                             </p>
-                            <p className="mt-1.5 text-sm leading-relaxed text-[#0D1F33]">
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#0A1D31]">
                               “{item.profile.managerAsk}”
                             </p>
                           </div>
-                          <div className="rounded-xl border border-[#0D1F33]/10 bg-[#EDE7DC]/65 p-4">
-                            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                          <div className="rounded-xl border border-[#0A1D31]/10 bg-[#F3F1EC]/65 p-4">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E6073]">
                               Small 14-day test
                             </p>
-                            <p className="mt-1.5 text-sm leading-relaxed text-[#0D1F33]">
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#0A1D31]">
                               {item.profile.twoWeekExperiment}
                             </p>
                           </div>
@@ -1312,16 +1312,16 @@ export function ToolkitPage({
             {/* ============================================================ */}
             {activeTab === 'week' && (
               <div className="space-y-6">
-                <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-7">
+                <section className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6 sm:p-7">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4A5B6E]">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4E6073]">
                         Job Crafting (Wrzesniewski &amp; Dutton, 2001)
                       </p>
-                      <h2 className="mt-1 font-serif text-2xl font-medium text-[#0D1F33]">
+                      <h2 className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                         Redesign My Week
                       </h2>
-                      <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#4A5B6E]">
+                      <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#4E6073]">
                         Before waiting on a new title or switching companies, map where your hours
                         go in a typical week. Tag which Top 5 card each block feeds, then trim low
                         value hours before adding new ones so the trade-offs stay visible.
@@ -1330,7 +1330,7 @@ export function ToolkitPage({
                     <button
                       type="button"
                       onClick={() => setWeekTasks(buildDefaultWeekTasks(topFiveIds))}
-                      className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#0D1F33]/18 bg-[#F4EFE6] px-3.5 py-1.5 text-xs font-medium text-[#0D1F33] hover:bg-[#EDE7DC] cursor-pointer"
+                      className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#0A1D31]/18 bg-[#FAF9F7] px-3.5 py-1.5 text-xs font-medium text-[#0A1D31] hover:bg-[#F3F1EC] cursor-pointer"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       Reset sample week
@@ -1339,11 +1339,11 @@ export function ToolkitPage({
 
                   {/* Live Totals Dashboard */}
                   <div className="mt-6 grid gap-3 sm:grid-cols-4">
-                    <div className="rounded-xl border border-[#0D1F33]/10 bg-[#F4EFE6] p-4">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                    <div className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E6073]">
                         Current Week
                       </p>
-                      <p className="mt-1 font-mono text-2xl font-semibold text-[#0D1F33] tabular-nums">
+                      <p className="mt-1 font-mono text-2xl font-semibold text-[#0A1D31] tabular-nums">
                         {weekSummary.currentTotal}h
                       </p>
                     </div>
@@ -1353,17 +1353,17 @@ export function ToolkitPage({
                           ? 'border-[#C94A3D]/40 bg-[#C94A3D]/10'
                           : weekSummary.delta < 0
                             ? 'border-[#6CA13B]/40 bg-[#6CA13B]/10'
-                            : 'border-[#0D1F33]/10 bg-[#F4EFE6]'
+                            : 'border-[#0A1D31]/10 bg-[#FAF9F7]'
                       }`}
                     >
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E6073]">
                         Next Week Target
                       </p>
                       <div className="mt-1 flex items-baseline gap-2">
-                        <span className="font-mono text-2xl font-semibold text-[#0D1F33] tabular-nums">
+                        <span className="font-mono text-2xl font-semibold text-[#0A1D31] tabular-nums">
                           {weekSummary.targetTotal}h
                         </span>
-                        <span className="font-mono text-xs font-medium text-[#4A5B6E] tabular-nums">
+                        <span className="font-mono text-xs font-medium text-[#4E6073] tabular-nums">
                           {weekSummary.delta === 0
                             ? 'balanced'
                             : weekSummary.delta > 0
@@ -1372,24 +1372,24 @@ export function ToolkitPage({
                         </span>
                       </div>
                     </div>
-                    <div className="rounded-xl border border-[#0D1F33]/10 bg-[#F4EFE6] p-4">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                    <div className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E6073]">
                         Feeding Top 5
                       </p>
-                      <p className="mt-1 font-mono text-2xl font-semibold text-[#0D1F33] tabular-nums">
+                      <p className="mt-1 font-mono text-2xl font-semibold text-[#0A1D31] tabular-nums">
                         {weekSummary.currentFed}h{' '}
-                        <span className="text-base font-normal text-[#4A5B6E]">to</span>{' '}
+                        <span className="text-base font-normal text-[#4E6073]">to</span>{' '}
                         {weekSummary.targetFed}h
                       </p>
                     </div>
-                    <div className="rounded-xl border border-[#0D1F33]/10 bg-[#F4EFE6] p-4">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                    <div className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E6073]">
                         Planned Shifts
                       </p>
-                      <p className="mt-1 text-sm font-medium text-[#0D1F33] tabular-nums">
+                      <p className="mt-1 text-sm font-medium text-[#0A1D31] tabular-nums">
                         {weekSummary.soloChanges} solo, {weekSummary.managerChanges} manager
                       </p>
-                      <p className="mt-0.5 text-xs text-[#4A5B6E]">Saved automatically</p>
+                      <p className="mt-0.5 text-xs text-[#4E6073]">Saved automatically</p>
                     </div>
                   </div>
 
@@ -1410,25 +1410,25 @@ export function ToolkitPage({
                       return (
                         <div
                           key={task.id}
-                          className="rounded-xl border border-[#0D1F33]/12 bg-[#F4EFE6] p-4"
+                          className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4"
                         >
                           <div className="grid gap-3 lg:grid-cols-12 lg:items-center">
                             {/* Name */}
                             <div className="lg:col-span-4">
-                              <label className="block font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E] mb-1">
+                              <label className="block font-mono text-[10px] uppercase tracking-wider text-[#4E6073] mb-1">
                                 Weekly block
                               </label>
                               <input
                                 type="text"
                                 value={task.name}
                                 onChange={(e) => updateWeekTask(task.id, { name: e.target.value })}
-                                className="w-full rounded-lg border border-[#0D1F33]/15 bg-[#FAF7F0] px-3 py-2 text-sm font-medium text-[#0D1F33] focus:border-[#F08D27] focus:outline-none"
+                                className="w-full rounded-lg border border-[#0A1D31]/15 bg-[#FFFFFF] px-3 py-2 text-sm font-medium text-[#0A1D31] focus:border-[#F08D27] focus:outline-none"
                               />
                             </div>
 
                             {/* Driver tag */}
                             <div className="lg:col-span-3">
-                              <label className="block font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E] mb-1">
+                              <label className="block font-mono text-[10px] uppercase tracking-wider text-[#4E6073] mb-1">
                                 Feeds which Top 5 card?
                               </label>
                               <select
@@ -1436,7 +1436,7 @@ export function ToolkitPage({
                                 onChange={(e) =>
                                   updateWeekTask(task.id, { driverId: e.target.value })
                                 }
-                                className="w-full rounded-lg border border-[#0D1F33]/15 bg-[#FAF7F0] px-2.5 py-2 text-sm text-[#0D1F33] focus:border-[#F08D27] focus:outline-none"
+                                className="w-full rounded-lg border border-[#0A1D31]/15 bg-[#FFFFFF] px-2.5 py-2 text-sm text-[#0A1D31] focus:border-[#F08D27] focus:outline-none"
                               >
                                 <option value="none">Feeds nothing</option>
                                 {topFiveResolved.map((item) => (
@@ -1450,10 +1450,10 @@ export function ToolkitPage({
                             {/* Current vs Target hours */}
                             <div className="grid grid-cols-2 gap-2 lg:col-span-3">
                               <div>
-                                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E] mb-1">
+                                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#4E6073] mb-1">
                                   Current
                                 </span>
-                                <div className="flex items-center justify-between rounded-lg border border-[#0D1F33]/15 bg-[#FAF7F0] px-1.5 py-1">
+                                <div className="flex items-center justify-between rounded-lg border border-[#0A1D31]/15 bg-[#FFFFFF] px-1.5 py-1">
                                   <button
                                     type="button"
                                     onClick={() =>
@@ -1462,11 +1462,11 @@ export function ToolkitPage({
                                       })
                                     }
                                     aria-label={`Decrease current hours for ${task.name}`}
-                                    className="rounded p-1 text-[#4A5B6E] hover:bg-[#EDE7DC] hover:text-[#0D1F33] cursor-pointer"
+                                    className="rounded p-1 text-[#4E6073] hover:bg-[#F3F1EC] hover:text-[#0A1D31] cursor-pointer"
                                   >
                                     <Minus className="h-3.5 w-3.5" />
                                   </button>
-                                  <span className="font-mono text-sm font-semibold text-[#0D1F33] tabular-nums">
+                                  <span className="font-mono text-sm font-semibold text-[#0A1D31] tabular-nums">
                                     {task.currentHours}h
                                   </span>
                                   <button
@@ -1477,7 +1477,7 @@ export function ToolkitPage({
                                       })
                                     }
                                     aria-label={`Increase current hours for ${task.name}`}
-                                    className="rounded p-1 text-[#4A5B6E] hover:bg-[#EDE7DC] hover:text-[#0D1F33] cursor-pointer"
+                                    className="rounded p-1 text-[#4E6073] hover:bg-[#F3F1EC] hover:text-[#0A1D31] cursor-pointer"
                                   >
                                     <Plus className="h-3.5 w-3.5" />
                                   </button>
@@ -1485,7 +1485,7 @@ export function ToolkitPage({
                               </div>
 
                               <div>
-                                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E] mb-1">
+                                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#4E6073] mb-1">
                                   Next Week{' '}
                                   {diff !== 0 && (
                                     <span
@@ -1497,7 +1497,7 @@ export function ToolkitPage({
                                     </span>
                                   )}
                                 </span>
-                                <div className="flex items-center justify-between rounded-lg border border-[#0D1F33]/25 bg-white px-1.5 py-1">
+                                <div className="flex items-center justify-between rounded-lg border border-[#0A1D31]/25 bg-white px-1.5 py-1">
                                   <button
                                     type="button"
                                     onClick={() =>
@@ -1506,11 +1506,11 @@ export function ToolkitPage({
                                       })
                                     }
                                     aria-label={`Decrease target hours for ${task.name}`}
-                                    className="rounded p-1 text-[#4A5B6E] hover:bg-[#EDE7DC] hover:text-[#0D1F33] cursor-pointer"
+                                    className="rounded p-1 text-[#4E6073] hover:bg-[#F3F1EC] hover:text-[#0A1D31] cursor-pointer"
                                   >
                                     <Minus className="h-3.5 w-3.5" />
                                   </button>
-                                  <span className="font-mono text-sm font-semibold text-[#0D1F33] tabular-nums">
+                                  <span className="font-mono text-sm font-semibold text-[#0A1D31] tabular-nums">
                                     {task.targetHours}h
                                   </span>
                                   <button
@@ -1521,7 +1521,7 @@ export function ToolkitPage({
                                       })
                                     }
                                     aria-label={`Increase target hours for ${task.name}`}
-                                    className="rounded p-1 text-[#4A5B6E] hover:bg-[#EDE7DC] hover:text-[#0D1F33] cursor-pointer"
+                                    className="rounded p-1 text-[#4E6073] hover:bg-[#F3F1EC] hover:text-[#0A1D31] cursor-pointer"
                                   >
                                     <Plus className="h-3.5 w-3.5" />
                                   </button>
@@ -1532,7 +1532,7 @@ export function ToolkitPage({
                             {/* Permission toggle + remove */}
                             <div className="flex items-end justify-between gap-2 lg:col-span-2">
                               <div className="flex-1">
-                                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E] mb-1">
+                                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#4E6073] mb-1">
                                   Who decides?
                                 </span>
                                 <button
@@ -1557,7 +1557,7 @@ export function ToolkitPage({
                                 type="button"
                                 onClick={() => removeWeekTask(task.id)}
                                 aria-label={`Remove ${task.name}`}
-                                className="rounded-lg p-2 text-[#4A5B6E] hover:bg-[#EDE7DC] hover:text-[#8A291F] cursor-pointer"
+                                className="rounded-lg p-2 text-[#4E6073] hover:bg-[#F3F1EC] hover:text-[#8A291F] cursor-pointer"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -1571,7 +1571,7 @@ export function ToolkitPage({
                   <button
                     type="button"
                     onClick={addWeekTask}
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#0D1F33]/20 bg-[#F4EFE6] px-4 py-2 text-xs font-semibold text-[#0D1F33] hover:bg-[#EDE7DC] cursor-pointer"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#0A1D31]/20 bg-[#FAF9F7] px-4 py-2 text-xs font-semibold text-[#0A1D31] hover:bg-[#F3F1EC] cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add weekly task
@@ -1580,11 +1580,11 @@ export function ToolkitPage({
 
                 {/* Actionable Two-Column Shift Summary */}
                 <section className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-5">
+                  <div className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-5">
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2E5412]">
                       Start Monday without asking
                     </p>
-                    <ul className="mt-3 space-y-2 text-sm text-[#0D1F33]">
+                    <ul className="mt-3 space-y-2 text-sm text-[#0A1D31]">
                       {weekTasks
                         .filter((t) => t.permission === 'solo' && t.targetHours !== t.currentHours)
                         .map((t) => {
@@ -1592,10 +1592,10 @@ export function ToolkitPage({
                           return (
                             <li
                               key={t.id}
-                              className="flex items-center justify-between gap-2 rounded-lg bg-[#F4EFE6] px-3 py-2"
+                              className="flex items-center justify-between gap-2 rounded-lg bg-[#FAF9F7] px-3 py-2"
                             >
                               <span>{t.name}</span>
-                              <span className="font-mono text-xs font-semibold tabular-nums text-[#0D1F33]">
+                              <span className="font-mono text-xs font-semibold tabular-nums text-[#0A1D31]">
                                 {t.currentHours}h to {t.targetHours}h ({diff > 0 ? `+${diff}h` : `${diff}h`})
                               </span>
                             </li>
@@ -1604,7 +1604,7 @@ export function ToolkitPage({
                       {weekTasks.filter(
                         (t) => t.permission === 'solo' && t.targetHours !== t.currentHours,
                       ).length === 0 && (
-                        <li className="text-xs text-[#4A5B6E]">
+                        <li className="text-xs text-[#4E6073]">
                           Adjust next-week hours on any “Can do without asking” block to see your
                           solo moves here.
                         </li>
@@ -1612,11 +1612,11 @@ export function ToolkitPage({
                     </ul>
                   </div>
 
-                  <div className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-5">
+                  <div className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-5">
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1A4971]">
                       Bring to your next 1:1
                     </p>
-                    <ul className="mt-3 space-y-2 text-sm text-[#0D1F33]">
+                    <ul className="mt-3 space-y-2 text-sm text-[#0A1D31]">
                       {weekTasks
                         .filter(
                           (t) => t.permission === 'manager' && t.targetHours !== t.currentHours,
@@ -1626,10 +1626,10 @@ export function ToolkitPage({
                           return (
                             <li
                               key={t.id}
-                              className="flex items-center justify-between gap-2 rounded-lg bg-[#F4EFE6] px-3 py-2"
+                              className="flex items-center justify-between gap-2 rounded-lg bg-[#FAF9F7] px-3 py-2"
                             >
                               <span>{t.name}</span>
-                              <span className="font-mono text-xs font-semibold tabular-nums text-[#0D1F33]">
+                              <span className="font-mono text-xs font-semibold tabular-nums text-[#0A1D31]">
                                 {t.currentHours}h to {t.targetHours}h ({diff > 0 ? `+${diff}h` : `${diff}h`})
                               </span>
                             </li>
@@ -1638,7 +1638,7 @@ export function ToolkitPage({
                       {weekTasks.filter(
                         (t) => t.permission === 'manager' && t.targetHours !== t.currentHours,
                       ).length === 0 && (
-                        <li className="text-xs text-[#4A5B6E]">
+                        <li className="text-xs text-[#4E6073]">
                           Adjust next-week hours on any “Needs my manager” block to build your 1:1
                           list.
                         </li>
@@ -1654,27 +1654,27 @@ export function ToolkitPage({
             {/* ============================================================ */}
             {activeTab === 'offer' && (
               <div className="space-y-6">
-                <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-7">
+                <section className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6 sm:p-7">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4A5B6E]">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4E6073]">
                         Consider the Opposite (Lord, Lepper &amp; Preston, 1984)
                       </p>
-                      <h2 className="mt-1 font-serif text-2xl font-medium text-[#0D1F33]">
+                      <h2 className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                         Offer &amp; Role Scorecard
                       </h2>
-                      <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#4A5B6E]">
+                      <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#4E6073]">
                         Compare your current role against a new offer or internal move across your
                         own Top 5 cards. Higher-ranked cards and thicker stacks carry more weight.
                         Leave anything you haven’t verified on Option B marked{' '}
-                        <strong className="text-[#0D1F33]">Unknown</strong> so guesses don’t pad the
+                        <strong className="text-[#0A1D31]">Unknown</strong> so guesses don’t pad the
                         score.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setOfferState(buildDefaultOfferState(session))}
-                      className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#0D1F33]/18 bg-[#F4EFE6] px-3.5 py-1.5 text-xs font-medium text-[#0D1F33] hover:bg-[#EDE7DC] cursor-pointer"
+                      className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#0A1D31]/18 bg-[#FAF9F7] px-3.5 py-1.5 text-xs font-medium text-[#0A1D31] hover:bg-[#F3F1EC] cursor-pointer"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       Reset scorecard
@@ -1683,8 +1683,8 @@ export function ToolkitPage({
 
                   {/* Option Names + Live Score Summary */}
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-xl border border-[#0D1F33]/12 bg-[#F4EFE6] p-4">
-                      <label className="block font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E]">
+                    <div className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4">
+                      <label className="block font-mono text-[10px] uppercase tracking-wider text-[#4E6073]">
                         Option A
                       </label>
                       <input
@@ -1693,18 +1693,18 @@ export function ToolkitPage({
                         onChange={(e) =>
                           setOfferState((prev) => ({ ...prev, optionALabel: e.target.value }))
                         }
-                        className="mt-1 w-full rounded-lg border border-[#0D1F33]/15 bg-[#FAF7F0] px-3 py-1.5 text-sm font-semibold text-[#0D1F33] focus:border-[#F08D27] focus:outline-none"
+                        className="mt-1 w-full rounded-lg border border-[#0A1D31]/15 bg-[#FFFFFF] px-3 py-1.5 text-sm font-semibold text-[#0A1D31] focus:border-[#F08D27] focus:outline-none"
                       />
                       <div className="mt-3 flex items-baseline justify-between">
-                        <span className="text-xs text-[#4A5B6E]">Weighted fit</span>
-                        <span className="font-mono text-2xl font-semibold text-[#0D1F33] tabular-nums">
+                        <span className="text-xs text-[#4E6073]">Weighted fit</span>
+                        <span className="font-mono text-2xl font-semibold text-[#0A1D31] tabular-nums">
                           {offerMetrics.pctA !== null ? `${offerMetrics.pctA}%` : 'Unrated'}
                         </span>
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-[#0D1F33]/12 bg-[#F4EFE6] p-4">
-                      <label className="block font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E]">
+                    <div className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4">
+                      <label className="block font-mono text-[10px] uppercase tracking-wider text-[#4E6073]">
                         Option B
                       </label>
                       <input
@@ -1713,13 +1713,13 @@ export function ToolkitPage({
                         onChange={(e) =>
                           setOfferState((prev) => ({ ...prev, optionBLabel: e.target.value }))
                         }
-                        className="mt-1 w-full rounded-lg border border-[#0D1F33]/15 bg-[#FAF7F0] px-3 py-1.5 text-sm font-semibold text-[#0D1F33] focus:border-[#F08D27] focus:outline-none"
+                        className="mt-1 w-full rounded-lg border border-[#0A1D31]/15 bg-[#FFFFFF] px-3 py-1.5 text-sm font-semibold text-[#0A1D31] focus:border-[#F08D27] focus:outline-none"
                       />
                       <div className="mt-3 flex items-baseline justify-between">
-                        <span className="text-xs text-[#4A5B6E]">
+                        <span className="text-xs text-[#4E6073]">
                           Weighted fit ({offerMetrics.knownBCount} of {topFiveResolved.length} known)
                         </span>
-                        <span className="font-mono text-2xl font-semibold text-[#0D1F33] tabular-nums">
+                        <span className="font-mono text-2xl font-semibold text-[#0A1D31] tabular-nums">
                           {offerMetrics.pctB !== null ? `${offerMetrics.pctB}%` : 'All unknown'}
                         </span>
                       </div>
@@ -1734,23 +1734,23 @@ export function ToolkitPage({
                       return (
                         <div
                           key={item.stack.topId}
-                          className="rounded-xl border border-[#0D1F33]/12 bg-[#F4EFE6] p-4"
+                          className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4"
                         >
                           <div className="grid gap-4 lg:grid-cols-12 lg:items-center">
                             <div className="lg:col-span-4">
                               <div className="flex items-center gap-2">
-                                <span className="font-mono text-xs text-[#4A5B6E] tabular-nums">
+                                <span className="font-mono text-xs text-[#4E6073] tabular-nums">
                                   #{item.rank}
                                 </span>
-                                <span className="font-display text-base font-bold text-[#0D1F33]">
+                                <span className="font-display text-base font-bold text-[#0A1D31]">
                                   {item.word}
                                 </span>
-                                <span className="rounded-full bg-[#EDE7DC] px-2 py-0.5 font-mono text-[10px] text-[#4A5B6E] tabular-nums">
+                                <span className="rounded-full bg-[#F3F1EC] px-2 py-0.5 font-mono text-[10px] text-[#4E6073] tabular-nums">
                                   weight {item.weight}x
                                 </span>
                               </div>
                               {item.stackedCards.length > 0 && (
-                                <p className="mt-0.5 text-xs text-[#4A5B6E]">
+                                <p className="mt-0.5 text-xs text-[#4E6073]">
                                   Includes: {item.stackedCards.map((c) => c.word).join(', ')}
                                 </p>
                               )}
@@ -1758,7 +1758,7 @@ export function ToolkitPage({
 
                             {/* Option A rating 1-5 */}
                             <div className="lg:col-span-4">
-                              <p className="font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E] mb-1.5">
+                              <p className="font-mono text-[10px] uppercase tracking-wider text-[#4E6073] mb-1.5">
                                 {offerState.optionALabel || 'Current Job'} (1 to 5)
                               </p>
                               <div className="flex gap-1.5">
@@ -1774,8 +1774,8 @@ export function ToolkitPage({
                                     }
                                     className={`h-8 w-9 rounded-lg border font-mono text-xs font-semibold transition-colors cursor-pointer ${
                                       valA === n
-                                        ? 'border-[#0D1F33] bg-[#0D1F33] text-[#FAF7F0]'
-                                        : 'border-[#0D1F33]/15 bg-[#FAF7F0] text-[#0D1F33] hover:bg-[#EDE7DC]'
+                                        ? 'border-[#0A1D31] bg-[#0A1D31] text-[#FFFFFF]'
+                                        : 'border-[#0A1D31]/15 bg-[#FFFFFF] text-[#0A1D31] hover:bg-[#F3F1EC]'
                                     }`}
                                   >
                                     {n}
@@ -1786,7 +1786,7 @@ export function ToolkitPage({
 
                             {/* Option B rating 1-5 OR Unknown */}
                             <div className="lg:col-span-4">
-                              <p className="font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E] mb-1.5">
+                              <p className="font-mono text-[10px] uppercase tracking-wider text-[#4E6073] mb-1.5">
                                 {offerState.optionBLabel || 'Option B'} (1 to 5 or Unknown)
                               </p>
                               <div className="flex flex-wrap gap-1.5">
@@ -1802,8 +1802,8 @@ export function ToolkitPage({
                                     }
                                     className={`h-8 w-8 rounded-lg border font-mono text-xs font-semibold transition-colors cursor-pointer ${
                                       valB === n
-                                        ? 'border-[#F08D27] bg-[#F08D27] text-[#0D1F33]'
-                                        : 'border-[#0D1F33]/15 bg-[#FAF7F0] text-[#0D1F33] hover:bg-[#EDE7DC]'
+                                        ? 'border-[#F08D27] bg-[#F08D27] text-[#0A1D31]'
+                                        : 'border-[#0A1D31]/15 bg-[#FFFFFF] text-[#0A1D31] hover:bg-[#F3F1EC]'
                                     }`}
                                   >
                                     {n}
@@ -1819,8 +1819,8 @@ export function ToolkitPage({
                                   }
                                   className={`h-8 rounded-lg border px-2.5 text-xs font-medium transition-colors cursor-pointer ${
                                     valB === null
-                                      ? 'border-[#0D1F33]/40 bg-[#EDE7DC] text-[#0D1F33]'
-                                      : 'border-[#0D1F33]/15 bg-[#FAF7F0] text-[#4A5B6E] hover:bg-[#EDE7DC]'
+                                      ? 'border-[#0A1D31]/40 bg-[#F3F1EC] text-[#0A1D31]'
+                                      : 'border-[#0A1D31]/15 bg-[#FFFFFF] text-[#4E6073] hover:bg-[#F3F1EC]'
                                   }`}
                                 >
                                   Unknown
@@ -1835,15 +1835,15 @@ export function ToolkitPage({
                 </section>
 
                 {/* Auto-generated Questions for Unknown Rows */}
-                <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6">
+                <section className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6">
                   <div className="flex items-center gap-2">
                     <HelpCircle className="h-4 w-4 text-[#B86419]" />
-                    <h3 className="font-serif text-xl font-medium text-[#0D1F33]">
+                    <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                       Questions to ask before deciding ({offerMetrics.unknownCards.length})
                     </h3>
                   </div>
                   {offerMetrics.unknownCards.length === 0 ? (
-                    <p className="mt-2 text-sm text-[#4A5B6E]">
+                    <p className="mt-2 text-sm text-[#4E6073]">
                       You rated every Top 5 card on {offerState.optionBLabel || 'Option B'}. Double
                       check whether any of those ratings came from sales pitch answers rather than
                       someone doing the job right now, and mark those back to Unknown if needed.
@@ -1853,17 +1853,17 @@ export function ToolkitPage({
                       {offerMetrics.unknownCards.map((c) => (
                         <li
                           key={c.id}
-                          className="rounded-xl border border-[#0D1F33]/10 bg-[#F4EFE6] p-4"
+                          className="rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-display text-sm font-bold text-[#0D1F33]">
+                            <span className="font-display text-sm font-bold text-[#0A1D31]">
                               {c.word}
                             </span>
-                            <span className="font-mono text-[10px] uppercase tracking-wider text-[#4A5B6E]">
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-[#4E6073]">
                               Still unknown (weight {c.weight}x)
                             </span>
                           </div>
-                          <p className="mt-1.5 text-sm leading-relaxed text-[#4A5B6E]">
+                          <p className="mt-1.5 text-sm leading-relaxed text-[#4E6073]">
                             {getUnknownInterviewQuestion(c.id, c.word)}
                           </p>
                         </li>
@@ -1873,11 +1873,11 @@ export function ToolkitPage({
                 </section>
 
                 {/* Consider the Opposite Premortem Box */}
-                <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#EDE7DC] p-6">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4A5B6E]">
+                <section className="rounded-2xl border border-[#0A1D31]/10 bg-[#F3F1EC] p-6">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4E6073]">
                     Consider the Opposite
                   </p>
-                  <h3 className="mt-1 font-serif text-xl font-medium text-[#0D1F33]">
+                  <h3 className="mt-1 font-display text-xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                     If {offerState.optionBLabel || 'Option B'} turns out worse than expected a year
                     from now, which Top 5 card probably broke?
                   </h3>
@@ -1896,8 +1896,8 @@ export function ToolkitPage({
                           }
                           className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                             active
-                              ? 'border-[#0D1F33] bg-[#0D1F33] text-[#FAF7F0]'
-                              : 'border-[#0D1F33]/18 bg-[#FAF7F0] text-[#0D1F33] hover:bg-white'
+                              ? 'border-[#0A1D31] bg-[#0A1D31] text-[#FFFFFF]'
+                              : 'border-[#0A1D31]/18 bg-[#FFFFFF] text-[#0A1D31] hover:bg-[#FAF9F7]'
                           }`}
                         >
                           {item.word}
@@ -1912,7 +1912,7 @@ export function ToolkitPage({
                       setOfferState((prev) => ({ ...prev, premortemNote: e.target.value }))
                     }
                     placeholder="Write one honest guess about how that card could break, and one small check you can run before signing..."
-                    className="mt-4 w-full rounded-xl border border-[#0D1F33]/15 bg-[#FAF7F0] px-3.5 py-2.5 text-sm text-[#0D1F33] placeholder:text-[#4A5B6E]/70 focus:border-[#F08D27] focus:outline-none"
+                    className="mt-4 w-full rounded-xl border border-[#0A1D31]/15 bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A1D31] placeholder:text-[#4E6073]/70 focus:border-[#F08D27] focus:outline-none"
                   />
                 </section>
               </div>
@@ -1923,14 +1923,14 @@ export function ToolkitPage({
             {/* ============================================================ */}
             {activeTab === 'two-week' && (
               <div className="space-y-6">
-                <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-7">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4A5B6E]">
+                <section className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6 sm:p-7">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4E6073]">
                     Working Identity + If-Then Plans (Ibarra; Gollwitzer &amp; Sheeran, 2006)
                   </p>
-                  <h2 className="mt-1 font-serif text-2xl font-medium text-[#0D1F33]">
+                  <h2 className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                     Run a Two-Week Test
                   </h2>
-                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#4A5B6E]">
+                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#4E6073]">
                     Big career moves are slow and expensive to undo. Shrink the move you are tempted
                     to make into a reversible 14-day test, write down your prediction before you
                     start, and score what happened two weeks later.
@@ -1938,7 +1938,7 @@ export function ToolkitPage({
 
                   {/* Step 1: Pick one unmet Top 5 card */}
                   <div className="mt-6">
-                    <label className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                    <label className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#4E6073]">
                       1. Pick one Top 5 card to test
                     </label>
                     <div className="mt-2.5 grid gap-2 sm:grid-cols-5">
@@ -1956,14 +1956,14 @@ export function ToolkitPage({
                             }}
                             className={`rounded-xl border p-3 text-left transition-colors cursor-pointer ${
                               active
-                                ? 'border-[#0D1F33] bg-[#0D1F33] text-[#FAF7F0]'
-                                : 'border-[#0D1F33]/15 bg-[#F4EFE6] text-[#0D1F33] hover:bg-[#EDE7DC]'
+                                ? 'border-[#0A1D31] bg-[#0A1D31] text-[#FFFFFF]'
+                                : 'border-[#0A1D31]/15 bg-[#FAF9F7] text-[#0A1D31] hover:bg-[#F3F1EC]'
                             }`}
                           >
                             <div className="font-display text-sm font-bold">{item.word}</div>
                             <div
                               className={`mt-1 font-mono text-[11px] tabular-nums ${
-                                active ? 'text-[#FAF7F0]/75' : 'text-[#4A5B6E]'
+                                active ? 'text-[#FFFFFF]/75' : 'text-[#4E6073]'
                               }`}
                             >
                               Now: {Math.round(item.stack.metScore)}/100
@@ -1977,7 +1977,7 @@ export function ToolkitPage({
                   {/* Step 2 & 3: Big move -> small 14-day test */}
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#4A5B6E] mb-1.5">
+                      <label className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#4E6073] mb-1.5">
                         2. The big move you’re tempted to make
                       </label>
                       <textarea
@@ -1985,13 +1985,13 @@ export function ToolkitPage({
                         value={bigMoveInput}
                         onChange={(e) => setBigMoveInput(e.target.value)}
                         placeholder="Example: Leave this team and hunt for a smaller company with less overhead."
-                        className="w-full rounded-xl border border-[#0D1F33]/15 bg-[#F4EFE6] px-3.5 py-2.5 text-sm text-[#0D1F33] placeholder:text-[#4A5B6E]/70 focus:border-[#F08D27] focus:outline-none"
+                        className="w-full rounded-xl border border-[#0A1D31]/15 bg-[#FAF9F7] px-3.5 py-2.5 text-sm text-[#0A1D31] placeholder:text-[#4E6073]/70 focus:border-[#F08D27] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <label className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                        <label className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#4E6073]">
                           3. Shrink it to a reversible 14-day test
                         </label>
                         {selectedTestItem && (
@@ -2000,7 +2000,7 @@ export function ToolkitPage({
                             onClick={() =>
                               setSmallTestInput(selectedTestItem.profile.twoWeekExperiment)
                             }
-                            className="text-[11px] font-medium text-[#B86419] underline underline-offset-2 hover:text-[#0D1F33] cursor-pointer"
+                            className="text-[11px] font-medium text-[#B86419] underline underline-offset-2 hover:text-[#0A1D31] cursor-pointer"
                           >
                             Use card suggestion
                           </button>
@@ -2011,19 +2011,19 @@ export function ToolkitPage({
                         value={smallTestInput}
                         onChange={(e) => setSmallTestInput(e.target.value)}
                         placeholder="Example: Ask my manager to lock our top 3 priorities for two weeks and park ad-hoc pings in a Monday triage list."
-                        className="w-full rounded-xl border border-[#0D1F33]/15 bg-[#F4EFE6] px-3.5 py-2.5 text-sm text-[#0D1F33] placeholder:text-[#4A5B6E]/70 focus:border-[#F08D27] focus:outline-none"
+                        className="w-full rounded-xl border border-[#0A1D31]/15 bg-[#FAF9F7] px-3.5 py-2.5 text-sm text-[#0A1D31] placeholder:text-[#4E6073]/70 focus:border-[#F08D27] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   {/* Step 4: If-Then Plan */}
-                  <div className="mt-5 rounded-xl border border-[#0D1F33]/12 bg-[#EDE7DC]/70 p-4">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                  <div className="mt-5 rounded-xl border border-[#0A1D31]/10 bg-[#F3F1EC]/70 p-4">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4E6073]">
                       4. Write an If-Then plan (Gollwitzer &amp; Sheeran, 2006)
                     </p>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="block text-xs font-semibold text-[#0D1F33] mb-1">
+                        <label className="block text-xs font-semibold text-[#0A1D31] mb-1">
                           When [recurring moment]...
                         </label>
                         <input
@@ -2031,11 +2031,11 @@ export function ToolkitPage({
                           value={whenTriggerInput}
                           onChange={(e) => setWhenTriggerInput(e.target.value)}
                           placeholder="e.g., an unscheduled request drops in Slack before noon"
-                          className="w-full rounded-lg border border-[#0D1F33]/15 bg-[#FAF7F0] px-3 py-2 text-sm text-[#0D1F33] placeholder:text-[#4A5B6E]/70 focus:border-[#F08D27] focus:outline-none"
+                          className="w-full rounded-lg border border-[#0A1D31]/15 bg-[#FFFFFF] px-3 py-2 text-sm text-[#0A1D31] placeholder:text-[#4E6073]/70 focus:border-[#F08D27] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#0D1F33] mb-1">
+                        <label className="block text-xs font-semibold text-[#0A1D31] mb-1">
                           ...I will [specific action]
                         </label>
                         <input
@@ -2043,19 +2043,19 @@ export function ToolkitPage({
                           value={thenActionInput}
                           onChange={(e) => setThenActionInput(e.target.value)}
                           placeholder="e.g., add it to the Monday queue and confirm what drops if it’s urgent"
-                          className="w-full rounded-lg border border-[#0D1F33]/15 bg-[#FAF7F0] px-3 py-2 text-sm text-[#0D1F33] placeholder:text-[#4A5B6E]/70 focus:border-[#F08D27] focus:outline-none"
+                          className="w-full rounded-lg border border-[#0A1D31]/15 bg-[#FFFFFF] px-3 py-2 text-sm text-[#0A1D31] placeholder:text-[#4E6073]/70 focus:border-[#F08D27] focus:outline-none"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Step 5: Predicted Needs Met Score */}
-                  <div className="mt-5 rounded-xl border border-[#0D1F33]/12 bg-[#F4EFE6] p-4">
+                  <div className="mt-5 rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4">
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                      <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                      <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4E6073]">
                         5. Predicted Needs Met score on Day 14 (Wilson &amp; Gilbert)
                       </label>
-                      <span className="font-mono text-sm font-semibold text-[#0D1F33] tabular-nums">
+                      <span className="font-mono text-sm font-semibold text-[#0A1D31] tabular-nums">
                         Current {Math.round(selectedTestItem?.stack.metScore ?? 0)} to Predicted{' '}
                         {predictedScoreInput}/100
                       </span>
@@ -2068,7 +2068,7 @@ export function ToolkitPage({
                       onChange={(e) => setPredictedScoreInput(Number(e.target.value))}
                       className="mt-3 w-full accent-[#F08D27] cursor-pointer"
                     />
-                    <p className="mt-2 text-xs leading-relaxed text-[#4A5B6E]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#4E6073]">
                       Write down your guess before starting. Two weeks from now it’s easy to forget
                       what you expected, and comparing your prediction to what happened shows you
                       which changes move the needle (and which ones only sounded good on paper).
@@ -2083,7 +2083,7 @@ export function ToolkitPage({
                     <button
                       type="button"
                       onClick={handleSaveTest}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#F08D27] px-5 py-2.5 text-sm font-semibold text-[#0D1F33] transition-colors hover:bg-[#e17d17] cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#F08D27] px-5 py-2.5 text-sm font-semibold text-[#0A1D31] transition-colors hover:bg-[#e17d17] cursor-pointer"
                     >
                       Save 14-day test
                       <ArrowRight className="h-4 w-4" />
@@ -2094,16 +2094,16 @@ export function ToolkitPage({
                 {/* Saved Experiments Progress Log */}
                 <section className="space-y-4">
                   <div className="flex items-baseline justify-between">
-                    <h3 className="font-serif text-xl font-medium text-[#0D1F33]">
+                    <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                       Your test log ({tests.length})
                     </h3>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4A5B6E]">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4E6073]">
                       Harkin et al., 2016
                     </span>
                   </div>
 
                   {tests.length === 0 ? (
-                    <div className="rounded-2xl border border-dashed border-[#0D1F33]/20 bg-[#FAF7F0] p-6 text-sm text-[#4A5B6E]">
+                    <div className="rounded-2xl border border-dashed border-[#0A1D31]/20 bg-[#FFFFFF] p-6 text-sm text-[#4E6073]">
                       No 14-day tests saved yet. Build one above, download the Day-14 calendar
                       reminder, and come back in two weeks to log what happened.
                     </div>
@@ -2120,25 +2120,25 @@ export function ToolkitPage({
                       return (
                         <article
                           key={test.id}
-                          className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-5"
+                          className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-5"
                         >
                           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                             <div>
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-display text-lg font-bold text-[#0D1F33]">
+                                <span className="font-display text-lg font-bold text-[#0A1D31]">
                                   {test.cardWord}
                                 </span>
-                                <span className="rounded-full bg-[#EDE7DC] px-2.5 py-0.5 font-mono text-[11px] text-[#4A5B6E]">
+                                <span className="rounded-full bg-[#F3F1EC] px-2.5 py-0.5 font-mono text-[11px] text-[#4E6073]">
                                   Day-14 check-in: {dueLabel}
                                 </span>
                               </div>
-                              <p className="mt-1.5 text-sm font-medium text-[#0D1F33]">
+                              <p className="mt-1.5 text-sm font-medium text-[#0A1D31]">
                                 14-day test: {test.smallTest}
                               </p>
-                              <p className="mt-1 text-xs text-[#4A5B6E]">
+                              <p className="mt-1 text-xs text-[#4E6073]">
                                 Instead of: {test.bigMove}
                               </p>
-                              <p className="mt-2 rounded-lg bg-[#F4EFE6] px-3 py-2 text-xs text-[#0D1F33]">
+                              <p className="mt-2 rounded-lg bg-[#FAF9F7] px-3 py-2 text-xs text-[#0A1D31]">
                                 <span className="font-semibold">If-Then:</span> When{' '}
                                 {test.whenTrigger}, I will {test.thenAction}.
                               </p>
@@ -2148,7 +2148,7 @@ export function ToolkitPage({
                               <button
                                 type="button"
                                 onClick={() => downloadTwoWeekTestIcs(test)}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-[#0D1F33]/18 bg-[#F4EFE6] px-3.5 py-1.5 text-xs font-medium text-[#0D1F33] hover:bg-[#EDE7DC] cursor-pointer"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-[#0A1D31]/18 bg-[#FAF9F7] px-3.5 py-1.5 text-xs font-medium text-[#0A1D31] hover:bg-[#F3F1EC] cursor-pointer"
                               >
                                 <Calendar className="h-3.5 w-3.5" />
                                 Download Day-14 .ics reminder
@@ -2159,7 +2159,7 @@ export function ToolkitPage({
                                   setTests((prev) => prev.filter((item) => item.id !== test.id))
                                 }
                                 aria-label="Delete test"
-                                className="rounded-lg p-1.5 text-[#4A5B6E] hover:bg-[#EDE7DC] hover:text-[#8A291F] cursor-pointer"
+                                className="rounded-lg p-1.5 text-[#4E6073] hover:bg-[#F3F1EC] hover:text-[#8A291F] cursor-pointer"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -2167,20 +2167,20 @@ export function ToolkitPage({
                           </div>
 
                           {/* Prediction vs Actual */}
-                          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#0D1F33]/10 pt-4">
+                          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#0A1D31]/10 pt-4">
                             <div className="flex flex-wrap items-center gap-4 font-mono text-xs tabular-nums">
-                              <span className="text-[#4A5B6E]">
-                                Start: <strong className="text-[#0D1F33]">{test.currentScore}</strong>
+                              <span className="text-[#4E6073]">
+                                Start: <strong className="text-[#0A1D31]">{test.currentScore}</strong>
                               </span>
-                              <span className="text-[#4A5B6E]">
+                              <span className="text-[#4E6073]">
                                 Predicted:{' '}
-                                <strong className="text-[#0D1F33]">{test.predictedScore}</strong>
+                                <strong className="text-[#0A1D31]">{test.predictedScore}</strong>
                               </span>
                               {test.actualScore !== null && (
                                 <>
-                                  <span className="text-[#4A5B6E]">
+                                  <span className="text-[#4E6073]">
                                     Actual Day-14:{' '}
-                                    <strong className="text-[#0D1F33]">{test.actualScore}</strong>
+                                    <strong className="text-[#0A1D31]">{test.actualScore}</strong>
                                   </span>
                                   <span
                                     className={`rounded-full px-2.5 py-0.5 font-semibold ${
@@ -2203,7 +2203,7 @@ export function ToolkitPage({
                                   setActualScoreDraft(test.actualScore ?? test.predictedScore);
                                   setDay14NoteDraft(test.day14Note);
                                 }}
-                                className="rounded-full border border-[#0D1F33]/20 bg-[#FAF7F0] px-3.5 py-1.5 text-xs font-semibold text-[#0D1F33] hover:bg-[#EDE7DC] cursor-pointer"
+                                className="rounded-full border border-[#0A1D31]/20 bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-[#0A1D31] hover:bg-[#F3F1EC] cursor-pointer"
                               >
                                 {test.actualScore === null
                                   ? 'Log Day-14 score'
@@ -2213,19 +2213,19 @@ export function ToolkitPage({
                           </div>
 
                           {test.day14Note && !isLogging && (
-                            <p className="mt-2.5 text-xs leading-relaxed text-[#4A5B6E]">
-                              <span className="font-semibold text-[#0D1F33]">Day-14 note:</span>{' '}
+                            <p className="mt-2.5 text-xs leading-relaxed text-[#4E6073]">
+                              <span className="font-semibold text-[#0A1D31]">Day-14 note:</span>{' '}
                               {test.day14Note}
                             </p>
                           )}
 
                           {isLogging && (
-                            <div className="mt-4 rounded-xl border border-[#0D1F33]/12 bg-[#F4EFE6] p-4 space-y-3">
+                            <div className="mt-4 rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4 space-y-3">
                               <div className="flex items-center justify-between text-xs">
-                                <span className="font-semibold text-[#0D1F33]">
+                                <span className="font-semibold text-[#0A1D31]">
                                   Actual Day-14 Needs Met score
                                 </span>
-                                <span className="font-mono font-semibold text-[#0D1F33] tabular-nums">
+                                <span className="font-mono font-semibold text-[#0A1D31] tabular-nums">
                                   {actualScoreDraft}/100
                                 </span>
                               </div>
@@ -2242,13 +2242,13 @@ export function ToolkitPage({
                                 value={day14NoteDraft}
                                 onChange={(e) => setDay14NoteDraft(e.target.value)}
                                 placeholder="One line on what surprised you or what you’ll keep doing..."
-                                className="w-full rounded-lg border border-[#0D1F33]/15 bg-[#FAF7F0] px-3 py-2 text-xs text-[#0D1F33] focus:border-[#F08D27] focus:outline-none"
+                                className="w-full rounded-lg border border-[#0A1D31]/15 bg-[#FFFFFF] px-3 py-2 text-xs text-[#0A1D31] focus:border-[#F08D27] focus:outline-none"
                               />
                               <div className="flex items-center justify-end gap-2">
                                 <button
                                   type="button"
                                   onClick={() => setLoggingTestId(null)}
-                                  className="rounded-full px-3.5 py-1.5 text-xs font-medium text-[#4A5B6E] hover:text-[#0D1F33] cursor-pointer"
+                                  className="rounded-full px-3.5 py-1.5 text-xs font-medium text-[#4E6073] hover:text-[#0A1D31] cursor-pointer"
                                 >
                                   Cancel
                                 </button>
@@ -2268,7 +2268,7 @@ export function ToolkitPage({
                                     );
                                     setLoggingTestId(null);
                                   }}
-                                  className="rounded-full bg-[#F08D27] px-4 py-1.5 text-xs font-semibold text-[#0D1F33] hover:bg-[#e17d17] cursor-pointer"
+                                  className="rounded-full bg-[#F08D27] px-4 py-1.5 text-xs font-semibold text-[#0A1D31] hover:bg-[#e17d17] cursor-pointer"
                                 >
                                   Save Day-14 result
                                 </button>
@@ -2289,16 +2289,16 @@ export function ToolkitPage({
             {activeTab === 'prompts' && (
               <div className="space-y-6">
                 {/* Export Preview + Privacy Checkboxes */}
-                <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-7">
+                <section className="rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6 sm:p-7">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4A5B6E]">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#4E6073]">
                         Bring Your Own AI / Private &amp; Local
                       </p>
-                      <h2 className="mt-1 font-serif text-2xl font-medium text-[#0D1F33]">
+                      <h2 className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                         AI Prompt Pack
                       </h2>
-                      <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#4A5B6E]">
+                      <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#4E6073]">
                         Copy a structured prompt pre-filled with your exact Top 5 cards into Claude,
                         ChatGPT, Gemini, or whichever model you already use. Nothing is sent to
                         Groove servers.
@@ -2307,7 +2307,7 @@ export function ToolkitPage({
                     <button
                       type="button"
                       onClick={() => handleCopy('export', exportBlock)}
-                      className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#0D1F33]/20 bg-[#F4EFE6] px-4 py-2 text-xs font-semibold text-[#0D1F33] hover:bg-[#EDE7DC] cursor-pointer"
+                      className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#0A1D31]/20 bg-[#FAF9F7] px-4 py-2 text-xs font-semibold text-[#0A1D31] hover:bg-[#F3F1EC] cursor-pointer"
                     >
                       {copiedKey === 'export' ? (
                         <>
@@ -2324,7 +2324,7 @@ export function ToolkitPage({
                   </div>
 
                   {/* Privacy checkboxes */}
-                  <div className="mt-5 flex flex-wrap gap-4 rounded-xl border border-[#0D1F33]/10 bg-[#EDE7DC]/70 px-4 py-3 text-xs text-[#0D1F33]">
+                  <div className="mt-5 flex flex-wrap gap-4 rounded-xl border border-[#0A1D31]/10 bg-[#F3F1EC]/70 px-4 py-3 text-xs text-[#0A1D31]">
                     <label className="inline-flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
@@ -2343,7 +2343,7 @@ export function ToolkitPage({
                       />
                       Include my private card notes
                       {!hasPrivateNotesInSession && (
-                        <span className="text-[#4A5B6E]">(none saved)</span>
+                        <span className="text-[#4E6073]">(none saved)</span>
                       )}
                     </label>
                     <label className="inline-flex items-center gap-2 cursor-pointer">
@@ -2357,7 +2357,7 @@ export function ToolkitPage({
                     </label>
                   </div>
 
-                  <pre className="mt-4 max-h-56 overflow-auto rounded-xl border border-[#0D1F33]/12 bg-[#F4EFE6] p-4 font-mono text-xs leading-relaxed text-[#0D1F33] whitespace-pre-wrap">
+                  <pre className="mt-4 max-h-56 overflow-auto rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-4 font-mono text-xs leading-relaxed text-[#0A1D31] whitespace-pre-wrap">
                     {exportBlock}
                   </pre>
                 </section>
@@ -2365,30 +2365,30 @@ export function ToolkitPage({
                 {/* Two Anti-Sycophancy Prompts */}
                 <div className="grid gap-5 lg:grid-cols-2">
                   {/* Prompt A */}
-                  <article className="flex flex-col rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6">
+                  <article className="flex flex-col rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E6073]">
                           Prompt A / Manager 1:1 Practice
                         </p>
-                        <h3 className="mt-1 font-serif text-xl font-medium text-[#0D1F33]">
+                        <h3 className="mt-1 font-display text-xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                           Rehearse my 1:1
                         </h3>
                       </div>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#4A5B6E]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#4E6073]">
                       Uses Motivational Interviewing and Edmondson (1999) psychological safety, plus
                       a skeptical manager role-play and a strict no-compliments rule. Ends with your
                       first two opening sentences and an if-then plan.
                     </p>
-                    <pre className="mt-4 max-h-60 flex-1 overflow-auto rounded-xl border border-[#0D1F33]/10 bg-[#F4EFE6] p-3.5 font-mono text-[11px] leading-relaxed text-[#0D1F33] whitespace-pre-wrap">
+                    <pre className="mt-4 max-h-60 flex-1 overflow-auto rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-3.5 font-mono text-[11px] leading-relaxed text-[#0A1D31] whitespace-pre-wrap">
                       {rehearsePrompt}
                     </pre>
                     <div className="mt-4">
                       <button
                         type="button"
                         onClick={() => handleCopy('prompt-a', rehearsePrompt)}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F08D27] px-4 py-2.5 text-sm font-semibold text-[#0D1F33] transition-colors hover:bg-[#e17d17] cursor-pointer"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F08D27] px-4 py-2.5 text-sm font-semibold text-[#0A1D31] transition-colors hover:bg-[#e17d17] cursor-pointer"
                       >
                         {copiedKey === 'prompt-a' ? (
                           <>
@@ -2406,29 +2406,29 @@ export function ToolkitPage({
                   </article>
 
                   {/* Prompt B */}
-                  <article className="flex flex-col rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6">
+                  <article className="flex flex-col rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E6073]">
                         Prompt B / Big Decision Stress-Test
                       </p>
-                      <h3 className="mt-1 font-serif text-xl font-medium text-[#0D1F33]">
+                      <h3 className="mt-1 font-display text-xl font-bold tracking-[-0.02em] text-[#0A1D31]">
                         Stay, craft, or take the offer
                       </h3>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#4A5B6E]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#4E6073]">
                       Starts with 8 concrete questions about last week before offering advice, tests
                       Wrzesniewski &amp; Dutton Job Crafting, runs a Gary Klein Premortem on both
                       paths, argues against your lean, and separates what money fixes from what it
                       won’t.
                     </p>
-                    <pre className="mt-4 max-h-60 flex-1 overflow-auto rounded-xl border border-[#0D1F33]/10 bg-[#F4EFE6] p-3.5 font-mono text-[11px] leading-relaxed text-[#0D1F33] whitespace-pre-wrap">
+                    <pre className="mt-4 max-h-60 flex-1 overflow-auto rounded-xl border border-[#0A1D31]/10 bg-[#FAF9F7] p-3.5 font-mono text-[11px] leading-relaxed text-[#0A1D31] whitespace-pre-wrap">
                       {stayCraftPrompt}
                     </pre>
                     <div className="mt-4">
                       <button
                         type="button"
                         onClick={() => handleCopy('prompt-b', stayCraftPrompt)}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F08D27] px-4 py-2.5 text-sm font-semibold text-[#0D1F33] transition-colors hover:bg-[#e17d17] cursor-pointer"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F08D27] px-4 py-2.5 text-sm font-semibold text-[#0A1D31] transition-colors hover:bg-[#e17d17] cursor-pointer"
                       >
                         {copiedKey === 'prompt-b' ? (
                           <>
@@ -2447,15 +2447,15 @@ export function ToolkitPage({
                 </div>
 
                 {/* Downloadable groove-coach-skill.md */}
-                <section className="flex flex-col gap-4 rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:flex-row sm:items-center sm:justify-between">
+                <section className="flex flex-col gap-4 rounded-2xl border border-[#0A1D31]/10 bg-[#FFFFFF] p-6 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4E6073]">
                       Reusable Agent File
                     </p>
-                    <h3 className="mt-1 font-display text-lg font-bold text-[#0D1F33]">
+                    <h3 className="mt-1 font-display text-lg font-bold text-[#0A1D31]">
                       Download groove-coach-skill.md
                     </h3>
-                    <p className="mt-1 max-w-xl text-sm text-[#4A5B6E]">
+                    <p className="mt-1 max-w-xl text-sm text-[#4E6073]">
                       A plain Markdown instruction file pre-loaded with your current Groove export.
                       Drop it into Claude Projects, Custom GPTs, Codex, or Gemini Gems so your AI
                       remembers your cards without smoothing over your own definitions.
@@ -2469,7 +2469,7 @@ export function ToolkitPage({
                         buildCoachSkillMarkdown(exportBlock),
                       )
                     }
-                    className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#0D1F33]/20 bg-[#0D1F33] px-5 py-2.5 text-sm font-semibold text-[#FAF7F0] transition-colors hover:bg-[#173857] sm:self-center cursor-pointer"
+                    className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#0A1D31]/20 bg-[#0A1D31] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#173857] sm:self-center cursor-pointer"
                   >
                     <Download className="h-4 w-4" />
                     Download groove-coach-skill.md
@@ -2477,8 +2477,8 @@ export function ToolkitPage({
                 </section>
 
                 {/* Plain note on why AI stays out of the card sort */}
-                <section className="rounded-2xl border border-[#0D1F33]/12 bg-[#EDE7DC] p-5 text-sm leading-relaxed text-[#4A5B6E]">
-                  <p className="font-medium text-[#0D1F33]">
+                <section className="rounded-2xl border border-[#0A1D31]/10 bg-[#F3F1EC] p-5 text-sm leading-relaxed text-[#4E6073]">
+                  <p className="font-medium text-[#0A1D31]">
                     Why Groove keeps AI out of the card sort itself
                   </p>
                   <p className="mt-1.5">

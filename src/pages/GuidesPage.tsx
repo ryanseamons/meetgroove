@@ -15,17 +15,17 @@ export function GuidesPage({
   const activeGuide = GROOVE_GUIDES.find((g) => g.id === activeId) ?? GROOVE_GUIDES[0];
 
   return (
-    <div className="bg-[#F4EFE6] text-[#0D1F33] pb-24">
+    <div className="bg-[#FAF9F7] text-[#0A1D31] pb-24">
       {/* Header */}
-      <section className="border-b border-[#0D1F33]/12">
+      <section className="border-b border-[#0A1D31]/10 bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20 space-y-4">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B85E0B]">
             Groove Field Guides · Updated 2026
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-[#0D1F33] max-w-3xl leading-[1.1]">
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#0A1D31] max-w-3xl leading-[1.08]">
             Plain guides for the conversations that matter at work
           </h1>
-          <p className="text-base sm:text-lg text-[#4A5B6E] max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg text-[#4E6073] max-w-2xl leading-relaxed">
             No corporate fluff and no personality labels telling you who you are. These are the
             step-by-step guides I wrote for Groove, updated for how work looks in 2026.
           </p>
@@ -37,7 +37,7 @@ export function GuidesPage({
         <div className="grid gap-8 lg:grid-cols-12 items-start">
           {/* Guide Selector Sidebar */}
           <aside className="lg:col-span-4 space-y-3 lg:sticky lg:top-24">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#4A5B6E] px-1">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E6073] px-1">
               5 Written Guides
             </p>
             {GROOVE_GUIDES.map((g) => {
@@ -50,28 +50,28 @@ export function GuidesPage({
                     setActiveId(g.id);
                     window.scrollTo({ top: 180, behavior: 'smooth' });
                   }}
-                  className={`w-full text-left rounded-xl border p-4 transition-colors cursor-pointer ${
+                  className={`w-full text-left rounded-2xl border p-4 transition-colors cursor-pointer ${
                     active
-                      ? 'border-[#0D1F33] bg-[#FAF7F0] shadow-[0_6px_18px_rgba(13,31,51,0.06)]'
-                      : 'border-[#0D1F33]/12 bg-[#EDE7DC]/70 hover:border-[#0D1F33]/30 hover:bg-[#FAF7F0]/70'
+                      ? 'border-[#0A1D31] bg-white shadow-[0_6px_18px_rgba(10,29,49,0.06)]'
+                      : 'border-[#0A1D31]/10 bg-[#F3F1EC]/70 hover:border-[#0A1D31]/30 hover:bg-white'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#4A5B6E]">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E6073]">
                     <span className={active ? 'text-[#B85E0B] font-medium' : ''}>{g.tag}</span>
                     <span className="tabular-nums">{g.readTime}</span>
                   </div>
-                  <h2 className="mt-1.5 font-display text-base font-bold text-[#0D1F33] leading-snug">
+                  <h2 className="mt-1.5 font-display text-base font-bold tracking-[-0.02em] text-[#0A1D31] leading-snug">
                     {g.title}
                   </h2>
                 </button>
               );
             })}
 
-            <div className="rounded-xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-5 space-y-3 mt-4">
-              <p className="font-display text-sm font-bold text-[#0D1F33]">
+            <div className="rounded-2xl border border-[#0A1D31]/10 bg-white p-5 space-y-3 mt-4">
+              <p className="font-display text-sm font-bold text-[#0A1D31]">
                 Ready to put this on the table?
               </p>
-              <p className="text-xs text-[#4A5B6E] leading-relaxed">
+              <p className="text-xs text-[#4E6073] leading-relaxed">
                 Try the 10-card sample free (~2 minutes, no sign-in), or open the interactive tools
                 built around your saved Top 5.
               </p>
@@ -86,18 +86,18 @@ export function GuidesPage({
                 <button
                   type="button"
                   onClick={() => onNavigate('/tools')}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0D1F33]/20 bg-transparent px-4 py-2 text-xs font-display font-semibold text-[#0D1F33] hover:border-[#0D1F33] transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0A1D31]/20 bg-white px-4 py-2 text-xs font-display font-semibold text-[#0A1D31] hover:border-[#0A1D31] transition-colors cursor-pointer"
                 >
-                  Open /tools workspace
+                  Open Tools workspace
                 </button>
               </div>
             </div>
           </aside>
 
           {/* Active Guide Reader */}
-          <article className="lg:col-span-8 rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-10 space-y-8 shadow-[0_10px_30px_rgba(13,31,51,0.05)]">
-            <header className="border-b border-[#0D1F33]/12 pb-6 space-y-3">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#4A5B6E]">
+          <article className="lg:col-span-8 rounded-2xl border border-[#0A1D31]/10 bg-white p-6 sm:p-10 space-y-8 shadow-[0_8px_24px_rgba(10,29,49,0.04)]">
+            <header className="border-b border-[#0A1D31]/10 pb-6 space-y-3">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#4E6073]">
                 <BookOpen className="w-3.5 h-3.5 text-[#B85E0B]" />
                 <span className="uppercase tracking-[0.12em] text-[#B85E0B]">
                   {activeGuide.tag}
@@ -105,21 +105,23 @@ export function GuidesPage({
                 <span>·</span>
                 <span className="tabular-nums">{activeGuide.readTime}</span>
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#0D1F33] tracking-[-0.02em] leading-[1.15]">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0A1D31] tracking-[-0.03em] leading-[1.12]">
                 {activeGuide.title}
               </h2>
-              <p className="text-base text-[#4A5B6E] leading-relaxed">{activeGuide.subtitle}</p>
-              <p className="font-mono text-[11px] text-[#4A5B6E]/80">{activeGuide.updatedNote}</p>
+              <p className="text-base text-[#4E6073] leading-relaxed">{activeGuide.subtitle}</p>
+              <p className="font-mono text-[11px] text-[#4E6073]/80">{activeGuide.updatedNote}</p>
             </header>
 
             <div className="space-y-8">
               {activeGuide.sections.map((sec) => (
                 <section key={sec.heading} className="space-y-3.5">
-                  <h3 className="font-display text-xl font-bold text-[#0D1F33]">{sec.heading}</h3>
+                  <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#0A1D31]">
+                    {sec.heading}
+                  </h3>
                   {sec.paragraphs.map((p) => (
                     <p
                       key={p.slice(0, 32)}
-                      className="font-serif text-base sm:text-[17.5px] text-[#243649] leading-[1.82]"
+                      className="font-serif text-base sm:text-[17.5px] text-[#26384B] leading-[1.82]"
                     >
                       {p}
                     </p>
@@ -129,7 +131,7 @@ export function GuidesPage({
                       {sec.bullets.map((b) => (
                         <li
                           key={b.slice(0, 28)}
-                          className="flex items-start gap-2.5 text-sm sm:text-base text-[#243649] leading-relaxed"
+                          className="flex items-start gap-2.5 text-sm sm:text-base text-[#26384B] leading-relaxed"
                         >
                           <Check className="w-4 h-4 text-[#B85E0B] shrink-0 mt-1" />
                           <span>{b}</span>
@@ -138,7 +140,7 @@ export function GuidesPage({
                     </ul>
                   )}
                   {sec.callout && (
-                    <div className="rounded-lg border-l-2 border-[#B85E0B] bg-[#EDE7DC] px-5 py-4 text-sm sm:text-[15px] text-[#0D1F33] leading-relaxed">
+                    <div className="rounded-xl border-l-2 border-[#B85E0B] bg-[#F3F1EC] px-5 py-4 text-sm sm:text-[15px] text-[#0A1D31] leading-relaxed">
                       {sec.callout}
                     </div>
                   )}
@@ -147,8 +149,8 @@ export function GuidesPage({
             </div>
 
             {/* Practical Next Step Footer */}
-            <footer className="border-t border-[#0D1F33]/12 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p className="text-sm text-[#4A5B6E] leading-relaxed max-w-lg">
+            <footer className="border-t border-[#0A1D31]/10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-sm text-[#4E6073] leading-relaxed max-w-lg">
                 {activeGuide.nextStep.prompt}
               </p>
               <button
@@ -164,19 +166,19 @@ export function GuidesPage({
         </div>
       </section>
 
-      {/* Interactive /tools Workspace Preview */}
+      {/* Interactive Tools Workspace Preview */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-16 sm:pt-20">
-        <div className="rounded-2xl border border-[#0D1F33]/12 bg-[#EDE7DC] p-6 sm:p-10 space-y-8">
+        <div className="rounded-2xl border border-[#0A1D31]/10 bg-[#F3F1EC] p-6 sm:p-10 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-2.5">
               <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#B85E0B]">
                 <Wrench className="w-3.5 h-3.5" />
-                Live in the /tools Workspace
+                Inside the Tools Workspace
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#0D1F33] leading-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0A1D31] leading-tight">
                 Interactive tools built around your Top 5
               </h2>
-              <p className="text-sm sm:text-base text-[#4A5B6E] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#4E6073] leading-relaxed">
                 Included in Full Digital ($29) and Physical Deck + Full Digital ($49). Everything
                 reads directly from your saved Top 5 and Needs Met map in your browser, with no
                 static worksheets to print unless you want to.
@@ -188,20 +190,20 @@ export function GuidesPage({
                 onClick={() => onNavigate('/tools')}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#F08D27] px-5 py-2.5 text-xs sm:text-sm font-display font-semibold text-[#081B2E] hover:bg-[#E07E1A] transition-colors cursor-pointer"
               >
-                Open /tools workspace
+                Open Tools workspace
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => onOpenModal('toolkit')}
-                className="rounded-full border border-[#0D1F33]/25 bg-[#FAF7F0] px-4 py-2.5 text-xs sm:text-sm font-display font-semibold text-[#0D1F33] hover:border-[#0D1F33] transition-colors cursor-pointer"
+                className="rounded-full border border-[#0A1D31]/20 bg-white px-4 py-2.5 text-xs sm:text-sm font-display font-semibold text-[#0A1D31] hover:border-[#0A1D31] transition-colors cursor-pointer"
               >
                 Full Digital ($29)
               </button>
               <button
                 type="button"
                 onClick={() => onOpenModal('physical-deck')}
-                className="rounded-full border border-[#0D1F33]/25 bg-[#FAF7F0] px-4 py-2.5 text-xs sm:text-sm font-display font-semibold text-[#0D1F33] hover:border-[#0D1F33] transition-colors cursor-pointer"
+                className="rounded-full border border-[#0A1D31]/20 bg-white px-4 py-2.5 text-xs sm:text-sm font-display font-semibold text-[#0A1D31] hover:border-[#0A1D31] transition-colors cursor-pointer"
               >
                 Physical + Digital ($49)
               </button>
@@ -212,13 +214,13 @@ export function GuidesPage({
             {INTERACTIVE_TOOLS_OVERVIEW.map((tool) => (
               <div
                 key={tool.num}
-                className="rounded-xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-5 space-y-2"
+                className="rounded-2xl border border-[#0A1D31]/10 bg-white p-5 space-y-2"
               >
                 <span className="font-mono text-xs tabular-nums text-[#B85E0B]">{tool.num}</span>
-                <h3 className="font-display text-base font-bold text-[#0D1F33] leading-snug">
+                <h3 className="font-display text-base font-bold tracking-[-0.02em] text-[#0A1D31] leading-snug">
                   {tool.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#4A5B6E] leading-relaxed">{tool.summary}</p>
+                <p className="text-xs sm:text-sm text-[#4E6073] leading-relaxed">{tool.summary}</p>
               </div>
             ))}
           </div>

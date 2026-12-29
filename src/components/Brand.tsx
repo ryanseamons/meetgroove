@@ -13,19 +13,19 @@ export function GrooveMark({
       className={className}
       aria-hidden="true"
     >
-      <circle cx="24" cy="24" r="18.5" stroke={color} strokeWidth="3.8" />
+      <circle cx="24" cy="24" r="18.2" stroke={color} strokeWidth="4.2" />
       <path
-        d="M8.5 27.2C14.8 27.2 16.4 19.8 24 19.8C31.6 19.8 33.2 27.2 39.5 27.2"
+        d="M32.5 7.9 C 34.8 19.0, 29.4 23.0, 24 24 C 18.6 25.0, 13.2 29.0, 15.5 40.1"
         stroke={color}
-        strokeWidth="3.8"
-        strokeLinecap="round"
+        strokeWidth="4.2"
+        strokeLinecap="butt"
       />
     </svg>
   );
 }
 
 /**
- * High-craft organic topographic contour overlay matching the original
+ * Organic topographic contour overlay matching the original
  * matte navy box and warm-white Groove Career Cards deck photography.
  */
 export function TopoOverlay({
@@ -92,7 +92,7 @@ export function AnchorCard({
         className="absolute inset-[4px] rounded-[9px] pointer-events-none"
         style={{ border: `1px solid ${accent}55` }}
       />
-      <span className="relative z-10 font-[var(--font-display)] text-sm sm:text-base font-bold tracking-[-0.01em] text-[#112233] flex items-center gap-2">
+      <span className="relative z-10 font-[var(--font-display)] text-sm sm:text-base font-bold tracking-[-0.01em] text-[#0A1D31] flex items-center gap-2">
         <span
           className="inline-block w-2 h-2 rounded-full"
           style={{ backgroundColor: accent }}

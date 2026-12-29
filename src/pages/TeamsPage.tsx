@@ -1,4 +1,14 @@
-import { ArrowRight, Check, Clock, Compass, HeartHandshake, TrendingUp, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Clock,
+  Compass,
+  HeartHandshake,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
+import { COMMERCE_CONFIG } from '../config/commerce';
 import type { ModalTopic } from '../components/InquiryModal';
 import type { RoutePath } from '../components/Navbar';
 
@@ -16,12 +26,12 @@ const FOUR_TRUTHS = [
   {
     num: '03',
     title: 'Talk about more than compensation',
-    body: 'Pay matters, especially when it\'s wrong. Past a fair baseline, day-to-day energy comes from autonomy, trust, learning, pace, and impact: things managers and teammates rarely have shared words to discuss.',
+    body: "Pay matters, especially when it's wrong. Past a fair baseline, day-to-day energy comes from autonomy, trust, learning, pace, and impact: things managers and teammates rarely have shared words to discuss.",
   },
   {
     num: '04',
     title: 'Run small experiments instead of making rigid promises',
-    body: 'Rather than promising a promotion you can\'t guarantee, agree on a small two-week or 30-day test inside their current role: a slice of a new project, a shadow session, or a stretch skill.',
+    body: "Rather than promising a promotion you can't guarantee, agree on a small two-week or 30-day test inside their current role: a slice of a new project, a shadow session, or a stretch skill.",
   },
 ];
 
@@ -44,7 +54,7 @@ const FOUR_PILLARS = [
   {
     icon: TrendingUp,
     title: 'Development',
-    body: 'Revisit their Career Roadmap every quarter so agreements don\'t gather dust.',
+    body: "Revisit their Career Roadmap every quarter so agreements don't gather dust.",
   },
 ];
 
@@ -56,19 +66,19 @@ export function TeamsPage({
   onOpenModal: (topic: ModalTopic) => void;
 }) {
   return (
-    <div className="bg-[#F4EFE6] text-[#0D1F33] pb-24">
+    <div className="bg-[#FAF9F7] text-[#0A1D31] pb-24">
       {/* Header */}
-      <section className="border-b border-[#0D1F33]/12">
+      <section className="border-b border-[#0A1D31]/10 bg-white">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 sm:py-20 space-y-6">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B85E0B]">
             For Managers, People Leaders &amp; Offsites
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-[#0D1F33] max-w-3xl leading-[1.08]">
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#0A1D31] max-w-3xl leading-[1.06]">
             Help every manager lead a better career conversation in 30 to 45 minutes.
           </h1>
-          <p className="text-base sm:text-lg text-[#4A5B6E] max-w-2xl leading-relaxed">
-            A lot of managers want to support their people; they just aren&apos;t sure how to start the
-            conversation. Career Cards give both sides a shared vocabulary without months of
+          <p className="text-base sm:text-lg text-[#4E6073] max-w-2xl leading-relaxed">
+            A lot of managers want to support their people; they just aren&apos;t sure how to start
+            the conversation. Career Cards give both sides a shared vocabulary without months of
             training or another HR login to maintain.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
@@ -82,7 +92,7 @@ export function TeamsPage({
             <button
               type="button"
               onClick={() => onOpenModal('workshop')}
-              className="inline-flex items-center gap-2 rounded-full border border-[#0D1F33]/25 bg-[#FAF7F0] px-6 py-3 text-sm font-display font-semibold text-[#0D1F33] hover:border-[#0D1F33] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0A1D31]/20 bg-white px-6 py-3 text-sm font-display font-semibold text-[#0A1D31] hover:border-[#0A1D31] transition-colors cursor-pointer"
             >
               <Users className="w-4 h-4 text-[#B85E0B]" />
               Ask about a 90-min workshop ($2,500+)
@@ -94,10 +104,10 @@ export function TeamsPage({
       {/* 4 Truths */}
       <section className="mx-auto max-w-5xl px-4 sm:px-6 py-16">
         <div className="mb-10 max-w-2xl space-y-2">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B85E0B]">
-            01 / For Managers
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#B85E0B]">
+            For Managers
           </p>
-          <h2 className="font-serif text-3xl font-medium text-[#0D1F33]">
+          <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-[#0A1D31]">
             Four things that make career conversations work
           </h2>
         </div>
@@ -106,24 +116,26 @@ export function TeamsPage({
           {FOUR_TRUTHS.map((item) => (
             <div
               key={item.num}
-              className="rounded-xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 space-y-2.5"
+              className="rounded-2xl border border-[#0A1D31]/10 bg-white p-6 space-y-2.5"
             >
               <span className="font-mono text-xs tabular-nums text-[#B85E0B]">{item.num}</span>
-              <h3 className="font-display text-lg font-bold text-[#0D1F33]">{item.title}</h3>
-              <p className="text-sm text-[#4A5B6E] leading-relaxed">{item.body}</p>
+              <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-[#0A1D31]">
+                {item.title}
+              </h3>
+              <p className="text-sm text-[#4E6073] leading-relaxed">{item.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* 4 Manager Conversation Pillars */}
-      <section className="border-y border-[#0D1F33]/12 bg-[#EDE7DC]">
+      <section className="border-y border-[#0A1D31]/10 bg-[#F3F1EC]/75">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16">
           <div className="mb-8 space-y-2">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B85E0B]">
-              02 / Across the Year
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#B85E0B]">
+              Across the Year
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#0D1F33]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0A1D31]">
               Where Career Cards fit in your regular 1:1s
             </h2>
           </div>
@@ -133,11 +145,13 @@ export function TeamsPage({
               return (
                 <div
                   key={p.title}
-                  className="rounded-xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-5 space-y-3"
+                  className="rounded-2xl border border-[#0A1D31]/10 bg-white p-5 space-y-3"
                 >
                   <Icon className="w-5 h-5 text-[#B85E0B]" />
-                  <h3 className="font-display text-base font-bold text-[#0D1F33]">{p.title}</h3>
-                  <p className="text-xs sm:text-sm text-[#4A5B6E] leading-relaxed">{p.body}</p>
+                  <h3 className="font-display text-base font-bold tracking-[-0.02em] text-[#0A1D31]">
+                    {p.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#4E6073] leading-relaxed">{p.body}</p>
                 </div>
               );
             })}
@@ -146,22 +160,22 @@ export function TeamsPage({
       </section>
 
       {/* How a 1:1 Session Runs */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 pt-16">
-        <div className="rounded-2xl border border-[#0D1F33]/12 bg-[#FAF7F0] p-6 sm:p-10 grid gap-8 lg:grid-cols-12 items-center">
+      <section className="mx-auto max-w-5xl px-4 sm:px-6 pt-16 space-y-6">
+        <div className="rounded-2xl border border-[#0A1D31]/10 bg-white p-6 sm:p-10 grid gap-8 lg:grid-cols-12 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B85E0B]">
-              03 / Simple Rollout
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#B85E0B]">
+              Simple Rollout
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#0D1F33]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0A1D31]">
               Run your first career conversation this week
             </h2>
-            <ul className="space-y-3 text-sm text-[#243649]">
+            <ul className="space-y-3 text-sm text-[#26384B]">
               <li className="flex gap-2.5">
                 <Check className="w-4 h-4 text-[#B85E0B] shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#0D1F33]">Before the 1:1 (~15 min):</strong> Send your
-                  direct report{' '}
-                  <code className="font-mono text-xs text-[#B85E0B]">meetgroove.com/cards</code>.
+                  <strong className="text-[#0A1D31]">Before the 1:1 (~15 min):</strong> Send your
+                  direct report the Career Cards link (
+                  <code className="font-mono text-xs text-[#B85E0B]">meetgroove.com/cards</code>).
                   They sort all 50 cards solo and send you their Partner View link (or you can open
                   a Live 2-Person Table together).
                 </span>
@@ -169,7 +183,7 @@ export function TeamsPage({
               <li className="flex gap-2.5">
                 <Check className="w-4 h-4 text-[#B85E0B] shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#0D1F33]">During the 1:1 (30 to 45 min):</strong> Pull
+                  <strong className="text-[#0A1D31]">During the 1:1 (30 to 45 min):</strong> Pull
                   up their Top 5 and Needs Met map alongside your call, or set the physical box on
                   the table. Start with the lowest card and ask{' '}
                   <em>&ldquo;Tell me more...&rdquo;</em>
@@ -178,7 +192,7 @@ export function TeamsPage({
               <li className="flex gap-2.5">
                 <Check className="w-4 h-4 text-[#B85E0B] shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#0D1F33]">Last 10 minutes:</strong> Agree on one small
+                  <strong className="text-[#0A1D31]">Last 10 minutes:</strong> Agree on one small
                   two-week or 30-day experiment together and put a check-in on the calendar.
                 </span>
               </li>
@@ -197,17 +211,53 @@ export function TeamsPage({
             <button
               type="button"
               onClick={() => onNavigate('/tools')}
-              className="rounded-full border border-[#0D1F33]/25 bg-transparent px-6 py-3 text-sm font-display font-semibold text-[#0D1F33] hover:border-[#0D1F33] transition-colors cursor-pointer"
+              className="rounded-full border border-[#0A1D31]/20 bg-white px-6 py-3 text-sm font-display font-semibold text-[#0A1D31] hover:border-[#0A1D31] transition-colors cursor-pointer"
             >
-              Preview the /tools workspace
+              Preview the Tools workspace
             </button>
             <button
               type="button"
               onClick={() => onOpenModal('workshop')}
-              className="text-center text-xs font-medium text-[#4A5B6E] hover:text-[#0D1F33] transition-colors cursor-pointer py-1"
+              className="text-center text-xs font-medium text-[#4E6073] hover:text-[#0A1D31] transition-colors cursor-pointer py-1"
             >
               Or ask about a live team workshop ($2,500+) →
             </button>
+          </div>
+        </div>
+
+        {/* Facilitator & Maker Credibility Card */}
+        <div className="rounded-2xl border border-[#0A1D31]/10 bg-[#F3F1EC] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#B85E0B]">
+              Led by Ryan Seamons
+            </p>
+            <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#0A1D31]">
+              Two decades leading product, learning, and operations teams
+            </h3>
+            <p className="text-sm text-[#26384B] leading-relaxed">
+              I&apos;ve led teams at LinkedIn Learning, Degreed, and now Latitude, where I&apos;m
+              COO building AI Dungeon and Voyage. Starting in learning and now working in gaming
+              means I spend my career thinking about what keeps people engaged. Live 90-minute
+              workshops ($2,500+) give your team a fast, practical reset without corporate slide
+              decks.
+            </p>
+          </div>
+          <div className="flex flex-col gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => onOpenModal('workshop')}
+              className="rounded-full bg-[#0A1D31] px-5 py-2.5 text-sm font-display font-semibold text-white hover:bg-[#173857] transition-colors cursor-pointer"
+            >
+              Book a workshop ($2,500+)
+            </button>
+            <a
+              href={COMMERCE_CONFIG.ryanseamonsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1 text-xs font-mono text-[#4E6073] hover:text-[#0A1D31] transition-colors"
+            >
+              ryanseamons.com <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </section>

@@ -42,7 +42,7 @@ export function Navbar({
       className={`no-print sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-200 ${
         isDarkSurface
           ? 'border-white/10 bg-[#081B2E]/95 text-[#F5F3EE]'
-          : 'border-[#0D1F33]/10 bg-[#F4EFE6]/95 text-[#0D1F33]'
+          : 'border-[#0A1D31]/8 bg-[#FAF9F7]/92 text-[#0A1D31]'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -54,10 +54,10 @@ export function Navbar({
           <GrooveMark className="w-7 h-7 transition-transform duration-300 group-hover:rotate-12" />
           <span
             className={`font-[var(--font-display)] text-lg font-extrabold tracking-[-0.03em] ${
-              isDarkSurface ? 'text-white' : 'text-[#0D1F33]'
+              isDarkSurface ? 'text-white' : 'text-[#0A1D31]'
             }`}
           >
-            groove
+            Groove
           </span>
         </button>
 
@@ -77,8 +77,8 @@ export function Navbar({
                       ? 'text-[#F08D27] underline decoration-[#F08D27]/70 decoration-2 underline-offset-[6px]'
                       : 'text-slate-300 hover:text-white'
                     : active
-                      ? 'text-[#0D1F33] underline decoration-[#F08D27] decoration-2 underline-offset-[6px]'
-                      : 'text-[#4A5B6E] hover:text-[#0D1F33]'
+                      ? 'text-[#0A1D31] underline decoration-[#F08D27] decoration-2 underline-offset-[6px]'
+                      : 'text-[#4E6073] hover:text-[#0A1D31]'
                 }`}
               >
                 {item.label}
@@ -88,7 +88,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => go('/cards')}
-            className="rounded-full bg-[#F08D27] px-4 py-2 text-sm font-semibold text-[#0D1F33] shadow-xs hover:bg-[#e5801b] transition-colors cursor-pointer"
+            className="rounded-full bg-[#F08D27] px-4 py-2 text-sm font-semibold text-[#0A1D31] shadow-xs hover:bg-[#e5801b] transition-colors cursor-pointer"
           >
             Try 10 Cards Free
           </button>
@@ -101,7 +101,7 @@ export function Navbar({
           className={`md:hidden inline-flex items-center justify-center rounded-lg p-2 transition-colors cursor-pointer ${
             isDarkSurface
               ? 'text-slate-200 hover:bg-white/10 hover:text-white'
-              : 'text-[#0D1F33] hover:bg-[#0D1F33]/8'
+              : 'text-[#0A1D31] hover:bg-[#0A1D31]/8'
           }`}
           aria-label="Toggle navigation menu"
           aria-expanded={open}
@@ -116,7 +116,7 @@ export function Navbar({
           className={`md:hidden border-t px-4 pb-5 pt-3 space-y-1.5 ${
             isDarkSurface
               ? 'border-white/10 bg-[#081B2E]'
-              : 'border-[#0D1F33]/10 bg-[#F4EFE6]'
+              : 'border-[#0A1D31]/10 bg-[#FAF9F7]'
           }`}
         >
           {navItems.map((item) => {
@@ -133,8 +133,8 @@ export function Navbar({
                       ? 'bg-white/10 text-[#F08D27]'
                       : 'text-slate-200 hover:bg-white/5'
                     : active
-                      ? 'bg-[#0D1F33]/8 text-[#0D1F33] font-semibold'
-                      : 'text-[#4A5B6E] hover:bg-[#0D1F33]/5 hover:text-[#0D1F33]'
+                      ? 'bg-[#0A1D31]/8 text-[#0A1D31] font-semibold'
+                      : 'text-[#4E6073] hover:bg-[#0A1D31]/5 hover:text-[#0A1D31]'
                 }`}
               >
                 {item.label}
@@ -144,7 +144,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => go('/cards')}
-            className="mt-2 w-full rounded-full bg-[#F08D27] px-4 py-2.5 text-sm font-semibold text-[#0D1F33] hover:bg-[#e5801b] transition-colors cursor-pointer"
+            className="mt-2 w-full rounded-full bg-[#F08D27] px-4 py-2.5 text-sm font-semibold text-[#0A1D31] hover:bg-[#e5801b] transition-colors cursor-pointer"
           >
             Try 10 Cards Free
           </button>
