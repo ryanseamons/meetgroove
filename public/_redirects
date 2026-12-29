@@ -1,12 +1,71 @@
-# Cloudflare Pages SPA & legacy Groove URL redirects
+# Legacy Groove product & exercise URLs -> rebuilt destinations
 /career-cards /cards 301
+/career-cards/ /cards 301
 /career-conversations /cards 301
+/career-conversations/ /cards 301
+/career-conversations-1020 /cards 301
+/career-conversations-1020/ /cards 301
+/products /#pricing 301
+/products/ /#pricing 301
 /products/career-clarity /#pricing 301
+/products/career-clarity/ /#pricing 301
+/products/career-clarity/* /#pricing 301
 /products/career-conversations /#pricing 301
+/products/career-conversations/ /#pricing 301
+/product/career-conversations-by-groove /#pricing 301
+/product/career-conversations-by-groove/ /#pricing 301
+/product/career-conversations-team-pack /teams 301
+/product/career-conversations-team-pack/ /teams 301
+/product/career-conversations-team-purchase /teams 301
+/product/career-conversations-team-purchase/ /teams 301
+/shop /#pricing 301
+/shop/ /#pricing 301
 /getstarted /cards 301
+/getstarted/ /cards 301
 /getstarted/cardexercise /cards 301
+/getstarted/cardexercise/ /cards 301
 /getstarted/conversationguide /cards 301
+/getstarted/conversationguide/ /cards 301
 /getstarted/roadmap /cards 301
+/getstarted/roadmap/ /cards 301
 /getstarted/manager /teams 301
+/getstarted/manager/ /teams 301
+/contact-groove /about 301
+/contact-groove/ /about 301
+/role-clarity-guide /teams 301
+/role-clarity-guide/ /teams 301
+/purpose-planner /teams 301
+/purpose-planner/ /teams 301
+
+# Core Groove essays preserved in Reading Room
+/career-fulfillment /essays 301
+/career-fulfillment/ /essays 301
+/impactful-career-conversations /essays 301
+/impactful-career-conversations/ /essays 301
+/the-career-question-you-need-to-be /essays 301
+/the-career-question-you-need-to-be/ /essays 301
+
+# Legacy Patterns & cross-posted articles -> canonical ryanseamons.com/writing
 /patterns https://ryanseamons.com/writing 301
+/patterns/ https://ryanseamons.com/writing 301
+/10-minutes https://ryanseamons.com/writing/accomplish-anything-in-10-minutes 301
+/10-minutes/ https://ryanseamons.com/writing/accomplish-anything-in-10-minutes 301
+/pit-stops https://ryanseamons.com/writing/formula-1-pit-stops 301
+/pit-stops/ https://ryanseamons.com/writing/formula-1-pit-stops 301
+/product-roadmap https://ryanseamons.com/writing/effective-product-roadmap 301
+/product-roadmap/ https://ryanseamons.com/writing/effective-product-roadmap 301
+/team-velocity https://ryanseamons.com/writing/speed-and-direction 301
+/team-velocity/ https://ryanseamons.com/writing/speed-and-direction 301
+/no-one-owes-you-anything https://ryanseamons.com/writing/no-one-owes-you-anything 301
+/no-one-owes-you-anything/ https://ryanseamons.com/writing/no-one-owes-you-anything 301
+/harry-potter-started-with-a-sprint https://ryanseamons.com/writing/harry-potter-secret 301
+/harry-potter-started-with-a-sprint/ https://ryanseamons.com/writing/harry-potter-secret 301
+/the-3-lessons-i-value-most-from-clayton https://ryanseamons.com/writing/lessons-from-clayton-christensen 301
+/the-3-lessons-i-value-most-from-clayton/ https://ryanseamons.com/writing/lessons-from-clayton-christensen 301
+/the-power-of-detail-the-real-fake https://ryanseamons.com/writing/small-details-big-impact 301
+/the-power-of-detail-the-real-fake/ https://ryanseamons.com/writing/small-details-big-impact 301
+/reduce-stress https://ryanseamons.com/writing/reduce-stress-as-product-manager 301
+/reduce-stress/ https://ryanseamons.com/writing/reduce-stress-as-product-manager 301
+
+# SPA fallback
 /* /index.html 200

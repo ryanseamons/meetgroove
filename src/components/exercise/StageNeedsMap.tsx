@@ -5,11 +5,13 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  ImageDown,
   Monitor,
   Share2,
 } from 'lucide-react';
 import { CARD_MAP, CATEGORY_MAP } from '../../data/deck';
 import { encodePartnerShare, type DriverStack, type GrooveSessionState } from '../../lib/shareState';
+import { downloadNeedsMapPng } from '../../lib/snapshotCanvas';
 import { sfx } from '../../lib/sfx';
 import { AnchorCard } from '../Brand';
 import { StackedDriverCard } from '../CareerCardView';
@@ -141,6 +143,18 @@ export function StageNeedsMap({
               className="rounded-full border border-white/15 px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/10 transition-colors cursor-pointer"
             >
               ← Edit Top 5
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sfx.play('place');
+                downloadNeedsMapPng(session);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-100 hover:bg-white/12 transition-colors cursor-pointer"
+              title="Download a 1200x675 shareable PNG of your Top 5 elevation map"
+            >
+              <ImageDown className="w-3.5 h-3.5 text-[#85B82F]" />
+              Save PNG
             </button>
             <button
               type="button"

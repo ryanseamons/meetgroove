@@ -11,6 +11,7 @@ import { CareerCardView } from './CareerCardView';
  */
 export function HeroCardStage({ onStartFullDeck }: { onStartFullDeck: () => void }) {
   const sampleCards = HERO_SAMPLE_CARDS.map((id) => CARD_MAP[id]).filter(Boolean);
+  const mobileCards = [sampleCards[0], sampleCards[2], sampleCards[4]].filter(Boolean);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({
     'feeling-empowered': true,
   });
@@ -44,29 +45,29 @@ export function HeroCardStage({ onStartFullDeck }: { onStartFullDeck: () => void
       {/* Subtle table spotlight */}
       <div className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(240,141,39,0.14)_0%,rgba(43,108,163,0.10)_42%,transparent_72%)] pointer-events-none" />
 
-      {/* Fanned interactive 5-card spread */}
-      <div className="relative flex items-center justify-center pt-6 pb-8 min-h-[290px] sm:min-h-[330px] w-full max-w-[600px]">
+      {/* Desktop 5-card wide spread (every word cleanly visible) */}
+      <div className="hidden sm:flex relative items-center justify-center pt-6 pb-8 min-h-[320px] w-full max-w-[660px]">
         {sampleCards.map((card, i) => {
           const offsetFromCenter = i - 2;
-          const baseRotate = offsetFromCenter * 8.5;
-          const baseX = offsetFromCenter * 74;
+          const baseRotate = offsetFromCenter * 6.5;
+          const baseX = offsetFromCenter * 96;
           const baseY = Math.abs(offsetFromCenter) * 14;
           const isPicked = pickedId === card.id && !flippedIds[card.id];
 
           return (
             <motion.div
               key={card.id}
-              initial={{ opacity: 0, y: 40, rotate: 0, x: 0 }}
+              initial={{ opacity: 0, y: 36, rotate: 0, x: 0 }}
               animate={{
                 opacity: 1,
                 x: baseX,
                 y: isPicked ? baseY - 22 : baseY,
-                rotate: isPicked ? baseRotate * 0.35 : baseRotate,
+                rotate: isPicked ? baseRotate * 0.25 : baseRotate,
                 zIndex: isPicked ? 30 : 10 + i,
               }}
               whileHover={{
                 y: baseY - 26,
-                rotate: baseRotate * 0.25,
+                rotate: baseRotate * 0.2,
                 zIndex: 40,
                 transition: { type: 'spring', stiffness: 380, damping: 24 },
               }}
@@ -74,7 +75,7 @@ export function HeroCardStage({ onStartFullDeck }: { onStartFullDeck: () => void
                 type: 'spring',
                 stiffness: 220,
                 damping: 22,
-                delay: 0.08 * i,
+                delay: 0.06 * i,
               }}
               className="absolute origin-bottom"
             >
@@ -91,10 +92,41 @@ export function HeroCardStage({ onStartFullDeck }: { onStartFullDeck: () => void
         })}
       </div>
 
+      {/* Mobile crisp 3-card fan */}
+      <div className="flex sm:hidden relative items-center justify-center pt-4 pb-6 min-h-[210px] w-full">
+        {mobileCards.map((card, i) => {
+          const offset = i - 1;
+          const isPicked = pickedId === card.id && !flippedIds[card.id];
+          return (
+            <motion.div
+              key={card.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{
+                opacity: 1,
+                x: offset * 92,
+                y: isPicked ? -12 : Math.abs(offset) * 10,
+                rotate: offset * 7,
+                zIndex: isPicked ? 25 : 10 + i,
+              }}
+              className="absolute origin-bottom"
+            >
+              <CareerCardView
+                card={card}
+                size="xs"
+                tilt={0}
+                faceDown={Boolean(flippedIds[card.id])}
+                selected={isPicked}
+                onClick={() => toggleCard(card.id)}
+              />
+            </motion.div>
+          );
+        })}
+      </div>
+
       {/* Tactile micro-caption + flip button */}
       <div className="relative z-20 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-300/80">
         <span className="font-mono text-[11px] text-slate-400">
-          Tap any card to lift or flip · 5 of 50 cards shown
+          Tap any card to lift or flip · 50 cards in the full deck
         </span>
         <button
           type="button"

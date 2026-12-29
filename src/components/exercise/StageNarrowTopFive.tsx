@@ -29,6 +29,8 @@ interface StageNarrowTopFiveProps {
   onPromoteFromStack: (slotIndex: number, stackedId: string) => void;
   onUnstackCard: (slotIndex: number, stackedId: string) => void;
   onRescueDiscard: (cardId: string) => void;
+  onUndoNarrow?: () => void;
+  canUndoNarrow?: boolean;
   onBackToSelect: () => void;
   onContinueToNeeds: () => void;
 }
@@ -47,6 +49,8 @@ export function StageNarrowTopFive({
   onPromoteFromStack,
   onUnstackCard,
   onRescueDiscard,
+  onUndoNarrow,
+  canUndoNarrow = false,
   onBackToSelect,
   onContinueToNeeds,
 }: StageNarrowTopFiveProps) {
@@ -77,11 +81,15 @@ export function StageNarrowTopFive({
       } else if ((e.key === 'd' || e.key === 'D') && currentCard) {
         sfx.play('discard');
         onDiscardCurrent();
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && canUndoNarrow && onUndoNarrow) {
+        e.preventDefault();
+        sfx.play('slide');
+        onUndoNarrow();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [currentCard, drawPile.length, onDrawNext, onDiscardCurrent]);
+  }, [currentCard, drawPile.length, onDrawNext, onDiscardCurrent, canUndoNarrow, onUndoNarrow]);
 
   const detectDropTarget = (point: { x: number; y: number }): HoverTarget => {
     for (let i = 0; i < slotRefs.current.length; i++) {
@@ -157,7 +165,21 @@ export function StageNarrowTopFive({
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          {canUndoNarrow && onUndoNarrow && (
+            <button
+              type="button"
+              onClick={() => {
+                sfx.play('slide');
+                onUndoNarrow();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#f08d27]/40 bg-[#f08d27]/10 px-3.5 py-2 text-xs font-medium text-[#ffd09b] hover:bg-[#f08d27]/20 transition-colors cursor-pointer"
+              title="Undo last move (Cmd/Ctrl+Z)"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Undo
+            </button>
+          )}
           <button
             type="button"
             onClick={onBackToSelect}

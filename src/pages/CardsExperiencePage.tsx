@@ -45,6 +45,9 @@ const STAGES: { id: GrooveSessionState['stage']; label: string; short: string }[
 
 export function CardsExperiencePage() {
   const [session, setSession] = useState<GrooveSessionState>(() => loadSession() ?? createInitialSession());
+  const [narrowHistory, setNarrowHistory] = useState<
+    Pick<GrooveSessionState, 'topFive' | 'drawPile' | 'currentDrawId' | 'discardedIds'>[]
+  >([]);
   const [openingBox, setOpeningBox] = useState(false);
   const [soundOn, setSoundOn] = useState(() => sfx.isEnabled());
 
@@ -125,9 +128,31 @@ export function CardsExperiencePage() {
     });
   };
 
+  const pushNarrowHistory = (prev: GrooveSessionState) => {
+    setNarrowHistory((h) => [
+      ...h.slice(-24),
+      {
+        topFive: prev.topFive.map((s) => ({ ...s, stackedIds: [...s.stackedIds] })),
+        drawPile: [...prev.drawPile],
+        currentDrawId: prev.currentDrawId,
+        discardedIds: [...prev.discardedIds],
+      },
+    ]);
+  };
+
+  const handleUndoNarrow = () => {
+    setNarrowHistory((h) => {
+      if (h.length === 0) return h;
+      const last = h[h.length - 1];
+      setSession((prev) => ({ ...prev, ...last }));
+      return h.slice(0, -1);
+    });
+  };
+
   const handleSwap = (slotIndex: number) => {
     setSession((prev) => {
       if (!prev.currentDrawId) return prev;
+      pushNarrowHistory(prev);
       const incoming = prev.currentDrawId;
       const displaced = prev.topFive[slotIndex];
       if (!displaced) return prev;
@@ -148,6 +173,7 @@ export function CardsExperiencePage() {
   const handleStackUnder = (slotIndex: number) => {
     setSession((prev) => {
       if (!prev.currentDrawId) return prev;
+      pushNarrowHistory(prev);
       const incoming = prev.currentDrawId;
       const nextTop = prev.topFive.map((s, idx) =>
         idx === slotIndex ? { ...s, stackedIds: [...s.stackedIds, incoming] } : s,
@@ -165,6 +191,7 @@ export function CardsExperiencePage() {
   const handleDiscardCurrent = () => {
     setSession((prev) => {
       if (!prev.currentDrawId) return prev;
+      pushNarrowHistory(prev);
       const nextDraw = prev.drawPile[0] ?? null;
       return {
         ...prev,
@@ -511,6 +538,8 @@ export function CardsExperiencePage() {
           onPromoteFromStack={handlePromoteFromStack}
           onUnstackCard={handleUnstackCard}
           onRescueDiscard={handleRescueDiscard}
+          onUndoNarrow={handleUndoNarrow}
+          canUndoNarrow={narrowHistory.length > 0}
           onBackToSelect={() => setSession((prev) => ({ ...prev, stage: 'select' }))}
           onContinueToNeeds={() => {
             setSession((prev) => ({ ...prev, stage: 'needs' }));
