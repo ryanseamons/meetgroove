@@ -11,14 +11,15 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { CARD_MAP, CATEGORY_MAP } from '../../data/deck';
-import type { DriverStack } from '../../lib/shareState';
+import { CATEGORY_MAP, type CareerCard } from '../../data/deck';
+import { resolveCard, type DriverStack } from '../../lib/shareState';
 import { sfx } from '../../lib/sfx';
 import { GrooveMark, TopoOverlay } from '../Brand';
 import { CareerCardView, StackedDriverCard } from '../CareerCardView';
 
 interface StageNarrowTopFiveProps {
   topFive: DriverStack[];
+  customCards: Record<string, CareerCard>;
   drawPile: string[];
   currentDrawId: string | null;
   discardedIds: string[];
@@ -39,6 +40,7 @@ type HoverTarget = { slotIdx: number; action: 'swap' | 'stack' } | null;
 
 export function StageNarrowTopFive({
   topFive,
+  customCards,
   drawPile,
   currentDrawId,
   discardedIds,
@@ -61,7 +63,7 @@ export function StageNarrowTopFive({
   const [isDragging, setIsDragging] = useState(false);
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const currentCard = currentDrawId ? CARD_MAP[currentDrawId] : null;
+  const currentCard = currentDrawId ? resolveCard(currentDrawId, customCards) : null;
   const remainingCount = drawPile.length + (currentCard ? 1 : 0);
   const isComplete = !currentCard && drawPile.length === 0;
 
@@ -248,9 +250,11 @@ export function StageNarrowTopFive({
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6 justify-items-center items-start">
               {topFive.map((stack, slotIdx) => {
-                const topCard = CARD_MAP[stack.topId];
+                const topCard = resolveCard(stack.topId, customCards);
                 if (!topCard) return null;
-                const subCards = stack.stackedIds.map((id) => CARD_MAP[id]).filter(Boolean);
+                const subCards = stack.stackedIds
+                  .map((id) => resolveCard(id, customCards))
+                  .filter((c): c is CareerCard => Boolean(c));
                 const cat = CATEGORY_MAP[topCard.category];
                 const isTargeted = hoverTarget?.slotIdx === slotIdx;
 
@@ -490,7 +494,7 @@ export function StageNarrowTopFive({
                 Driver Stack #{inspectSlot + 1}
               </span>
               <h3 className="mt-1 font-[var(--font-display)] text-xl font-bold text-white">
-                {CARD_MAP[topFive[inspectSlot].topId]?.word}
+                {resolveCard(topFive[inspectSlot].topId, customCards)?.word}
               </h3>
               <p className="mt-1 text-xs text-slate-300">
                 Keep the most accurate word on top. Promote any tucked word or unstack it below.
@@ -501,7 +505,7 @@ export function StageNarrowTopFive({
                   <p className="text-xs text-slate-400 py-3">No cards stacked underneath yet.</p>
                 ) : (
                   topFive[inspectSlot].stackedIds.map((subId) => {
-                    const c = CARD_MAP[subId];
+                    const c = resolveCard(subId, customCards);
                     if (!c) return null;
                     const cat = CATEGORY_MAP[c.category];
                     return (
@@ -577,7 +581,7 @@ export function StageNarrowTopFive({
                   <p className="text-xs text-slate-400">No discarded cards yet.</p>
                 ) : (
                   discardedIds.map((id) => {
-                    const c = CARD_MAP[id];
+                    const c = resolveCard(id, customCards);
                     if (!c) return null;
                     const cat = CATEGORY_MAP[c.category];
                     return (

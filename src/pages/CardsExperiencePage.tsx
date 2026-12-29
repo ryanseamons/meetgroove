@@ -1,23 +1,33 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  CheckCircle2,
   PlayCircle,
   RotateCcw,
   Users,
   User,
   Volume2,
   VolumeX,
+  X,
 } from 'lucide-react';
-import { CATEGORIES } from '../data/deck';
+import { CATEGORIES, type CategoryId } from '../data/deck';
 import {
+  buildPartnerPayload,
   clearSession,
   createDemoSession,
   createInitialSession,
+  generateRoomCode,
   loadSession,
   saveSession,
+  setUnlockedTier,
   type GrooveSessionState,
   type RoadmapExperiment,
 } from '../lib/shareState';
+import {
+  connectLiveTable,
+  type LiveConnectionStatus,
+  type LiveTableClient,
+} from '../lib/liveSync';
 import { sfx } from '../lib/sfx';
 import { DeckBox3D } from '../components/DeckBox3D';
 import { StageSelectDrivers } from '../components/exercise/StageSelectDrivers';
@@ -50,10 +60,86 @@ export function CardsExperiencePage() {
   >([]);
   const [openingBox, setOpeningBox] = useState(false);
   const [soundOn, setSoundOn] = useState(() => sfx.isEnabled());
+  const [liveStatus, setLiveStatus] = useState<LiveConnectionStatus>('disconnected');
+  const [livePeers, setLivePeers] = useState(0);
+  const [spotlightIdx, setSpotlightIdx] = useState(0);
+  const [unlockNotice, setUnlockNotice] = useState<string | null>(null);
+  const liveClientRef = useRef<LiveTableClient | null>(null);
 
   useEffect(() => {
     saveSession(session);
   }, [session]);
+
+  // Detect post-Stripe-checkout redirect (?unlocked=toolkit or ?unlocked=team)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const unlocked = params.get('unlocked');
+    if (unlocked === 'toolkit' || unlocked === 'team') {
+      setUnlockedTier(unlocked);
+      setUnlockNotice(
+        unlocked === 'team'
+          ? 'Manager & Team Kit unlocked on this browser. No login needed.'
+          : 'Career Clarity Toolkit unlocked on this browser. No login needed.',
+      );
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  }, []);
+
+  // Maintain live Cloudflare Durable Object table sync when host starts a room
+  useEffect(() => {
+    if (!session.liveRoomCode) {
+      liveClientRef.current?.close();
+      liveClientRef.current = null;
+      setLiveStatus('disconnected');
+      setLivePeers(0);
+      return;
+    }
+    const client = connectLiveTable({
+      roomCode: session.liveRoomCode,
+      role: 'host',
+      onPeers: setLivePeers,
+      onStatus: setLiveStatus,
+    });
+    liveClientRef.current = client;
+    return () => {
+      client.close();
+      liveClientRef.current = null;
+    };
+  }, [session.liveRoomCode]);
+
+  // Push live Top 5 / Needs Map / Spotlight updates whenever host changes them
+  useEffect(() => {
+    if (!session.liveRoomCode || session.topFive.length === 0) return;
+    liveClientRef.current?.sendState(buildPartnerPayload(session, { spotlight: spotlightIdx }));
+  }, [session.liveRoomCode, session.topFive, session.whySentence, session.customCards, spotlightIdx]);
+
+  const handleStartLiveRoom = (): string => {
+    if (session.liveRoomCode) return session.liveRoomCode;
+    const code = generateRoomCode();
+    setSession((prev) => ({ ...prev, liveRoomCode: code }));
+    return code;
+  };
+
+  const handleAddCustomCard = (categoryId: CategoryId, word: string) => {
+    const clean = word.trim().slice(0, 24);
+    if (!clean) return;
+    const id = `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`;
+    setSession((prev) => {
+      const existing = prev.selectedByCategory[categoryId] ?? [];
+      const canAutoSelect = existing.length < 4;
+      return {
+        ...prev,
+        customCards: {
+          ...prev.customCards,
+          [id]: { id, word: clean, category: categoryId, verifiedFromOriginal: false },
+        },
+        selectedByCategory: {
+          ...prev.selectedByCategory,
+          [categoryId]: canAutoSelect ? [...existing, id] : existing,
+        },
+      };
+    });
+  };
 
   const toggleSound = () => {
     const next = !soundOn;
@@ -355,6 +441,26 @@ export function CardsExperiencePage() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] table-surface">
+      {/* Stripe Post-Checkout Unlock Banner */}
+      {unlockNotice && (
+        <div className="no-print border-b border-[#85B82F]/35 bg-[#85B82F]/15 px-4 py-2.5">
+          <div className="mx-auto max-w-6xl flex items-center justify-between gap-3 text-xs sm:text-sm text-[#dcf5b3]">
+            <span className="inline-flex items-center gap-2 font-medium">
+              <CheckCircle2 className="w-4 h-4 text-[#85B82F] shrink-0" />
+              {unlockNotice}
+            </span>
+            <button
+              type="button"
+              onClick={() => setUnlockNotice(null)}
+              className="text-slate-300 hover:text-white cursor-pointer"
+              aria-label="Dismiss notice"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Top Exercise Bar (Stepper + Sound + Demo + Reset) */}
       {session.stage !== 'box' && (
         <div className="no-print border-b border-white/8 bg-[#071626]/75 backdrop-blur-sm">
@@ -515,6 +621,8 @@ export function CardsExperiencePage() {
         <StageSelectDrivers
           roundIndex={session.roundIndex}
           selectedByCategory={session.selectedByCategory}
+          customCards={session.customCards}
+          onAddCustomCard={handleAddCustomCard}
           onToggleCard={handleToggleCard}
           onChangeRound={(nextRound) => {
             setSession((prev) => ({ ...prev, roundIndex: nextRound }));
@@ -528,6 +636,7 @@ export function CardsExperiencePage() {
       {session.stage === 'narrow' && (
         <StageNarrowTopFive
           topFive={session.topFive}
+          customCards={session.customCards}
           drawPile={session.drawPile}
           currentDrawId={session.currentDrawId}
           discardedIds={session.discardedIds}
@@ -553,6 +662,9 @@ export function CardsExperiencePage() {
         <StageNeedsMap
           session={session}
           onUpdateScore={handleUpdateScore}
+          onStartLiveRoom={handleStartLiveRoom}
+          liveStatus={liveStatus}
+          livePeers={livePeers}
           onBackToNarrow={() => setSession((prev) => ({ ...prev, stage: 'narrow' }))}
           onContinueToConversation={() => {
             setSession((prev) => ({ ...prev, stage: 'conversation' }));
@@ -566,6 +678,7 @@ export function CardsExperiencePage() {
         <StageConversation
           session={session}
           onUpdateNote={handleUpdateNote}
+          onSpotlightChange={setSpotlightIdx}
           onBackToNeeds={() => setSession((prev) => ({ ...prev, stage: 'needs' }))}
           onContinueToRoadmap={() => {
             setSession((prev) => ({ ...prev, stage: 'roadmap' }));

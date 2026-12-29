@@ -1,5 +1,4 @@
-import { CARD_MAP } from '../data/deck';
-import type { GrooveSessionState } from './shareState';
+import { resolveCard, type GrooveSessionState } from './shareState';
 
 function formatIcsDate(date: Date): string {
   const y = date.getUTCFullYear();
@@ -21,8 +20,8 @@ export function buildRoadmapCalendarIcs(session: GrooveSessionState): string {
   const stamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
   const topWords = session.topFive
     .map((s) => {
-      const top = CARD_MAP[s.topId]?.word ?? s.topId;
-      const subs = s.stackedIds.map((id) => CARD_MAP[id]?.word).filter(Boolean);
+      const top = resolveCard(s.topId, session.customCards)?.word ?? s.topId;
+      const subs = s.stackedIds.map((id) => resolveCard(id, session.customCards)?.word).filter(Boolean);
       return subs.length ? `${top} (+ ${subs.join(', ')})` : top;
     })
     .join(', ');
@@ -83,8 +82,8 @@ export function buildRoadmapMarkdown(session: GrooveSessionState): string {
   lines.push('');
   lines.push('## 1. Why — My Top 5 Career Drivers');
   session.topFive.forEach((stack, idx) => {
-    const top = CARD_MAP[stack.topId]?.word ?? stack.topId;
-    const subs = stack.stackedIds.map((id) => CARD_MAP[id]?.word).filter(Boolean);
+    const top = resolveCard(stack.topId, session.customCards)?.word ?? stack.topId;
+    const subs = stack.stackedIds.map((id) => resolveCard(id, session.customCards)?.word).filter(Boolean);
     const status = stack.metScore >= 68 ? 'Mostly Met' : stack.metScore >= 40 ? 'Mixed' : 'Needs Attention';
     const stackText = subs.length ? ` (stacked: ${subs.join(', ')})` : '';
     lines.push(`${idx + 1}. **${top}**${stackText} — *${status}*`);

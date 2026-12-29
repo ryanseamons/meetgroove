@@ -1,5 +1,5 @@
-import { CARD_MAP, CATEGORY_MAP } from '../data/deck';
-import type { GrooveSessionState } from './shareState';
+import { CATEGORY_MAP } from '../data/deck';
+import { resolveCard, type GrooveSessionState } from './shareState';
 
 function roundRect(
   ctx: CanvasRenderingContext2D,
@@ -142,7 +142,7 @@ export function downloadNeedsMapPng(session: GrooveSessionState): void {
 
   // Vertical lane hairlines + tactile cards + peeking stacks
   session.topFive.forEach((stack, i) => {
-    const card = CARD_MAP[stack.topId];
+    const card = resolveCard(stack.topId, session.customCards);
     if (!card) return;
     const cat = CATEGORY_MAP[card.category];
     const x = xs[i];
@@ -158,7 +158,7 @@ export function downloadNeedsMapPng(session: GrooveSessionState): void {
 
     // Tucked subordinate cards peeking below
     stack.stackedIds.slice(0, 2).forEach((subId, sIdx) => {
-      const sub = CARD_MAP[subId];
+      const sub = resolveCard(subId, session.customCards);
       if (!sub) return;
       const subCat = CATEGORY_MAP[sub.category];
       const sy = y + cardH - 14 + (sIdx + 1) * 24;

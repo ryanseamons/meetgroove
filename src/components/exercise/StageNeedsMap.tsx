@@ -7,10 +7,17 @@ import {
   ChevronUp,
   ImageDown,
   Monitor,
+  Radio,
   Share2,
 } from 'lucide-react';
-import { CARD_MAP, CATEGORY_MAP } from '../../data/deck';
-import { encodePartnerShare, type DriverStack, type GrooveSessionState } from '../../lib/shareState';
+import { CATEGORY_MAP, type CareerCard } from '../../data/deck';
+import {
+  encodePartnerShare,
+  resolveCard,
+  type DriverStack,
+  type GrooveSessionState,
+} from '../../lib/shareState';
+import type { LiveConnectionStatus } from '../../lib/liveSync';
 import { downloadNeedsMapPng } from '../../lib/snapshotCanvas';
 import { sfx } from '../../lib/sfx';
 import { AnchorCard } from '../Brand';
@@ -21,6 +28,9 @@ interface StageNeedsMapProps {
   onUpdateScore: (slotIndex: number, score: number) => void;
   onBackToNarrow: () => void;
   onContinueToConversation: () => void;
+  onStartLiveRoom?: () => string;
+  liveStatus?: LiveConnectionStatus;
+  livePeers?: number;
   readOnly?: boolean;
   onSelectCard?: (slotIndex: number) => void;
   selectedSlot?: number | null;
@@ -36,12 +46,16 @@ export function StageNeedsMap({
   onUpdateScore,
   onBackToNarrow,
   onContinueToConversation,
+  onStartLiveRoom,
+  liveStatus = 'disconnected',
+  livePeers = 0,
   readOnly = false,
   onSelectCard,
   selectedSlot = null,
 }: StageNeedsMapProps) {
   const [screenShareClean, setScreenShareClean] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedLiveLink, setCopiedLiveLink] = useState(false);
   const [draggingIdx, setDraggingIdx] = useState<number | null>(null);
   const laneRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -90,6 +104,19 @@ export function StageNeedsMap({
     }
   };
 
+  const handleStartLive = async () => {
+    if (!onStartLiveRoom) return;
+    const code = onStartLiveRoom();
+    const url = `${window.location.origin}/partner?room=${code}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedLiveLink(true);
+      window.setTimeout(() => setCopiedLiveLink(false), 2800);
+    } catch {
+      window.prompt('Copy Live Table link for your partner:', url);
+    }
+  };
+
   // Build dynamic SVG topographic elevation curve connecting the 5 drivers
   const scores = session.topFive.map((s) => s.metScore);
   const buildTerrainPath = (verticalOffset: number) => {
@@ -116,7 +143,9 @@ export function StageNeedsMap({
   const lowestDriver: DriverStack | undefined = [...session.topFive].sort(
     (a, b) => a.metScore - b.metScore,
   )[0];
-  const lowestWord = lowestDriver ? CARD_MAP[lowestDriver.topId]?.word : '';
+  const lowestWord = lowestDriver
+    ? resolveCard(lowestDriver.topId, session.customCards)?.word ?? ''
+    : '';
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 pb-16 pt-4">
@@ -156,6 +185,25 @@ export function StageNeedsMap({
               <ImageDown className="w-3.5 h-3.5 text-[#85B82F]" />
               Save PNG
             </button>
+            {onStartLiveRoom && (
+              <button
+                type="button"
+                onClick={handleStartLive}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                  liveStatus === 'live'
+                    ? 'border-[#85B82F]/60 bg-[#85B82F]/15 text-[#c8f089]'
+                    : 'border-[#f08d27]/45 bg-[#f08d27]/12 text-[#ffd09b] hover:bg-[#f08d27]/22'
+                }`}
+                title="Creates a real-time synced room link so your manager or partner sees every card move live next to Zoom"
+              >
+                <Radio className={`w-3.5 h-3.5 ${liveStatus === 'live' ? 'animate-pulse text-[#85B82F]' : 'text-[#f08d27]'}`} />
+                {copiedLiveLink
+                  ? 'Live link copied'
+                  : liveStatus === 'live'
+                    ? `Live · ${Math.max(1, livePeers)} at table (copy link)`
+                    : 'Start Live Table'}
+              </button>
+            )}
             <button
               type="button"
               onClick={copyPartnerLink}
@@ -238,9 +286,11 @@ export function StageNeedsMap({
         {/* 5 Vertical Spatial Lanes */}
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-3">
           {session.topFive.map((stack, slotIdx) => {
-            const topCard = CARD_MAP[stack.topId];
+            const topCard = resolveCard(stack.topId, session.customCards);
             if (!topCard) return null;
-            const subCards = stack.stackedIds.map((id) => CARD_MAP[id]).filter(Boolean);
+            const subCards = stack.stackedIds
+              .map((id) => resolveCard(id, session.customCards))
+              .filter((c): c is CareerCard => Boolean(c));
             const cat = CATEGORY_MAP[topCard.category];
             const topPercent = 100 - stack.metScore; // 0% = Needs Met, 100% = Needs Not Met
             const isSelected = selectedSlot === slotIdx;

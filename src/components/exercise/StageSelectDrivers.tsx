@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, HelpCircle, Sparkles, X } from 'lucide-react';
-import { CAREER_CARDS, CATEGORIES, CARD_MAP } from '../../data/deck';
+import { ArrowLeft, ArrowRight, HelpCircle, Plus, Sparkles, X } from 'lucide-react';
+import { CAREER_CARDS, CATEGORIES, type CareerCard, type CategoryId } from '../../data/deck';
+import { resolveCard } from '../../lib/shareState';
 import { sfx } from '../../lib/sfx';
 import { CareerCardView } from '../CareerCardView';
 
 interface StageSelectDriversProps {
   roundIndex: number;
   selectedByCategory: Record<string, string[]>;
+  customCards: Record<string, CareerCard>;
+  onAddCustomCard: (categoryId: CategoryId, word: string) => void;
   onToggleCard: (categoryId: string, cardId: string, maxAllowed: number) => void;
   onChangeRound: (nextRound: number) => void;
   onFinishSelection: () => void;
@@ -16,16 +19,21 @@ interface StageSelectDriversProps {
 export function StageSelectDrivers({
   roundIndex,
   selectedByCategory,
+  customCards,
+  onAddCustomCard,
   onToggleCard,
   onChangeRound,
   onFinishSelection,
 }: StageSelectDriversProps) {
   const category = CATEGORIES[roundIndex];
-  const cards = CAREER_CARDS.filter((c) => c.category === category.id);
+  const customInCat = Object.values(customCards).filter((c) => c.category === category.id);
+  const cards = [...CAREER_CARDS.filter((c) => c.category === category.id), ...customInCat];
   const picked = selectedByCategory[category.id] ?? [];
   const [allowFour, setAllowFour] = useState(false);
   const [dealt, setDealt] = useState(false);
   const [showWhyNoDefs, setShowWhyNoDefs] = useState(false);
+  const [addingCustom, setAddingCustom] = useState(false);
+  const [customWord, setCustomWord] = useState('');
 
   const maxAllowed = allowFour ? 4 : 3;
   const totalSelected = Object.values(selectedByCategory).reduce((sum, arr) => sum + arr.length, 0);
@@ -157,6 +165,14 @@ export function StageSelectDrivers({
         </div>
 
         <div className="flex items-center gap-3 self-start sm:self-end">
+          <button
+            type="button"
+            onClick={() => setAddingCustom((v) => !v)}
+            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-[#f08d27]/60 hover:text-white transition-colors cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5 text-[#f08d27]" />
+            Write-in card
+          </button>
           {!allowFour && picked.length === 3 && (
             <button
               type="button"
@@ -177,6 +193,55 @@ export function StageSelectDrivers({
           </div>
         </div>
       </div>
+
+      {/* Optional Write-In Custom Card Composer */}
+      <AnimatePresence>
+        {addingCustom && (
+          <motion.form
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              const clean = customWord.trim();
+              if (!clean) return;
+              sfx.play('place');
+              onAddCustomCard(category.id, clean);
+              setCustomWord('');
+              setAddingCustom(false);
+            }}
+            className="mb-4 overflow-hidden"
+          >
+            <div className="rounded-xl border border-white/15 bg-white/[0.04] p-3.5 flex flex-wrap items-center gap-2.5">
+              <span className="text-xs text-slate-300">
+                Missing your word in <strong className="text-white">{category.shortName}</strong>?
+              </span>
+              <input
+                type="text"
+                maxLength={24}
+                autoFocus
+                value={customWord}
+                onChange={(e) => setCustomWord(e.target.value)}
+                placeholder="e.g. Craft, Faith, Remote, Family..."
+                className="flex-1 min-w-[180px] rounded-lg border border-white/15 bg-[#08192b] px-3 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-[#f08d27] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="rounded-full bg-[#f08d27] px-4 py-1.5 text-xs font-semibold text-[#081b2e] hover:bg-[#ff9f3c] cursor-pointer"
+              >
+                Add card
+              </button>
+              <button
+                type="button"
+                onClick={() => setAddingCustom(false)}
+                className="text-xs text-slate-400 hover:text-white px-2 cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+          </motion.form>
+        )}
+      </AnimatePresence>
 
       {/* 10-Card Table Spread */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 sm:gap-4 justify-items-center py-1">
@@ -218,7 +283,7 @@ export function StageSelectDrivers({
             </span>
             {Array.from({ length: maxAllowed }).map((_, slotIdx) => {
               const cardId = picked[slotIdx];
-              const card = cardId ? CARD_MAP[cardId] : null;
+              const card = cardId ? resolveCard(cardId, customCards) : null;
               return card ? (
                 <motion.button
                   key={card.id}

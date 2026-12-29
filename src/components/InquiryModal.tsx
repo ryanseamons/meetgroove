@@ -62,6 +62,7 @@ export function InquiryModal({
   const [company, setCompany] = useState('');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [waitlistSpot, setWaitlistSpot] = useState<number | null>(null);
 
   if (!topic) return null;
   const meta = TOPIC_META[topic];
@@ -86,11 +87,15 @@ export function InquiryModal({
 
     if (COMMERCE_CONFIG.formEndpoint) {
       try {
-        await fetch(COMMERCE_CONFIG.formEndpoint, {
+        const res = await fetch(COMMERCE_CONFIG.formEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ topic, name, email, company, notes }),
         });
+        if (res.ok) {
+          const data = (await res.json()) as { waitlistCount?: number };
+          if (typeof data.waitlistCount === 'number') setWaitlistSpot(data.waitlistCount);
+        }
       } catch {
         // fallback handled below
       }
@@ -134,8 +139,10 @@ export function InquiryModal({
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed max-w-sm mx-auto">
                 {COMMERCE_CONFIG.formEndpoint
-                  ? `Thanks ${name || 'there'}. Ryan will follow up at ${email}.`
-                  : `Saved your details locally. To send directly to Ryan's inbox right now, click the email link below (or connect a Stripe Payment Link / Formspree endpoint in src/config/commerce.ts before launch).`}
+                  ? waitlistSpot && topic === 'physical-deck'
+                    ? `Spot #${waitlistSpot} of 100 reserved. Ryan will reach out at ${email} when the print batch opens.`
+                    : `Thanks ${name || 'there'}. Saved and sent to Ryan; he will follow up at ${email}.`
+                  : `Saved your details locally. To send directly to Ryan's inbox right now, click the email link below.`}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 {!COMMERCE_CONFIG.formEndpoint && (

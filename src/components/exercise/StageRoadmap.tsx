@@ -13,14 +13,13 @@ import {
   Trash2,
 } from 'lucide-react';
 import {
-  CARD_MAP,
   CATEGORY_MAP,
   ROADMAP_OUTCOME_EXAMPLES,
   ROADMAP_WHY_PROMPTS,
   VETTING_CHECKS,
 } from '../../data/deck';
 import { buildRoadmapCalendarIcs, buildRoadmapMarkdown } from '../../lib/ics';
-import type { GrooveSessionState, RoadmapExperiment } from '../../lib/shareState';
+import { resolveCard, type GrooveSessionState, type RoadmapExperiment } from '../../lib/shareState';
 import { GrooveMark } from '../Brand';
 
 interface StageRoadmapProps {
@@ -190,10 +189,12 @@ export function StageRoadmap({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {session.topFive.map((stack) => {
-              const card = CARD_MAP[stack.topId];
+              const card = resolveCard(stack.topId, session.customCards);
               if (!card) return null;
               const cat = CATEGORY_MAP[card.category];
-              const subs = stack.stackedIds.map((id) => CARD_MAP[id]?.word).filter(Boolean);
+              const subs = stack.stackedIds
+                .map((id) => resolveCard(id, session.customCards)?.word)
+                .filter(Boolean);
               return (
                 <div
                   key={card.id}

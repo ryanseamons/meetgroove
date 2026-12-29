@@ -1,4 +1,4 @@
-import { CARD_MAP } from '../data/deck';
+import { CARD_MAP, type CareerCard, type CategoryId } from '../data/deck';
 
 export interface DriverStack {
   /** Top (visible) card id */
@@ -29,6 +29,8 @@ export interface GrooveSessionState {
   mode: 'solo' | 'partner';
   roundIndex: number;
   selectedByCategory: Record<string, string[]>;
+  /** User-authored write-in cards stored by custom id */
+  customCards: Record<string, CareerCard>;
   /** Step 2 state */
   topFive: DriverStack[];
   drawPile: string[];
@@ -40,6 +42,8 @@ export interface GrooveSessionState {
   whySentence: string;
   brainstormItems: { id: string; text: string; circled: boolean }[];
   experiments: RoadmapExperiment[];
+  /** Optional active live-synced table room code */
+  liveRoomCode?: string;
   updatedAt: number;
 }
 
@@ -48,9 +52,39 @@ export interface PartnerPayload {
   name?: string;
   stacks: { t: string; s: string[]; m: number }[];
   why?: string;
+  spotlight?: number;
+  /** Custom write-in card definitions referenced by stacks */
+  c?: Record<string, { w: string; cat: CategoryId }>;
 }
 
 const STORAGE_KEY = 'groove_career_cards_v2';
+const UNLOCK_KEY = 'groove_toolkit_tier';
+
+export type UnlockedTier = 'free' | 'toolkit' | 'team';
+
+export function getUnlockedTier(): UnlockedTier {
+  if (typeof window === 'undefined') return 'free';
+  const saved = window.localStorage.getItem(UNLOCK_KEY);
+  if (saved === 'team' || saved === 'toolkit') return saved;
+  return 'free';
+}
+
+export function setUnlockedTier(tier: UnlockedTier): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(UNLOCK_KEY, tier);
+  } catch {
+    // ignore
+  }
+}
+
+/** Looks up a card in the built-in 50-card deck or user's custom write-in cards */
+export function resolveCard(
+  id: string,
+  customCards?: Record<string, CareerCard>,
+): CareerCard | undefined {
+  return CARD_MAP[id] ?? customCards?.[id];
+}
 
 export function createInitialSession(): GrooveSessionState {
   return {
@@ -64,6 +98,7 @@ export function createInitialSession(): GrooveSessionState {
       'work-culture': [],
       'working-conditions': [],
     },
+    customCards: {},
     topFive: [],
     drawPile: [],
     currentDrawId: null,
@@ -96,6 +131,7 @@ export function createDemoSession(): GrooveSessionState {
       'work-culture': ['trust', 'feeling-empowered', 'culture'],
       'working-conditions': ['stability', 'balance', 'flexibility'],
     },
+    customCards: {},
     topFive,
     drawPile: [],
     currentDrawId: null,
@@ -146,9 +182,13 @@ export function loadSession(): GrooveSessionState | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as GrooveSessionState;
+    const parsed = JSON.parse(raw) as Partial<GrooveSessionState>;
     if (!parsed || typeof parsed !== 'object' || !parsed.stage) return null;
-    return parsed;
+    return {
+      ...createInitialSession(),
+      ...parsed,
+      customCards: parsed.customCards ?? {},
+    };
   } catch {
     return null;
   }
@@ -172,17 +212,52 @@ export function clearSession(): void {
   }
 }
 
-export function encodePartnerShare(state: GrooveSessionState, senderName?: string): string {
-  const payload: PartnerPayload = {
+export function buildPartnerPayload(
+  state: GrooveSessionState,
+  opts?: { senderName?: string; spotlight?: number },
+): PartnerPayload {
+  const referencedCustom: Record<string, { w: string; cat: CategoryId }> = {};
+  state.topFive.forEach((stack) => {
+    [stack.topId, ...stack.stackedIds].forEach((id) => {
+      const custom = state.customCards?.[id];
+      if (custom) {
+        referencedCustom[id] = { w: custom.word, cat: custom.category };
+      }
+    });
+  });
+
+  return {
     v: 1,
-    name: senderName?.trim() || undefined,
+    name: opts?.senderName?.trim() || undefined,
     stacks: state.topFive.map((s) => ({
       t: s.topId,
       s: s.stackedIds,
       m: Math.round(s.metScore),
     })),
     why: state.whySentence.trim() || undefined,
+    spotlight: typeof opts?.spotlight === 'number' ? opts.spotlight : undefined,
+    c: Object.keys(referencedCustom).length > 0 ? referencedCustom : undefined,
   };
+}
+
+export function payloadToCustomCards(payload: PartnerPayload): Record<string, CareerCard> {
+  const map: Record<string, CareerCard> = {};
+  if (!payload.c) return map;
+  Object.entries(payload.c).forEach(([id, entry]) => {
+    if (entry?.w && entry?.cat) {
+      map[id] = {
+        id,
+        word: entry.w.slice(0, 28),
+        category: entry.cat,
+        verifiedFromOriginal: false,
+      };
+    }
+  });
+  return map;
+}
+
+export function encodePartnerShare(state: GrooveSessionState, senderName?: string): string {
+  const payload = buildPartnerPayload(state, { senderName });
   const json = JSON.stringify(payload);
   const bytes = new TextEncoder().encode(json);
   let binary = '';
@@ -200,19 +275,29 @@ export function decodePartnerShare(encoded: string): PartnerPayload | null {
     const json = new TextDecoder().decode(bytes);
     const parsed = JSON.parse(json) as PartnerPayload;
     if (parsed?.v !== 1 || !Array.isArray(parsed.stacks)) return null;
+    const customMap = payloadToCustomCards(parsed);
     const validStacks = parsed.stacks.filter(
-      (s) => typeof s.t === 'string' && Boolean(CARD_MAP[s.t]) && typeof s.m === 'number',
+      (s) => typeof s.t === 'string' && Boolean(resolveCard(s.t, customMap)) && typeof s.m === 'number',
     );
     if (validStacks.length === 0) return null;
     return {
       ...parsed,
       stacks: validStacks.map((s) => ({
         t: s.t,
-        s: Array.isArray(s.s) ? s.s.filter((id) => Boolean(CARD_MAP[id])) : [],
+        s: Array.isArray(s.s) ? s.s.filter((id) => Boolean(resolveCard(id, customMap))) : [],
         m: Math.max(0, Math.min(100, s.m)),
       })),
     };
   } catch {
     return null;
   }
+}
+
+export function generateRoomCode(): string {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  for (let i = 0; i < 6; i++) {
+    out += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return out;
 }

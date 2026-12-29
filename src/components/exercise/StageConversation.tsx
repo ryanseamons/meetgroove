@@ -9,14 +9,15 @@ import {
   Share2,
   Users,
 } from 'lucide-react';
-import { CARD_MAP, CATEGORY_MAP, CONVERSATION_FRAMEWORK } from '../../data/deck';
-import { encodePartnerShare, type GrooveSessionState } from '../../lib/shareState';
+import { CATEGORY_MAP, CONVERSATION_FRAMEWORK, type CareerCard } from '../../data/deck';
+import { encodePartnerShare, resolveCard, type GrooveSessionState } from '../../lib/shareState';
 import { sfx } from '../../lib/sfx';
 import { StackedDriverCard } from '../CareerCardView';
 
 interface StageConversationProps {
   session: GrooveSessionState;
   onUpdateNote: (cardId: string, field: 'meaning' | 'moveUp', value: string) => void;
+  onSpotlightChange?: (slotIndex: number) => void;
   onBackToNeeds: () => void;
   onContinueToRoadmap: () => void;
 }
@@ -24,6 +25,7 @@ interface StageConversationProps {
 export function StageConversation({
   session,
   onUpdateNote,
+  onSpotlightChange,
   onBackToNeeds,
   onContinueToRoadmap,
 }: StageConversationProps) {
@@ -33,9 +35,11 @@ export function StageConversation({
   const [copiedLink, setCopiedLink] = useState(false);
 
   const activeStack = session.topFive[spotlightIdx] ?? session.topFive[0];
-  const activeCard = activeStack ? CARD_MAP[activeStack.topId] : null;
+  const activeCard = activeStack ? resolveCard(activeStack.topId, session.customCards) : null;
   const activeSubCards = activeStack
-    ? activeStack.stackedIds.map((id) => CARD_MAP[id]).filter(Boolean)
+    ? activeStack.stackedIds
+        .map((id) => resolveCard(id, session.customCards))
+        .filter((c): c is CareerCard => Boolean(c))
     : [];
   const activeCat = activeCard ? CATEGORY_MAP[activeCard.category] : null;
   const note = activeCard
@@ -117,9 +121,11 @@ export function StageConversation({
       <div className="mb-8 rounded-3xl border border-white/10 bg-white/[0.03] px-4 py-6">
         <div className="flex flex-wrap items-start justify-center gap-4 sm:gap-6">
           {session.topFive.map((stack, idx) => {
-            const card = CARD_MAP[stack.topId];
+            const card = resolveCard(stack.topId, session.customCards);
             if (!card) return null;
-            const subs = stack.stackedIds.map((id) => CARD_MAP[id]).filter(Boolean);
+            const subs = stack.stackedIds
+              .map((id) => resolveCard(id, session.customCards))
+              .filter((c): c is CareerCard => Boolean(c));
             const active = idx === spotlightIdx;
             return (
               <div key={card.id} className="flex flex-col items-center gap-2">
@@ -132,6 +138,7 @@ export function StageConversation({
                   onClick={() => {
                     sfx.play('slide');
                     setSpotlightIdx(idx);
+                    onSpotlightChange?.(idx);
                   }}
                 />
                 <span className="font-mono text-[10px] text-slate-400">
