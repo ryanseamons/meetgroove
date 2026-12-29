@@ -1,0 +1,11 @@
+Kenney Audio Asset Attribution — CC0 1.0 Public Domain
+Source: https://kenney.nl/assets/casino-audio (Kenney, CC0 1.0 Universal)
+
+Converted from .ogg to mono .mp3 for web delivery:
+- box-open.mp3        <- casino-audio/Audio/cards-pack-open-1.ogg
+- fan-1.mp3           <- casino-audio/Audio/card-fan-1.ogg
+- fan-2.mp3           <- casino-audio/Audio/card-fan-2.ogg
+- slide-1.mp3..4.mp3  <- casino-audio/Audio/card-slide-1.ogg .. card-slide-4.ogg
+- place-1.mp3..4.mp3  <- casino-audio/Audio/card-place-1.ogg .. card-place-4.ogg
+- discard-1.mp3..2.mp3<- casino-audio/Audio/card-shove-1.ogg .. card-shove-2.ogg
+- shuffle.mp3         <- casino-audio/Audio/card-shuffle.ogg
