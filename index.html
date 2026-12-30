@@ -14,10 +14,11 @@
       content="Try 10 Career Cards free in about 2 minutes, or sort all 50 cards to narrow your top 5 drivers, map what is met and unmet, and have a clearer career conversation."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://meetgroove.com" />
+    <meta property="og:url" content="https://meetgroove.com/" />
     <meta property="og:image" content="https://meetgroove.com/images/career-cards-deck.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@ryanseamons" />
+    <link rel="canonical" href="https://meetgroove.com/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,41 +29,67 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Groove Career Cards",
-        "url": "https://meetgroove.com/",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "description": "Free 10-card career values sample in about 2 minutes with no sign-in. Full 50-card digital deck and career tools ($29) or matte-navy physical box plus full digital ($49 shipped in the US).",
-        "author": {
-          "@type": "Person",
-          "name": "Ryan Seamons",
-          "url": "https://ryanseamons.com"
-        },
-        "offers": [
+        "@graph": [
           {
-            "@type": "Offer",
-            "name": "Free 10-Card Sample",
-            "price": "0",
-            "priceCurrency": "USD"
+            "@type": "WebApplication",
+            "name": "Groove Career Cards",
+            "url": "https://meetgroove.com/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "Free 10-card career values sample in about 2 minutes with no sign-in. Full 50-card digital deck and interactive career tools ($29) or matte-navy physical box plus full digital ($49 shipped in the US).",
+            "author": {
+              "@type": "Person",
+              "name": "Ryan Seamons",
+              "url": "https://ryanseamons.com",
+              "jobTitle": "COO & Executive Producer",
+              "worksFor": { "@type": "Organization", "name": "Latitude" }
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Free 10-Card Sample",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://meetgroove.com/cards"
+              },
+              {
+                "@type": "Offer",
+                "name": "Full Digital",
+                "price": "29",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://meetgroove.com/tools"
+              },
+              {
+                "@type": "Offer",
+                "name": "Physical Deck + Full Digital",
+                "price": "49",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://meetgroove.com/"
+              }
+            ]
           },
           {
-            "@type": "Offer",
-            "name": "Full Digital",
-            "price": "29",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Physical Deck + Full Digital",
-            "price": "49",
-            "priceCurrency": "USD"
+            "@type": "Product",
+            "name": "Groove Career Cards Physical Deck + Digital Toolkit",
+            "image": "https://meetgroove.com/images/career-cards-deck.jpg",
+            "description": "50 blank-definition career values cards across 5 color-coded categories in a matte-navy printed box, shipped in the US, plus full digital access to interactive tools and guides.",
+            "brand": { "@type": "Brand", "name": "Groove" },
+            "offers": {
+              "@type": "Offer",
+              "price": "49",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://meetgroove.com/"
+            }
           }
         ]
       }
     </script>
   </head>
-  <body class="bg-[#F4EFE6] text-[#0D1F33] antialiased selection:bg-[#F08D27]/25 selection:text-[#0D1F33]">
+  <body class="bg-[#FAF9F7] text-[#0A1D31] antialiased selection:bg-[#F08D27]/25 selection:text-[#0A1D31]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

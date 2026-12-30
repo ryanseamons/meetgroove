@@ -24,6 +24,49 @@ function resolveRoute(pathname: string): RoutePath {
   return '/';
 }
 
+const ROUTE_META: Record<RoutePath, { title: string; description: string }> = {
+  '/': {
+    title: 'Groove: Career Cards & Career Clarity Tools',
+    description:
+      'Try a free 10-card career values sample in about 2 minutes, or sort all 50 Career Cards in 15 minutes to bring clear words to your next 1:1.',
+  },
+  '/cards': {
+    title: 'Career Cards Exercise | Groove',
+    description:
+      'Sort single-word career cards, narrow to your Top 5, map Needs Met vs. Needs Not Met, and build a 1-page Career Roadmap.',
+  },
+  '/tools': {
+    title: 'Career Clarity Toolkit: Interactive Tools | Groove',
+    description:
+      'Five interactive browser tools built from your Top 5 cards: Field Guide, Redesign My Week, Offer Scorecard, Two-Week Test, and AI Prompt Pack.',
+  },
+  '/guides': {
+    title: 'Career Conversation & Job Crafting Field Guides | Groove',
+    description:
+      'Plain, practical field guides for career conversations: Before You Quit, Career Cards Exercise, 4 Truths for Managers, Roadmap, and Upskilling.',
+  },
+  '/teams': {
+    title: 'Career Cards for Managers, Teams & Workshops | Groove',
+    description:
+      'Give managers a practical 1:1 career conversation framework with no HR login. Manager Kit ($249) and 90-minute live team workshops.',
+  },
+  '/essays': {
+    title: 'Career Essays & Notes | Groove',
+    description:
+      'Writing by Ryan Seamons on career fulfillment, personal prototyping, honest 1:1 conversations, and building engaging work.',
+  },
+  '/about': {
+    title: 'About Groove & Ryan Seamons | Groove',
+    description:
+      'Built by Ryan Seamons (COO at Latitude; previously Degreed and LinkedIn founding L&D team). Why Groove started in 2020.',
+  },
+  '/partner': {
+    title: 'Partner Table View | Groove Career Cards',
+    description:
+      'View a shared Groove Career Cards Needs Met map or join a live 2-person table for a 1:1 career conversation.',
+  },
+};
+
 export function App() {
   const [route, setRoute] = useState<RoutePath>(() => resolveRoute(window.location.pathname));
   const [modalTopic, setModalTopic] = useState<ModalTopic>(null);
@@ -33,6 +76,20 @@ export function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  useEffect(() => {
+    const meta = ROUTE_META[route];
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute(
+        'href',
+        `https://meetgroove.com${route === '/' ? '/' : route}`,
+      );
+    }
+  }, [route]);
 
   const navigate = (next: RoutePath) => {
     if (next !== route) {
