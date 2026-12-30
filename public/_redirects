@@ -9,7 +9,6 @@
 /products/ /#pricing 301
 /products/career-clarity /#pricing 301
 /products/career-clarity/ /#pricing 301
-/products/career-clarity/* /#pricing 301
 /products/career-conversations /#pricing 301
 /products/career-conversations/ /#pricing 301
 /product/career-conversations-by-groove /#pricing 301
@@ -112,11 +111,6 @@
 /personal-prototyping/ /guides 301
 /career-clarity /tools 301
 /career-clarity/ /tools 301
-/writing/:slug https://ryanseamons.com/writing/:slug 301
-/category/* https://ryanseamons.com/writing 301
-/tag/* https://ryanseamons.com/writing 301
-/product/* /#pricing 301
-/product-category/* /#pricing 301
 /feed https://ryanseamons.com/feed.xml 301
 /feed/ https://ryanseamons.com/feed.xml 301
 /comments/feed/ https://ryanseamons.com/feed.xml 301
@@ -148,3 +142,11 @@
 /essays/ / 200
 /about / 200
 /about/ / 200
+
+# Wildcards go last. Cloudflare counts every rule after the first wildcard toward a 100-rule cap and drops the rest.
+/products/career-clarity/* /#pricing 301
+/writing/:slug https://ryanseamons.com/writing/:slug 301
+/category/* https://ryanseamons.com/writing 301
+/tag/* https://ryanseamons.com/writing 301
+/product/* /#pricing 301
+/product-category/* /#pricing 301
