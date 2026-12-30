@@ -28,7 +28,7 @@ export function Footer({ onNavigate }: { onNavigate: (path: RoutePath) => void }
               >
                 Ryan Seamons
               </a>{' '}
-              · LinkedIn Learning, Degreed, Latitude · Started in 2020, rebuilt in 2026.
+              · LinkedIn, Degreed, Latitude · Started in 2020, rebuilt in 2026.
             </p>
           </div>
 

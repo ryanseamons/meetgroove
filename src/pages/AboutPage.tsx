@@ -54,7 +54,7 @@ export function AboutPage({
         <div className="space-y-5 text-base sm:text-[17px] text-[#26384B] leading-[1.78]">
           <p>
             I&apos;ve spent two decades leading product, learning, and operations teams at LinkedIn
-            Learning, Degreed, and now{' '}
+            (on the founding L&amp;D team building what became LinkedIn Learning), Degreed, and now{' '}
             <a
               href="https://latitude.io"
               target="_blank"
@@ -147,8 +147,9 @@ export function AboutPage({
           <div className="space-y-1">
             <p className="font-display font-bold text-[#0A1D31]">Built by Ryan Seamons</p>
             <p className="text-sm text-[#4E6073]">
-              COO at Latitude (AI Dungeon &amp; Voyage), previously leading teams at Degreed and
-              LinkedIn Learning. More writing &amp; projects at ryanseamons.com.
+              COO at Latitude (AI Dungeon &amp; Voyage); previously led teams at Degreed and on the
+              founding L&amp;D team at LinkedIn building what became LinkedIn Learning. More
+              writing &amp; projects at ryanseamons.com.
             </p>
           </div>
           <a

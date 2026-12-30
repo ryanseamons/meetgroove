@@ -235,11 +235,11 @@ export function TeamsPage({
               Two decades leading product, learning, and operations teams
             </h3>
             <p className="text-sm text-[#26384B] leading-relaxed">
-              I&apos;ve led teams at LinkedIn Learning, Degreed, and now Latitude, where I&apos;m
-              COO building AI Dungeon and Voyage. Starting in learning and now working in gaming
-              means I spend my career thinking about what keeps people engaged. Live 90-minute
-              workshops ($2,500+) give your team a fast, practical reset without corporate slide
-              decks.
+              I&apos;ve led teams at LinkedIn (on the founding L&amp;D team building what became
+              LinkedIn Learning), Degreed, and now Latitude, where I&apos;m COO building AI Dungeon
+              and Voyage. Starting in learning and now working in gaming means I spend my career
+              thinking about what keeps people engaged. Live 90-minute workshops ($2,500+) give your
+              team a fast, practical reset without corporate slide decks.
             </p>
           </div>
           <div className="flex flex-col gap-2.5 shrink-0">

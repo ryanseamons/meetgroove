@@ -142,7 +142,7 @@ export function HomePage({
                 >
                   Ryan Seamons
                 </a>{' '}
-                · 20 years leading teams at LinkedIn Learning, Degreed, and Latitude.
+                · 20 years leading teams at LinkedIn, Degreed, and Latitude.
               </p>
             </motion.div>
 
@@ -526,11 +526,12 @@ export function HomePage({
             <div className="lg:col-span-8 space-y-5">
               <p className="text-base sm:text-lg text-[#26384B] leading-relaxed">
                 I&apos;ve spent two decades leading product, learning, and operations teams at
-                LinkedIn Learning, Degreed, and now Latitude, where I&apos;m COO building AI Dungeon
-                and Voyage. I started my career in learning and now work in gaming, so I spend all
-                day thinking about what engages people. I built Groove because most career tools put
-                people to sleep, and the best conversations start with something simple you can put
-                on the table.
+                LinkedIn (on the founding L&amp;D team building what became LinkedIn Learning),
+                Degreed, and now Latitude, where I&apos;m COO building AI Dungeon and Voyage. I
+                started my career in learning and now work in gaming, so I spend all day thinking
+                about what engages people. I built Groove because most career tools put people to
+                sleep, and the best conversations start with something simple you can put on the
+                table.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <a
